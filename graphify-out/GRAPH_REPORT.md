@@ -1,15 +1,15 @@
-# Graph Report - .  (2026-11-08)
+# Graph Report - .  (2026-12-04)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
 
 ## Summary
-- 424 nodes · 913 edges · 20 communities (17 shown, 3 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.65)
+- 433 nodes · 934 edges · 27 communities (24 shown, 3 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.7)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8b79ccd3`
+- Built from commit: `0c7f145c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,6 +31,13 @@
 - Community 14
 - Community 15
 - Community 16
+- Community 17
+- Community 18
+- Community 19
+- Community 20
+- Community 21
+- Community 22
+- Community 23
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSupabaseAdmin()` - 30 edges
@@ -41,79 +48,107 @@
 6. `compilerOptions` - 16 edges
 7. `getAuthConfig()` - 14 edges
 8. `buildEpub()` - 13 edges
-9. `Lang` - 11 edges
-10. `Sermorizer()` - 10 edges
+9. `Sermorizer()` - 12 edges
+10. `Lang` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `POST()` --indirect_call--> `doc()`  [INFERRED]
   app/api/generate/route.ts → lib/__tests__/normalize-document.test.ts
-- `POST()` --calls--> `getAuthConfig()`  [EXTRACTED]
-  app/api/auth/passcode/route.ts → lib/auth/server.ts
-- `POST()` --calls--> `setSessionCookie()`  [EXTRACTED]
-  app/api/auth/passcode/route.ts → lib/auth/server.ts
-- `POST()` --calls--> `supabaseAdminAvailable()`  [EXTRACTED]
+- `bumpAttempt()` --calls--> `getSupabaseAdmin()`  [EXTRACTED]
   app/api/auth/passcode/route.ts → lib/supabase-server.ts
-- `POST()` --calls--> `hashPasscode()`  [EXTRACTED]
-  app/api/auth/setup/route.ts → lib/auth/crypto.ts
+- `bumpAttempt()` --calls--> `withSupabaseRetry()`  [EXTRACTED]
+  app/api/auth/passcode/route.ts → lib/supabase-server.ts
+- `clearAttempt()` --calls--> `getSupabaseAdmin()`  [EXTRACTED]
+  app/api/auth/passcode/route.ts → lib/supabase-server.ts
+- `clearAttempt()` --calls--> `withSupabaseRetry()`  [EXTRACTED]
+  app/api/auth/passcode/route.ts → lib/supabase-server.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (20 total, 3 thin omitted)
+## Communities (27 total, 3 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.06
-Nodes (37): announce(), BookPanel, canvasToPayload(), EMPTY_META, fileToPayloads(), formatEntryDate(), ImagePayload, imageToBase64() (+29 more)
-
-### Community 1 - "Community 1"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (44): POST(), POST(), POST(), POST(), POST(), POST(), GET(), Body (+36 more)
 
-### Community 2 - "Community 2"
-Cohesion: 0.07
-Nodes (44): cleanTranscript(), POST(), repairHeadingEchoSummary(), RequestBody, runAnthropic(), RunResult, stripFences(), UserContent (+36 more)
+### Community 1 - "Community 1"
+Cohesion: 0.09
+Nodes (49): cleanTranscript(), POST(), repairHeadingEchoSummary(), RequestBody, runAnthropic(), RunResult, stripFences(), UserContent (+41 more)
 
-### Community 3 - "Community 3"
+### Community 2 - "Community 2"
 Cohesion: 0.10
 Nodes (32): LANG_LABEL, LANG_ORDER, fileName(), stitchParts(), BookLabels, BookMeta, buildBookHtml(), Chapter (+24 more)
 
+### Community 3 - "Community 3"
+Cohesion: 0.06
+Nodes (34): @anthropic-ai/sdk, jszip, next, node-html-parser, dependencies, @anthropic-ai/sdk, jszip, next (+26 more)
+
 ### Community 4 - "Community 4"
-Cohesion: 0.15
-Nodes (30): bumpAttempt(), clearAttempt(), clientIp(), POST(), ALLOWED_STATUS, Ctx, DELETE(), gate() (+22 more)
+Cohesion: 0.12
+Nodes (24): checkEmphasisBudget(), checkKeyVerse(), checkNesting(), checkSectionNumbering(), checkSummaryIsNotHeadingEcho(), extractSectionDigest(), findNestingProblems(), findStructuralProblems() (+16 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.06
-Nodes (32): eslint, eslint-config-next, @eslint/eslintrc, devDependencies, eslint, eslint-config-next, @eslint/eslintrc, @types/node (+24 more)
+Cohesion: 0.08
+Nodes (13): announce(), BookPanel, EMPTY_META, ImagePayload, Job, LANG_LABEL, Metadata, playChime() (+5 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.13
-Nodes (23): checkEmphasisBudget(), checkKeyVerse(), checkNesting(), checkSectionNumbering(), checkSummaryIsNotHeadingEcho(), findNestingProblems(), findStructuralProblems(), SectionDigest (+15 more)
-
-### Community 7 - "Community 7"
 Cohesion: 0.07
 Nodes (26): dom, dom.iterable, esnext, next-env.d.ts, .next/types/**/*.ts, node_modules, **/*.ts, **/*.tsx (+18 more)
 
+### Community 7 - "Community 7"
+Cohesion: 0.17
+Nodes (18): ALLOWED_STATUS, Ctx, DELETE(), gate(), GET(), PATCH(), PatchBody, bestTitle() (+10 more)
+
 ### Community 8 - "Community 8"
-Cohesion: 0.09
-Nodes (23): @anthropic-ai/sdk, jszip, next, node-html-parser, dependencies, @anthropic-ai/sdk, jszip, next (+15 more)
+Cohesion: 0.10
+Nodes (21): eslint, eslint-config-next, @eslint/eslintrc, devDependencies, eslint, eslint-config-next, @eslint/eslintrc, @types/node (+13 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.31
-Nodes (10): bestTitle(), Body, Item, Parsed, parseItem(), POST(), detectLang(), importGroupKey() (+2 more)
-
-### Community 10 - "Community 10"
 Cohesion: 0.18
 Nodes (4): Phase, SetupScreen(), Status, apiFetch()
 
-### Community 11 - "Community 11"
+### Community 10 - "Community 10"
 Cohesion: 0.29
 Nodes (7): AppleIcon(), size, GET(), GET(), Icon(), size, iconArt()
 
+### Community 11 - "Community 11"
+Cohesion: 0.22
+Nodes (10): formatEntryDate(), Sermorizer(), upsert(), waitForRow(), cloudDelete(), cloudGet(), cloudList(), cloudUpdate() (+2 more)
+
 ### Community 12 - "Community 12"
+Cohesion: 0.40
+Nodes (7): bumpAttempt(), clearAttempt(), clientIp(), POST(), hashPasscode(), scryptAsync, verifyPasscode()
+
+### Community 13 - "Community 13"
 Cohesion: 0.22
 Nodes (7): bodyKR, bodyLat, displayKR, displayLat, metadata, monoLat, viewport
 
-### Community 13 - "Community 13"
+### Community 14 - "Community 14"
+Cohesion: 0.46
+Nodes (6): f(), addTranscriptFiles(), combineTranscripts(), compareTranscriptNames(), moveTranscriptFile(), TranscriptFile
+
+### Community 15 - "Community 15"
+Cohesion: 0.43
+Nodes (5): formatCost(), PER_M, totalTokens(), usageToCost(), SummaryUsage
+
+### Community 16 - "Community 16"
+Cohesion: 0.43
+Nodes (6): extractTitleText(), FONT_SWAP, reassembleTranslatedHtml(), SplitTranslationDoc, swapFonts(), withLang()
+
+### Community 17 - "Community 17"
+Cohesion: 0.67
+Nodes (4): formatServiceDate(), parseServiceDate(), serviceDateOnly(), ServiceDateParts
+
+### Community 18 - "Community 18"
+Cohesion: 0.50
+Nodes (4): Palette, Theme, themeHint(), THEMES
+
+### Community 19 - "Community 19"
+Cohesion: 0.67
+Nodes (4): canvasToPayload(), fileToPayloads(), imageToBase64(), pdfToImages()
+
+### Community 20 - "Community 20"
 Cohesion: 0.50
 Nodes (3): cspDirectives, nextConfig, securityHeaders
 
@@ -125,17 +160,17 @@ Nodes (3): cspDirectives, nextConfig, securityHeaders
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `dependencies` connect `Community 8` to `Community 5`?**
-  _High betweenness centrality (0.191) - this node is a cross-community bridge._
-- **Why does `buildEpub()` connect `Community 3` to `Community 8`?**
-  _High betweenness centrality (0.190) - this node is a cross-community bridge._
-- **Why does `jszip` connect `Community 8` to `Community 3`?**
-  _High betweenness centrality (0.187) - this node is a cross-community bridge._
+- **Why does `buildEpub()` connect `Community 2` to `Community 3`?**
+  _High betweenness centrality (0.188) - this node is a cross-community bridge._
+- **Why does `jszip` connect `Community 3` to `Community 2`?**
+  _High betweenness centrality (0.185) - this node is a cross-community bridge._
 - **What connects `Status`, `Phase`, `LANG_LABEL` to the rest of the system?**
   _115 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.05928614640048397 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10520163646990065 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.10213032581453634 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09335839598997493 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.07474600870827286 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10077519379844961 - nodes in this community are weakly interconnected._
+- **Should `Community 3` be split into smaller, more focused modules?**
+  _Cohesion score 0.05714285714285714 - nodes in this community are weakly interconnected._

@@ -509,6 +509,46 @@ select:focus {
   }
 }
 
+/* Transcript files are joined in list order, so the list shows that order
+   and lets it be changed. The name takes the free space and truncates, so the
+   order number and the three buttons stay tappable on a phone. */
+.files-ordered li {
+  justify-content: flex-start;
+  gap: var(--space-3xs);
+}
+.files-ordered .file-order {
+  flex: none;
+  min-width: 1.5em;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.files-ordered .file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.files-ordered li button {
+  flex: none;
+}
+.files-ordered li button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+@media (hover: hover) {
+  /* Moving is not destructive — only the remove button turns red. */
+  .files-ordered li button.move:hover:not(:disabled) {
+    color: var(--ink);
+    background: var(--paper-3);
+  }
+  .files-ordered li button:disabled:hover {
+    color: var(--neutral);
+    background: transparent;
+  }
+}
+
 /* ------------------------------------------------------------ buttons ---- */
 .btn {
   display: inline-flex;

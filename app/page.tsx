@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type DragEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { THEMES } from "@/lib/themes";
 import {
   cloudList,
@@ -18,6 +18,12 @@ import dynamic from "next/dynamic";
 import AuthGate from "./AuthGate";
 import SceneHero from "./SceneHero";
 import { formatServiceDate } from "@/lib/service-date";
+import {
+  addTranscriptFiles,
+  combineTranscripts,
+  moveTranscriptFile,
+  type TranscriptFile,
+} from "@/lib/transcripts";
 
 // Lazy-load the book panel so it isn't shipped in the initial bundle.
 const BookPanel = dynamic(() => import("./BookPanel"), { ssr: false, loading: () => null });
@@ -74,6 +80,25 @@ function IconClose() {
     >
       <path d="M18 6 6 18" />
       <path d="m6 6 12 12" />
+    </svg>
+  );
+}
+/** Up/down arrow for the transcript reorder buttons; drawn like IconClose. */
+function IconMove({ dir }: { dir: "up" | "down" }) {
+  return (
+    <svg
+      className="ico"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={dir === "up" ? "m6 15 6-6 6 6" : "m6 9 6 6 6-6"} />
     </svg>
   );
 }
@@ -687,9 +712,14 @@ function Sermorizer() {
   const [theme, setTheme] = useState<string>("auto");
   const [noteFiles, setNoteFiles] = useState<File[]>([]);
   const [bulletinFiles, setBulletinFiles] = useState<File[]>([]);
-  const [transcript, setTranscript] = useState<{ name: string; text: string } | null>(
-    null,
-  );
+  // One sermon may arrive as several recordings, so the transcript step takes
+  // several .txt files. Everything downstream works on ONE string, so they are
+  // joined here, in the order listed — see lib/transcripts.ts.
+  const [transcriptFiles, setTranscriptFiles] = useState<TranscriptFile[]>([]);
+  const transcript = useMemo(() => {
+    const text = combineTranscripts(transcriptFiles);
+    return text ? { text } : null;
+  }, [transcriptFiles]);
   // Have Claude proofread the Clova Note transcript before summarizing. Off by
   // default — the Clova review + the summary step's own correction already
   // handle most ASR errors; turn it on for an unusually rough transcript.
@@ -1078,13 +1108,23 @@ function Sermorizer() {
     else setBulletinFiles((p) => [...p, ...picked]);
   }
 
-  function onTranscriptFile(list: FileList | null) {
-    const file = list?.[0];
-    if (!file) return;
-    const fr = new FileReader();
-    fr.onload = () => setTranscript({ name: file.name, text: String(fr.result ?? "") });
-    fr.onerror = () => setStatusMsg(`Could not read ${file.name}.`);
-    fr.readAsText(file);
+  async function onTranscriptFiles(list: FileList | null) {
+    const picked = Array.from(list ?? []).filter(
+      (f) => f.type === "text/plain" || /\.txt$/i.test(f.name),
+    );
+    if (picked.length === 0) return;
+    // Read every file before adding any, so one unreadable file cannot leave
+    // the sermon half-assembled.
+    const read: TranscriptFile[] = [];
+    for (const f of picked) {
+      try {
+        read.push({ name: f.name, text: await f.text() });
+      } catch {
+        setStatusMsg(`Could not read ${f.name}.`);
+        return;
+      }
+    }
+    setTranscriptFiles((cur) => addTranscriptFiles(cur, read));
   }
 
   async function onGenerate() {
@@ -2058,7 +2098,11 @@ function Sermorizer() {
             <span className="step-num" aria-hidden="true">3</span>
             Recorded sermon transcript
           </h2>
-          <p className="hint">A .txt file transcribed with Clova Note or similar.</p>
+          <p className="hint">
+            A .txt file transcribed with Clova Note or similar. If the sermon
+            was recorded in more than one piece, add every file — they are
+            joined in the order listed below.
+          </p>
           <label
             className={`drop${dragZone === "transcript" ? " drop-active" : ""}`}
             onDragOver={onZoneDragOver("transcript")}
@@ -2066,19 +2110,71 @@ function Sermorizer() {
             onDrop={onZoneDrop}
           >
             <strong>
-              {transcript ? "Replace transcript .txt" : "+ Upload transcript .txt"}
+              {transcriptFiles.length
+                ? "+ Add another transcript .txt"
+                : "+ Upload transcript .txt"}
             </strong>
-            <span>{transcript ? transcript.name : "One .txt file"}</span>
+            <span>One or more .txt files — you can select multiple</span>
             <input
               type="file"
               accept=".txt,text/plain"
+              multiple
               hidden
               onChange={(e) => {
-                onTranscriptFile(e.target.files);
-                e.target.value = "";
+                const files = e.target.files;
+                void onTranscriptFiles(files).finally(() => {
+                  e.target.value = "";
+                });
               }}
             />
           </label>
+          {transcriptFiles.length > 0 && (
+            <ol className="files files-ordered">
+              {transcriptFiles.map((f, i) => (
+                <li key={`${f.name}-${i}`}>
+                  <span className="file-order" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="file-name">{f.name}</span>
+                  {transcriptFiles.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        className="move"
+                        aria-label={`Move ${f.name} up`}
+                        disabled={i === 0}
+                        onClick={() =>
+                          setTranscriptFiles((p) => moveTranscriptFile(p, i, -1))
+                        }
+                      >
+                        <IconMove dir="up" />
+                      </button>
+                      <button
+                        type="button"
+                        className="move"
+                        aria-label={`Move ${f.name} down`}
+                        disabled={i === transcriptFiles.length - 1}
+                        onClick={() =>
+                          setTranscriptFiles((p) => moveTranscriptFile(p, i, 1))
+                        }
+                      >
+                        <IconMove dir="down" />
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    aria-label={`Remove ${f.name}`}
+                    onClick={() =>
+                      setTranscriptFiles((p) => p.filter((_, idx) => idx !== i))
+                    }
+                  >
+                    <IconClose />
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
         </section>
 
         <hr className="section-divider" />

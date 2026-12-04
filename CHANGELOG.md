@@ -1,5 +1,31 @@
 # Changelog
 
+## Several transcript files for one sermon — 2026-12-04
+
+A sermon is sometimes recorded in more than one piece — the recording was
+paused, the phone ran out of storage, or Clova Note split a long file. Step 3
+now accepts **several `.txt` files**: pick them together or one after another,
+and they are joined, in the order listed, into the one transcript the rest of
+the app already expects.
+
+- Files picked together are put in natural name order (`녹음 2` before
+  `녹음 10`), since a file dialog returns them in no reliable order; a later
+  pick lands after the files already listed.
+- The list is numbered and each file can be moved up or down, or removed.
+- Picking the same file twice does not add it twice, so the sermon cannot be
+  doubled by accident.
+- A leading byte-order mark is stripped from each file. It is harmless at the
+  start of one file but would be a stray invisible character in the middle of
+  a joined transcript.
+
+Nothing downstream changed. The proofread pass, split generation and the
+server all still receive one string, and a longer combined transcript crosses
+`SPLIT_TRANSCRIPT_CHARS` and is generated in parts automatically, exactly as a
+long single file is. The logic lives in `lib/transcripts.ts`, with tests.
+
+Checked in the production build at phone width: the joined text reaching
+`/api/generate` was `첫 번째…\n\n두 번째…` — in list order, with the BOM gone.
+
 ## Corpus repair — 2026-11-08 (all 30 summaries, all three languages)
 
 Audited every stored summary — 30 sermons, 90 documents — against the checks
