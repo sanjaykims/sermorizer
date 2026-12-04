@@ -11,6 +11,10 @@ import {
   buildProofreadUserContent,
   type SermonMetadata,
   type ImagePayload,
+  isSupportedMediaType,
+  SUPPORTED_MEDIA_TYPES,
+  TAKEAWAY_SYSTEM_PROMPT,
+  buildTakeawayUserContent,
 } from "@/lib/prompt";
 import {
   claimPendingSummaryServer,
@@ -29,6 +33,12 @@ import type { Lang } from "@/lib/types";
 import { ensureEnhanceCss } from "@/lib/enhance";
 import { splitHtmlForTranslation, reassembleTranslatedHtml } from "@/lib/translate-split";
 import { stitchPartsServer } from "@/lib/stitch";
+import {
+  findStructuralProblems,
+  summaryEchoesHeadings,
+  extractSectionDigest,
+} from "@/lib/html-structure";
+import { normalizeDocument, replaceSummaryTakeaways } from "@/lib/normalize-document";
 import { extractHtmlTitle } from "@/lib/util";
 import { requireSessionOrUnauthorized } from "@/lib/auth/server";
 import { supabaseAdminAvailable } from "@/lib/supabase-server";
@@ -53,7 +63,57 @@ export const maxDuration = 300;
 // The whole service runs on the latest, most capable Opus. Hard-coded default
 // (the deliberate quality choice), with an emergency override so a sudden model
 // retirement or rename can be patched via env without a redeploy.
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
+
+/**
+ * Replace an at-a-glance list that merely repeats the section headings with
+ * real takeaways. Best-effort by design: every failure path leaves the stored
+ * document exactly as it is, because the document is already saved and a worse
+ * outcome than a heading-echo list is no list at all.
+ */
+async function repairHeadingEchoSummary(rowId: string, html: string): Promise<void> {
+  try {
+    if (!summaryEchoesHeadings(html)) return;
+    const digest = extractSectionDigest(html);
+    if (digest.length < 3) return;
+
+    const { text, usage } = await runAnthropic(
+      TAKEAWAY_SYSTEM_PROMPT,
+      buildTakeawayUserContent(digest),
+      // Small and shallow: one short line per section is not a reasoning task,
+      // and this call is spending what is left of the 300s budget.
+      { maxTokens: 2000, effort: "low" },
+    );
+    await addUsageServer(rowId, usage);
+
+    const lines = text
+      .split("\n")
+      .map((l) => l.replace(/^\s*(?:[-*\u2022]|\d+[.)])\s*/, "").trim())
+      .filter(Boolean);
+    // A mismatch would pair takeaways with the wrong sections, which is worse
+    // than leaving the headings in place.
+    const rewritten =
+      lines.length === digest.length ? replaceSummaryTakeaways(html, lines) : null;
+    if (!rewritten) {
+      console.warn("[sermorizer] takeaway repair produced an unusable result", {
+        id: rowId,
+        wanted: digest.length,
+        got: lines.length,
+      });
+      return;
+    }
+    await mergeSummaryDocServer(rowId, "ko", rewritten);
+    console.info("[sermorizer] replaced heading-echo summary with takeaways", {
+      id: rowId,
+      count: lines.length,
+    });
+  } catch (e) {
+    console.warn("[sermorizer] takeaway repair failed; stored document kept as is", {
+      id: rowId,
+      err: e instanceof Error ? e.message : String(e),
+    });
+  }
+}
 
 type RequestBody = {
   mode?: "generate" | "translate" | "part" | "proofread";
@@ -102,28 +162,46 @@ async function runAnthropic(
   const client = new Anthropic();
   const params = {
     model: opts?.model ?? MODEL,
-    // Default output cap: 20000 tokens ≈ 280-330s at Opus's typical rate.
-    // Deliberately close to (not far past) maxDuration=300 — a run that would
-    // exceed the budget truncates with a detectable stop_reason and fails
-    // CLEANLY, instead of the function being killed mid-flight and the row
-    // sticking in 'generating'/'translating' forever. Typical documents are
-    // 10-15k tokens, so the cap rarely binds.
-    max_tokens: opts?.maxTokens ?? 20000,
-    // Thinking is explicitly OFF, and that is load-bearing here — not a
-    // leftover. On Claude Opus 5 the default flipped: omitting `thinking`
-    // now runs ADAPTIVE thinking (on Opus 4.8 it meant no thinking). Two
-    // things break if it is left on:
-    //   1. max_tokens caps thinking + response TOGETHER, so thinking eats the
-    //      20000-token budget the HTML document needs and the document
-    //      truncates (stop_reason "max_tokens").
-    //   2. The extra thinking time pushes past maxDuration=300 — the exact
-    //      timeout this service is calibrated around.
-    // Disabling requires effort <= "high"; the `effort` option is typed to
-    // low|medium|high precisely so this can never be paired with xhigh/max
-    // (which would 400). Raise effort past high only by enabling thinking and
-    // re-deriving the max_tokens/duration budget.
-    thinking: { type: "disabled" as const },
-    output_config: { effort: opts?.effort ?? "medium" },
+    // Default output cap. This cap is bounded by TIME, not token appetite:
+    // raising it does not buy a longer document, it only moves the failure
+    // from a clean truncation to the function being killed mid-flight with the
+    // row stuck in 'generating'/'translating' forever.
+    //
+    // 17000 is derived, not guessed. At Opus's typical ~60-70 output tok/s a
+    // run that actually reaches this cap takes ~240-285s, which lands inside
+    // maxDuration=300 — so hitting the cap produces a detectable
+    // stop_reason:"max_tokens" and fails CLEANLY. The previous 20000 did NOT
+    // hold that invariant (~285-330s, i.e. past the ceiling); it was survivable
+    // only because nothing reached the cap while thinking was off. On Opus 5.5
+    // thinking is always on and shares this budget, so the cap became reachable
+    // and had to be brought back under the wall.
+    //
+    // Headroom check against production data (last 8 summaries): Korean
+    // documents measure 19.8k-27.3k chars, and one generate call emits
+    // ~10-13k output tokens. 17000 therefore leaves ~4-7k for thinking at
+    // effort "low" — comfortable, with the cap still below the time ceiling.
+    max_tokens: opts?.maxTokens ?? 17000,
+    // There is deliberately no `thinking` field. On Claude Opus 5.5 thinking
+    // is ALWAYS ON: `{type:"disabled"}` (and the budget_tokens form) returns a
+    // 400 at EVERY effort level, so the previous explicit disable had to go.
+    // Omitting the field is equivalent to `{type:"adaptive"}`. Effort is now
+    // the only control over how much the model thinks — and therefore over
+    // both budgets this service lives inside.
+    //
+    // "low" — NOT the API default of "medium" — is a deliberate, load-bearing
+    // choice. Thinking counts against max_tokens even though its text is never
+    // returned, and it burns wall-clock against maxDuration=300. This service
+    // previously ran with thinking fully off; "low" keeps the thinking short
+    // so the HTML document still fits inside both budgets. Per Anthropic's
+    // testing Opus 5.5 at "low" lands near Opus 5 at "high" on comparable
+    // work, so this should not cost quality — but if documents start
+    // truncating (stop_reason "max_tokens"), the lever is lowering thinking
+    // further or splitting the job, NOT raising max_tokens.
+    //
+    // `effort` stays typed low|medium|high: "xhigh"/"max" are accepted on 5.5
+    // but make it think considerably more per turn, which a 300s ceiling
+    // cannot absorb. Raise it only after re-deriving the token/time budget.
+    output_config: { effort: opts?.effort ?? "low" },
     system: [
       {
         type: "text" as const,
@@ -133,9 +211,7 @@ async function runAnthropic(
     ],
     messages: [{ role: "user" as const, content }],
   };
-  const stream = client.messages.stream(
-    params as Parameters<typeof client.messages.stream>[0],
-  );
+  const stream = client.messages.stream(params);
   const msg = await stream.finalMessage();
   const text = msg.content
     .filter((b): b is Anthropic.TextBlock => b.type === "text")
@@ -249,6 +325,28 @@ export async function POST(req: Request): Promise<Response> {
   if ((body.sourceHtml?.length ?? 0) > MAX_SOURCE_HTML) {
     return Response.json({ error: "Source document is too large." }, { status: 413 });
   }
+  // `ImagePayload.media_type` is a narrow union, but this body arrived as JSON,
+  // so the type guarantees nothing until it is checked. Without this an
+  // unsupported type (an iPhone "image/heic", say) would travel all the way to
+  // the Messages API and come back a 400 that names no attachment — the kind of
+  // failure this service has been bitten by before. Reject it here instead,
+  // naming the offending value.
+  for (const [label, list] of [
+    ["note", body.noteImages],
+    ["order-of-service", body.bulletinImages],
+  ] as const) {
+    const bad = (list ?? []).find((p) => !isSupportedMediaType(p?.media_type));
+    if (bad) {
+      return Response.json(
+        {
+          error:
+            `A ${label} attachment has an unsupported format ` +
+            `(${String(bad.media_type)}). Supported: ${SUPPORTED_MEDIA_TYPES.join(", ")}.`,
+        },
+        { status: 415 },
+      );
+    }
+  }
 
   try {
     if (body.mode === "translate") {
@@ -289,13 +387,30 @@ export async function POST(req: Request): Promise<Response> {
               "A part of this document is too long to translate in one pass. Please try again.",
             );
           }
-          const html = ensureEnhanceCss(
-            reassembleTranslatedHtml(
-              doc,
-              lang,
-              results.map((r) => r.text),
+          // Translation preserves structure, so a fault in the Korean is
+          // inherited by every translation — which is exactly how all three
+          // 2026-11-08 documents ended up with the same defects. Normalise and
+          // check each one on its own rather than trusting the source.
+          const { html, changes: tfixes } = normalizeDocument(
+            ensureEnhanceCss(
+              reassembleTranslatedHtml(
+                doc,
+                lang,
+                results.map((r) => r.text),
+              ),
             ),
           );
+          if (tfixes.length) {
+            console.info("[sermorizer] normalised translation", { id, lang, changes: tfixes });
+          }
+          const tproblems = findStructuralProblems(html);
+          if (tproblems.length) {
+            console.warn("[sermorizer] translated document has structural problems", {
+              id,
+              lang,
+              problems: tproblems,
+            });
+          }
           // Atomic merge — won't clobber a sibling-language translation that
           // finishes around the same time.
           await mergeSummaryDocServer(id, lang, html);
@@ -471,9 +586,36 @@ export async function POST(req: Request): Promise<Response> {
           }
           if (complete && row && !row.docs?.ko) {
             try {
-              const combined = stitchPartsServer(parts, partCount);
+              const stitched = stitchPartsServer(parts, partCount);
+              // Mechanical repairs BEFORE the structural check, so the check
+              // reports only what code could not fix on its own.
+              const { html: combined, changes, skipped } = normalizeDocument(stitched);
+              if (skipped?.length) {
+                console.warn("[sermorizer] stitched document too malformed to normalise", {
+                  id: rowId,
+                  problems: skipped,
+                });
+              }
+              if (changes.length) {
+                console.info("[sermorizer] normalised stitched document", {
+                  id: rowId,
+                  changes,
+                });
+              }
               const title =
                 m.title?.trim() || extractHtmlTitle(combined) || "Untitled sermon";
+              // Structural check before this document is stored. Warn, never discard:
+              // a readable summary with a cosmetic fault is worth far more to the
+              // reader than no summary at all, and these faults are repairable after
+              // the fact. Counting tags is not enough — the 2026-11-08 documents had
+              // equal open/close counts and still carried an orphan </blockquote>.
+              const stitchProblems = findStructuralProblems(combined);
+              if (stitchProblems.length) {
+                console.warn("[sermorizer] stitched document has structural problems", {
+                  id: rowId,
+                  problems: stitchProblems,
+                });
+              }
               // Compare-and-set on status='generating': when the last two
               // parts finish in the same instant, both workers reach here —
               // exactly one wins, so the stitch is stored once and only one
@@ -494,6 +636,20 @@ export async function POST(req: Request): Promise<Response> {
                   title: "Sermorizer",
                   body: "Your sermon summary is ready.",
                 });
+                // Last gap closed in code rather than left to the prompt: for a
+                // SPLIT sermon the at-a-glance list is assembled here, from the
+                // parts' `data-takeaway` attributes — and when the parts supply
+                // none it falls back to the section headings, which the tab bar
+                // already shows. Only a model can write a takeaway, so ask for
+                // exactly that, in one small call.
+                //
+                // Deliberately AFTER the document is stored and the push sent.
+                // This runs inside the same function as the last part, already
+                // close to maxDuration=300; if it overran BEFORE the finalize,
+                // the row would be stranded at 'generating' — the exact failure
+                // this service was bitten by. Running it after means the worst
+                // case is a summary that still lists headings, never a lost one.
+                await repairHeadingEchoSummary(rowId, combined);
               }
             } catch (stitchErr) {
               // Leave parts in place and status 'generating' so the client can
@@ -576,8 +732,34 @@ export async function POST(req: Request): Promise<Response> {
         if (stopReason === "max_tokens" || !raw.toLowerCase().includes("</html>")) {
           throw new Error("Generation stopped early — please try again.");
         }
-        const html = ensureEnhanceCss(raw);
+        const { html, changes: fixes, skipped: unsafe } = normalizeDocument(
+          ensureEnhanceCss(raw),
+        );
+        if (unsafe?.length) {
+          console.warn("[sermorizer] generated document too malformed to normalise", {
+            id: pending.id,
+            problems: unsafe,
+          });
+        }
+        if (fixes.length) {
+          console.info("[sermorizer] normalised generated document", {
+            id: pending.id,
+            changes: fixes,
+          });
+        }
         const title = m.title?.trim() || extractHtmlTitle(html) || "Untitled sermon";
+        // Structural check before this document is stored. Warn, never discard:
+        // a readable summary with a cosmetic fault is worth far more to the
+        // reader than no summary at all, and these faults are repairable after
+        // the fact. Counting tags is not enough — the 2026-11-08 documents had
+        // equal open/close counts and still carried an orphan </blockquote>.
+        const problems = findStructuralProblems(html);
+        if (problems.length) {
+          console.warn("[sermorizer] generated document has structural problems", {
+            id: pending.id,
+            problems,
+          });
+        }
         // Fenced finalize: only publish if this attempt still owns the row and
         // it's still 'generating'. A retry that reclaimed the row (new token)
         // means this straggler shouldn't overwrite the fresh attempt.

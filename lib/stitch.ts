@@ -27,6 +27,12 @@ export function stitchPartsServer(parts: Record<string, string>, n: number): str
     if (!html) continue;
     const d = parse(html);
     const b = d.querySelector("#sermon-body");
+    // Each part ends its last section without a trailing rule, so joining two
+    // parts leaves the seam with no divider where every other section boundary
+    // has one. Insert it here, at the join, rather than hoping a part emits it.
+    if (body.innerHTML.trim()) {
+      body.insertAdjacentHTML("beforeend", '\n\n<div class="divider"></div>\n\n');
+    }
     if (b) {
       body.insertAdjacentHTML("beforeend", b.innerHTML);
     } else {
@@ -42,15 +48,32 @@ export function stitchPartsServer(parts: Record<string, string>, n: number): str
   // that used the class form still gets a populated TOC + summary.
   let sections = body.querySelectorAll("section");
   if (sections.length === 0) sections = body.querySelectorAll(".section");
-  const toc: { id: string; title: string }[] = [];
+  const toc: { id: string; title: string; takeaway: string }[] = [];
   sections.forEach((sec, i) => {
     const id = `sec-${i + 1}`;
     sec.setAttribute("id", id);
+    // Renumber the VISIBLE badge too, not just the id. Each part numbers its
+    // own sections from its own starting point, so after a join the ids ran
+    // 1..11 while the badges still read 1..6 then 4..8 — the document openly
+    // contradicted its own TOC (see CHANGELOG 2026-11-08). Only a badge that
+    // already holds a plain number is touched, so a non-numeric icon (★, an
+    // emoji) is left alone.
+    const iconEl = sec.querySelector(".sec-icon");
+    if (iconEl && /^\s*\d+\s*$/.test(iconEl.textContent ?? "")) {
+      iconEl.set_content(String(i + 1));
+    }
     // Match the client stitcher: take the first h2/h3 in document order (not
     // h2-always-before-h3), so server- and client-stitched docs are identical.
     const titleEl = sec.querySelector(".sec-title") ?? sec.querySelector("h2, h3");
     const title = (titleEl?.textContent ?? `Section ${i + 1}`).trim();
-    toc.push({ id, title });
+    // The at-a-glance list is assembled HERE, not by the model: the stitcher is
+    // the only place that sees every part. It used to reuse the section title,
+    // which made the list a verbatim echo of the tab bar — eleven headings
+    // twice over, telling the reader nothing (2026-11-08 review). Prefer the
+    // section's own data-takeaway, which the split-part prompt now asks for,
+    // and fall back to the heading so a part that omits it still yields a card.
+    const takeaway = (sec.getAttribute("data-takeaway") ?? "").trim();
+    toc.push({ id, title, takeaway });
   });
 
   // Sticky tab bar: one link per section + the summary.
@@ -68,7 +91,7 @@ export function stitchPartsServer(parts: Record<string, string>, n: number): str
       .map(
         (t, i) =>
           `<div class="sm-item"><div class="sm-num" aria-hidden="true">${i + 1}</div><div class="sm-text">${escapeHtml(
-            t.title,
+            t.takeaway || t.title,
           )}</div></div>`,
       )
       .join("");

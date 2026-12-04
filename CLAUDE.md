@@ -196,7 +196,7 @@ Nothing here is mandatory — pick what's simplest — but a sensible default:
 - **Frontend:** a single-page app (plain HTML/JS or a light React build) with
   three input zones: a metadata form, an image dropzone for notes/bulletin,
   and a `.txt` upload for the transcript. A language selector (KO/EN/ZH).
-- **Generation:** call the Anthropic Messages API (`claude-opus-5` for best
+- **Generation:** call the Anthropic Messages API (`claude-opus-5-5` for best
   quality on this long synthesis task). Send the transcript as text, the note
   image(s) as base64 `image` blocks, metadata as text. Ask the model to return
   one complete HTML document.
@@ -216,7 +216,22 @@ structure-preserving translation with the font/lang swaps above.
 
 ## Quality checklist before returning a document
 
-- [ ] `<div>` open/close counts balanced.
+- [ ] `<div>` / `<section>` / `<blockquote>` are properly NESTED, not merely
+      balanced. Counting opens and closes is not enough: the 2026-11-08
+      documents had 4 of each `<blockquote>` tag and still carried an orphan
+      `</blockquote>` plus an unclosed one. Walk the depth — it must never go
+      negative and must end at zero. `findStructuralProblems()` in
+      `lib/html-structure.ts` does this; the generate route runs it on every
+      finished document and logs (never discards) what it finds. Count the BODY
+      only — the injected stylesheet's comments mention `<div>` in prose.
+      Never repair a document with regex: a pattern that strips an opening tag
+      can consume a closing tag belonging to something else, which is exactly
+      how the orphan above was created. Use `normalizeDocument()`
+      (`lib/normalize-document.ts`), which uses a real parser and refuses to
+      rewrite a document whose tags do not already nest.
+- [ ] Section `.sec-icon` badges run 1..N and agree with the section ids, the
+      tab bar and the at-a-glance list (a split sermon is stitched from parts
+      that each number their own sections).
 - [ ] Pastor name renders as 김영복 / Rev. Kim Young-bok / 金永福.
 - [ ] Zero external image refs (`<img src>` is base64 or absent).
 - [ ] All three inputs are reflected; handwritten-note emphases are elevated.

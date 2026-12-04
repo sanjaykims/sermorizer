@@ -17,6 +17,7 @@ import { usageToCost, formatCost } from "@/lib/pricing";
 import dynamic from "next/dynamic";
 import AuthGate from "./AuthGate";
 import SceneHero from "./SceneHero";
+import { formatServiceDate } from "@/lib/service-date";
 
 // Lazy-load the book panel so it isn't shipped in the initial bundle.
 const BookPanel = dynamic(() => import("./BookPanel"), { ssr: false, loading: () => null });
@@ -353,7 +354,9 @@ function fileName(
 }
 
 function formatEntryDate(e: Summary): string {
-  if (e.serviceDate) return e.serviceDate;
+  // A stored service date may carry a time ("2026-07-19-19-30") when a second
+  // service shares a Sunday; render that rather than printing it raw.
+  if (e.serviceDate) return formatServiceDate(e.serviceDate);
   try {
     return new Date(e.createdAt).toISOString().slice(0, 10);
   } catch {
@@ -577,18 +580,37 @@ function stitchParts(parts: Record<string, string>, n: number): string {
     if (!html) continue;
     const d = parser.parseFromString(html, "text/html");
     const b = d.querySelector("#sermon-body");
+    // Mirror lib/stitch.ts: give the seam between two parts the same divider
+    // every other section boundary has.
+    if (body.innerHTML.trim()) {
+      body.insertAdjacentHTML("beforeend", '\n\n<div class="divider"></div>\n\n');
+    }
     if (b) body.insertAdjacentHTML("beforeend", b.innerHTML);
   }
 
   // Renumber sections and collect the table of contents.
   const sections = Array.from(body.querySelectorAll("section"));
-  const toc: { id: string; title: string }[] = [];
+  const toc: { id: string; title: string; takeaway: string }[] = [];
   sections.forEach((sec, i) => {
     const id = `sec-${i + 1}`;
     sec.id = id;
+    // Mirror lib/stitch.ts: renumber the visible badge, not just the id, or a
+    // joined document contradicts its own TOC. Only a purely numeric badge is
+    // rewritten, so ★ / emoji icons survive.
+    const iconEl = sec.querySelector(".sec-icon");
+    if (iconEl && /^\s*\d+\s*$/.test(iconEl.textContent ?? "")) {
+      iconEl.textContent = String(i + 1);
+    }
     const titleEl = sec.querySelector(".sec-title") ?? sec.querySelector("h2, h3");
     const title = (titleEl?.textContent ?? `Section ${i + 1}`).trim();
-    toc.push({ id, title });
+    // The at-a-glance list is assembled HERE, not by the model: the stitcher is
+    // the only place that sees every part. It used to reuse the section title,
+    // which made the list a verbatim echo of the tab bar — eleven headings
+    // twice over, telling the reader nothing (2026-11-08 review). Prefer the
+    // section's own data-takeaway, which the split-part prompt now asks for,
+    // and fall back to the heading so a part that omits it still yields a card.
+    const takeaway = (sec.getAttribute("data-takeaway") ?? "").trim();
+    toc.push({ id, title, takeaway });
   });
 
   // Sticky tab bar: one link per section (tap to jump) + the summary.
@@ -605,7 +627,7 @@ function stitchParts(parts: Record<string, string>, n: number): string {
       .map(
         (t, i) =>
           `<div class="sm-item"><div class="sm-num" aria-hidden="true">${i + 1}</div><div class="sm-text">${escapeHtml(
-            t.title,
+            t.takeaway || t.title,
           )}</div></div>`,
       )
       .join("");
@@ -2280,7 +2302,7 @@ function Sermorizer() {
 
       <p className="foot">
         Sermorizer · Sermon summary tool for Galilee Church · Powered by Claude
-        (claude-opus-5)
+        (claude-opus-5-5)
       </p>
       </div>
     </>
