@@ -509,6 +509,15 @@ select:focus {
   }
 }
 
+/* Shown under a drop zone when a drop held files that zone does not take —
+   otherwise those files would vanish without a word. */
+.drop-note {
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--warning-ink);
+}
+
 /* Transcript files are joined in list order, so the list shows that order
    and lets it be changed. The name takes the free space and truncates, so the
    order number and the three buttons stay tappable on a phone. */

@@ -54,8 +54,13 @@
       "lib_auth_webauthn_startauthentication",
       "lib_auth_webauthn_startregistration",
       "lib_auth_webauthn_storedpasskey",
+      "lib_push",
       "lib_push_deletepushsubscription",
+      "lib_push_ensureconfigured",
+      "lib_push_key",
+      "lib_push_pushavailable",
       "lib_push_savepushsubscription",
+      "lib_push_storedsub",
       "lib_supabase_server",
       "lib_supabase_server_supabaseadminavailable",
       "lib_tests_session_test",
@@ -93,12 +98,7 @@
       "lib_prompt_partinput",
       "lib_prompt_sermonmetadata",
       "lib_prompt_supported_media_types",
-      "lib_push",
-      "lib_push_ensureconfigured",
-      "lib_push_key",
-      "lib_push_pushavailable",
       "lib_push_sendpushtoall",
-      "lib_push_storedsub",
       "lib_summaries_server",
       "lib_summaries_server_addusageserver",
       "lib_summaries_server_claimpendingsummaryserver",
@@ -118,7 +118,13 @@
       "lib_supabase_server_getsupabaseadmin",
       "lib_supabase_server_withsupabaseretry",
       "lib_tests_prompt_test",
-      "lib_translate_split_splithtmlfortranslation"
+      "lib_themes",
+      "lib_themes_palette",
+      "lib_themes_theme",
+      "lib_themes_themehint",
+      "lib_themes_themes",
+      "lib_translate_split_splithtmlfortranslation",
+      "lib_types_summaryusage"
     ],
     "2": [
       "app_bookpanel",
@@ -127,8 +133,6 @@
       "app_bookpanel_iconchevron",
       "app_bookpanel_lang_label",
       "app_bookpanel_lang_order",
-      "app_page_filename",
-      "app_page_stitchparts",
       "lib_book",
       "lib_book_booklabels",
       "lib_book_bookmeta",
@@ -152,37 +156,86 @@
       "lib_epub_toxhtml",
       "lib_epub_uuid",
       "lib_epub_xhtmldoc",
-      "lib_stitch",
-      "lib_stitch_stitchpartsserver",
-      "lib_tests_stitch_test",
-      "lib_tests_util_test",
-      "lib_util",
-      "lib_util_decodeentities",
+      "lib_service_date",
+      "lib_service_date_formatservicedate",
+      "lib_service_date_parseservicedate",
+      "lib_service_date_servicedateonly",
+      "lib_service_date_servicedateparts",
+      "lib_summaries",
+      "lib_summaries_clouddelete",
+      "lib_summaries_cloudget",
+      "lib_summaries_cloudlist",
+      "lib_summaries_cloudupdate",
+      "lib_tests_service_date_test",
+      "lib_types",
+      "lib_types_jobstatus",
+      "lib_types_lang",
+      "lib_types_summary",
       "lib_util_downloadblob",
-      "lib_util_entity",
-      "lib_util_escapehtml",
-      "lib_util_escapexml",
-      "lib_util_extracthtmltitle",
-      "lib_util_slug"
+      "lib_util_escapexml"
     ],
     "3": [
-      "anthropic_ai_sdk",
-      "jszip",
-      "next",
-      "node_html_parser",
+      "app_page",
+      "app_page_announce",
+      "app_page_bookpanel",
+      "app_page_canvastopayload",
+      "app_page_elapsedtimer",
+      "app_page_empty_meta",
+      "app_page_filename",
+      "app_page_filetopayloads",
+      "app_page_formatentrydate",
+      "app_page_iconalert",
+      "app_page_iconcheck",
+      "app_page_iconchevron",
+      "app_page_iconclock",
+      "app_page_iconclose",
+      "app_page_iconcoin",
+      "app_page_iconcross",
+      "app_page_icondownload",
+      "app_page_iconmove",
+      "app_page_iconplus",
+      "app_page_imagepayload",
+      "app_page_imagetobase64",
+      "app_page_job",
+      "app_page_lang_label",
+      "app_page_metadata",
+      "app_page_page",
+      "app_page_pdftoimages",
+      "app_page_playchime",
+      "app_page_primealerts",
+      "app_page_readerr",
+      "app_page_registerpush",
+      "app_page_sermorizer",
+      "app_page_splittranscript",
+      "app_page_status",
+      "app_page_stitchparts",
+      "app_page_upsert",
+      "app_page_urlbase64touint8array",
+      "app_page_waitforrow",
+      "lib_tests_upload_accept_test",
+      "lib_tests_upload_accept_test_f",
+      "lib_upload_accept",
+      "lib_upload_accept_acceptsfile",
+      "lib_upload_accept_skippedmessage",
+      "lib_upload_accept_uploadzone",
+      "lib_upload_accept_zone_takes"
+    ],
+    "4": [
+      "eslint",
+      "eslint_config_next",
+      "eslint_eslintrc",
       "package",
-      "package_dependencies",
-      "package_dependencies_anthropic_ai_sdk",
-      "package_dependencies_jszip",
-      "package_dependencies_next",
-      "package_dependencies_node_html_parser",
-      "package_dependencies_pdfjs_dist",
-      "package_dependencies_react",
-      "package_dependencies_react_dom",
-      "package_dependencies_simplewebauthn_browser",
-      "package_dependencies_simplewebauthn_server",
-      "package_dependencies_supabase_supabase_js",
-      "package_dependencies_web_push",
+      "package_devdependencies",
+      "package_devdependencies_eslint",
+      "package_devdependencies_eslint_config_next",
+      "package_devdependencies_eslint_eslintrc",
+      "package_devdependencies_types_node",
+      "package_devdependencies_types_react",
+      "package_devdependencies_types_react_dom",
+      "package_devdependencies_types_web_push",
+      "package_devdependencies_typescript",
+      "package_devdependencies_typescript_eslint",
+      "package_devdependencies_vitest",
       "package_name",
       "package_private",
       "package_scripts",
@@ -194,15 +247,15 @@
       "package_scripts_test",
       "package_scripts_typecheck",
       "package_version",
-      "pdfjs_dist",
-      "react",
-      "react_dom",
-      "simplewebauthn_browser",
-      "simplewebauthn_server",
-      "supabase_supabase_js",
-      "web_push"
+      "types_node",
+      "types_react",
+      "types_react_dom",
+      "types_web_push",
+      "typescript",
+      "typescript_eslint",
+      "vitest"
     ],
-    "4": [
+    "5": [
       "lib_html_structure",
       "lib_html_structure_checkemphasisbudget",
       "lib_html_structure_checkkeyverse",
@@ -234,37 +287,6 @@
       "lib_tests_normalize_document_test_heads",
       "lib_tests_normalize_document_test_summarydoc"
     ],
-    "5": [
-      "app_page",
-      "app_page_announce",
-      "app_page_bookpanel",
-      "app_page_elapsedtimer",
-      "app_page_empty_meta",
-      "app_page_iconalert",
-      "app_page_iconcheck",
-      "app_page_iconchevron",
-      "app_page_iconclock",
-      "app_page_iconclose",
-      "app_page_iconcoin",
-      "app_page_iconcross",
-      "app_page_icondownload",
-      "app_page_iconmove",
-      "app_page_iconplus",
-      "app_page_imagepayload",
-      "app_page_job",
-      "app_page_lang_label",
-      "app_page_metadata",
-      "app_page_page",
-      "app_page_playchime",
-      "app_page_primealerts",
-      "app_page_readerr",
-      "app_page_registerpush",
-      "app_page_splittranscript",
-      "app_page_status",
-      "app_page_urlbase64touint8array",
-      "app_scenehero",
-      "app_scenehero_scenehero"
-    ],
     "6": [
       "ref_dom",
       "ref_dom_iterable",
@@ -295,14 +317,31 @@
       "tsconfig_include"
     ],
     "7": [
-      "app_api_summaries_id_route",
-      "app_api_summaries_id_route_allowed_status",
-      "app_api_summaries_id_route_ctx",
-      "app_api_summaries_id_route_delete",
-      "app_api_summaries_id_route_gate",
-      "app_api_summaries_id_route_get",
-      "app_api_summaries_id_route_patch",
-      "app_api_summaries_id_route_patchbody",
+      "anthropic_ai_sdk",
+      "jszip",
+      "next",
+      "node_html_parser",
+      "package_dependencies",
+      "package_dependencies_anthropic_ai_sdk",
+      "package_dependencies_jszip",
+      "package_dependencies_next",
+      "package_dependencies_node_html_parser",
+      "package_dependencies_pdfjs_dist",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "package_dependencies_simplewebauthn_browser",
+      "package_dependencies_simplewebauthn_server",
+      "package_dependencies_supabase_supabase_js",
+      "package_dependencies_web_push",
+      "pdfjs_dist",
+      "react",
+      "react_dom",
+      "simplewebauthn_browser",
+      "simplewebauthn_server",
+      "supabase_supabase_js",
+      "web_push"
+    ],
+    "8": [
       "app_api_summaries_upload_route",
       "app_api_summaries_upload_route_besttitle",
       "app_api_summaries_upload_route_body",
@@ -315,32 +354,17 @@
       "lib_import_parse_importgroupkey",
       "lib_import_parse_isvalidymd",
       "lib_import_parse_parsefilename",
+      "lib_stitch",
+      "lib_stitch_stitchpartsserver",
       "lib_tests_import_parse_test",
-      "lib_types",
-      "lib_types_lang"
-    ],
-    "8": [
-      "eslint",
-      "eslint_config_next",
-      "eslint_eslintrc",
-      "package_devdependencies",
-      "package_devdependencies_eslint",
-      "package_devdependencies_eslint_config_next",
-      "package_devdependencies_eslint_eslintrc",
-      "package_devdependencies_types_node",
-      "package_devdependencies_types_react",
-      "package_devdependencies_types_react_dom",
-      "package_devdependencies_types_web_push",
-      "package_devdependencies_typescript",
-      "package_devdependencies_typescript_eslint",
-      "package_devdependencies_vitest",
-      "types_node",
-      "types_react",
-      "types_react_dom",
-      "types_web_push",
-      "typescript",
-      "typescript_eslint",
-      "vitest"
+      "lib_tests_stitch_test",
+      "lib_tests_util_test",
+      "lib_util",
+      "lib_util_decodeentities",
+      "lib_util_entity",
+      "lib_util_escapehtml",
+      "lib_util_extracthtmltitle",
+      "lib_util_slug"
     ],
     "9": [
       "app_authgate",
@@ -372,19 +396,6 @@
       "lib_icon_art_iconart"
     ],
     "11": [
-      "app_page_formatentrydate",
-      "app_page_sermorizer",
-      "app_page_upsert",
-      "app_page_waitforrow",
-      "lib_summaries",
-      "lib_summaries_clouddelete",
-      "lib_summaries_cloudget",
-      "lib_summaries_cloudlist",
-      "lib_summaries_cloudupdate",
-      "lib_types_jobstatus",
-      "lib_types_summary"
-    ],
-    "12": [
       "app_api_auth_passcode_route",
       "app_api_auth_passcode_route_bumpattempt",
       "app_api_auth_passcode_route_clearattempt",
@@ -396,7 +407,7 @@
       "lib_auth_crypto_verifypasscode",
       "lib_tests_crypto_test"
     ],
-    "13": [
+    "12": [
       "app_layout",
       "app_layout_bodykr",
       "app_layout_bodylat",
@@ -406,6 +417,16 @@
       "app_layout_monolat",
       "app_layout_rootlayout",
       "app_layout_viewport"
+    ],
+    "13": [
+      "app_api_summaries_id_route",
+      "app_api_summaries_id_route_allowed_status",
+      "app_api_summaries_id_route_ctx",
+      "app_api_summaries_id_route_delete",
+      "app_api_summaries_id_route_gate",
+      "app_api_summaries_id_route_get",
+      "app_api_summaries_id_route_patch",
+      "app_api_summaries_id_route_patchbody"
     ],
     "14": [
       "lib_tests_transcripts_test",
@@ -418,15 +439,6 @@
       "lib_transcripts_transcriptfile"
     ],
     "15": [
-      "lib_pricing",
-      "lib_pricing_formatcost",
-      "lib_pricing_per_m",
-      "lib_pricing_totaltokens",
-      "lib_pricing_usagetocost",
-      "lib_tests_pricing_test",
-      "lib_types_summaryusage"
-    ],
-    "16": [
       "lib_translate_split",
       "lib_translate_split_extracttitletext",
       "lib_translate_split_font_swap",
@@ -435,87 +447,76 @@
       "lib_translate_split_swapfonts",
       "lib_translate_split_withlang"
     ],
+    "16": [
+      "lib_pricing",
+      "lib_pricing_formatcost",
+      "lib_pricing_per_m",
+      "lib_pricing_totaltokens",
+      "lib_pricing_usagetocost",
+      "lib_tests_pricing_test"
+    ],
     "17": [
-      "lib_service_date",
-      "lib_service_date_formatservicedate",
-      "lib_service_date_parseservicedate",
-      "lib_service_date_servicedateonly",
-      "lib_service_date_servicedateparts",
-      "lib_tests_service_date_test"
-    ],
-    "18": [
-      "lib_themes",
-      "lib_themes_palette",
-      "lib_themes_theme",
-      "lib_themes_themehint",
-      "lib_themes_themes"
-    ],
-    "19": [
-      "app_page_canvastopayload",
-      "app_page_filetopayloads",
-      "app_page_imagetobase64",
-      "app_page_pdftoimages"
-    ],
-    "20": [
       "next_config",
       "next_config_cspdirectives",
       "next_config_nextconfig",
       "next_config_securityheaders"
     ],
-    "21": [
+    "18": [
       "eslint_config",
       "eslint_config_compat",
       "eslint_config_dirname"
     ],
-    "22": [
+    "19": [
       "lib_tests_summaries_server_test",
       "lib_tests_summaries_server_test_captured",
       "lib_tests_summaries_server_test_fakeclient"
     ],
-    "23": [
+    "20": [
       "vercel",
       "vercel_fluid",
       "vercel_schema"
     ],
-    "24": [
+    "21": [
       "app_manifest",
       "app_manifest_manifest"
     ],
-    "25": [
+    "22": [
+      "app_scenehero",
+      "app_scenehero_scenehero"
+    ],
+    "23": [
       "public_sw"
     ],
-    "26": [
+    "24": [
       "vitest_config"
     ]
   },
   "cohesion": {
-    "0": 0.10520163646990065,
-    "1": 0.09335839598997493,
-    "2": 0.10077519379844961,
-    "3": 0.05714285714285714,
-    "4": 0.12183908045977011,
-    "5": 0.07881773399014778,
+    "0": 0.09375,
+    "1": 0.09134906231094979,
+    "2": 0.09468599033816426,
+    "3": 0.06553911205073996,
+    "4": 0.06060606060606061,
+    "5": 0.12183908045977011,
     "6": 0.07407407407407407,
-    "7": 0.16600790513833993,
-    "8": 0.09523809523809523,
+    "7": 0.08695652173913043,
+    "8": 0.16996047430830039,
     "9": 0.1794871794871795,
     "10": 0.2878787878787879,
-    "11": 0.21818181818181817,
-    "12": 0.4,
-    "13": 0.2222222222222222,
+    "11": 0.4,
+    "12": 0.2222222222222222,
+    "13": 0.39285714285714285,
     "14": 0.4642857142857143,
     "15": 0.42857142857142855,
-    "16": 0.42857142857142855,
-    "17": 0.6666666666666666,
-    "18": 0.5,
+    "16": 0.5333333333333333,
+    "17": 0.5,
+    "18": 0.6666666666666666,
     "19": 0.6666666666666666,
-    "20": 0.5,
-    "21": 0.6666666666666666,
-    "22": 0.6666666666666666,
-    "23": 0.6666666666666666,
-    "24": 1.0,
-    "25": 1.0,
-    "26": 1.0
+    "20": 0.6666666666666666,
+    "21": 1.0,
+    "22": 1.0,
+    "23": 1.0,
+    "24": 1.0
   },
   "gods": [
     {
@@ -559,14 +560,14 @@
       "degree": 13
     },
     {
-      "id": "app_page_sermorizer",
-      "label": "Sermorizer()",
-      "degree": 12
+      "id": "lib_auth_server_setsessioncookie",
+      "label": "setSessionCookie()",
+      "degree": 10
     },
     {
-      "id": "lib_types_lang",
-      "label": "Lang",
-      "degree": 11
+      "id": "lib_html_structure_findstructuralproblems",
+      "label": "findStructuralProblems()",
+      "degree": 10
     }
   ],
   "surprises": [
@@ -582,6 +583,17 @@
       "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; bridges separate communities"
     },
     {
+      "source": "Sermorizer()",
+      "target": "f()",
+      "source_files": [
+        "app/page.tsx",
+        "lib/__tests__/upload-accept.test.ts"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `f()` unexpectedly reaches hub `Sermorizer()`"
+    },
+    {
       "source": "bumpAttempt()",
       "target": "getSupabaseAdmin()",
       "source_files": [
@@ -606,17 +618,6 @@
     {
       "source": "clearAttempt()",
       "target": "getSupabaseAdmin()",
-      "source_files": [
-        "app/api/auth/passcode/route.ts",
-        "lib/supabase-server.ts"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "connects across different repos/directories; bridges separate communities"
-    },
-    {
-      "source": "clearAttempt()",
-      "target": "withSupabaseRetry()",
       "source_files": [
         "app/api/auth/passcode/route.ts",
         "lib/supabase-server.ts"
@@ -629,38 +630,38 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `buildEpub()` connect `Community 2` to `Community 3`?",
-      "why": "High betweenness centrality (0.188) - this node is a cross-community bridge."
+      "question": "Why does `dependencies` connect `Community 7` to `Community 4`?",
+      "why": "High betweenness centrality (0.156) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `jszip` connect `Community 3` to `Community 2`?",
-      "why": "High betweenness centrality (0.185) - this node is a cross-community bridge."
+      "question": "Why does `buildEpub()` connect `Community 2` to `Community 7`?",
+      "why": "High betweenness centrality (0.154) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `jszip` connect `Community 7` to `Community 2`?",
+      "why": "High betweenness centrality (0.152) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
       "question": "What connects `Status`, `Phase`, `LANG_LABEL` to the rest of the system?",
-      "why": "115 weakly-connected nodes found - possible documentation gaps or missing edges."
+      "why": "116 weakly-connected nodes found - possible documentation gaps or missing edges."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 0` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.10520163646990065 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09375 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 1` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09335839598997493 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09134906231094979 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 2` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.10077519379844961 - nodes in this community are weakly interconnected."
-    },
-    {
-      "type": "low_cohesion",
-      "question": "Should `Community 3` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.05714285714285714 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09468599033816426 - nodes in this community are weakly interconnected."
     }
   ]
 }

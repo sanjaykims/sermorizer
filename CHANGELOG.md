@@ -1,5 +1,27 @@
 # Changelog
 
+## Drag-and-drop now adds files — 2026-12-04
+
+Dragging a file onto an upload box lit the box up and then did nothing: the
+drop handler only cancelled the browser's default and never read the files.
+All three boxes now take dropped files, through the same intake as the file
+picker.
+
+- **One rule for both ways in.** What each box takes (transcript: `.txt`;
+  note: photos or a PDF; bulletin: photos) lives in `lib/upload-accept.ts`, so
+  a file accepted by the picker is accepted by a drop and vice versa.
+- **A wrong file is no longer silently ignored.** Dropping, say, a photo on
+  the transcript box adds the files that fit and says under the box what was
+  skipped and what the box takes. Using the picker clears that note.
+- **A drop that misses every box can no longer wipe the form.** The browser's
+  default for a file dropped on a page is to navigate to it, throwing away
+  everything typed. File drops outside the boxes are now swallowed, and the
+  cursor shows "no drop" there.
+- The highlight no longer flickers as the pointer crosses the box's own text.
+
+Checked in the production build with real drop events on all three boxes,
+mixed and mismatched files, and a drop outside any box. 120 tests.
+
 ## Several transcript files for one sermon — 2026-12-04
 
 A sermon is sometimes recorded in more than one piece — the recording was

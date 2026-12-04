@@ -24,6 +24,7 @@ import {
   moveTranscriptFile,
   type TranscriptFile,
 } from "@/lib/transcripts";
+import { acceptsFile, skippedMessage, type UploadZone } from "@/lib/upload-accept";
 
 // Lazy-load the book panel so it isn't shipped in the initial bundle.
 const BookPanel = dynamic(() => import("./BookPanel"), { ssr: false, loading: () => null });
@@ -725,20 +726,62 @@ function Sermorizer() {
   // handle most ASR errors; turn it on for an unusually rough transcript.
   const [proofread, setProofread] = useState<boolean>(false);
 
-  // Visual-only: which drop zone ("note" | "transcript" | "bulletin") a file
-  // is currently being dragged over, purely to drive a glow/border style.
-  // File intake itself is unchanged — it still happens via the hidden
-  // <input type="file"> onChange handlers below.
-  const [dragZone, setDragZone] = useState<string | null>(null);
-  const onZoneDragOver = (zone: string) => (e: DragEvent) => {
+  // Which drop zone a file is being dragged over (drives the highlight), and
+  // the note shown under a zone when a drop held files that zone does not
+  // take. Dropped files go through the same intake as the file picker.
+  const [dragZone, setDragZone] = useState<UploadZone | null>(null);
+  const [dropNote, setDropNote] = useState<{ zone: UploadZone; text: string } | null>(null);
+  const onZoneDragOver = (zone: UploadZone) => (e: DragEvent) => {
     e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
     setDragZone(zone);
   };
-  const onZoneDragLeave = () => setDragZone(null);
-  const onZoneDrop = (e: DragEvent) => {
+  const onZoneDragLeave = (e: DragEvent) => {
+    // dragleave also fires when the pointer moves onto the zone's own text;
+    // only clear the highlight when it has really left the zone.
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragZone(null);
+  };
+  const onZoneDrop = (zone: UploadZone) => (e: DragEvent) => {
     e.preventDefault();
     setDragZone(null);
+    const files = Array.from(e.dataTransfer.files ?? []);
+    if (files.length === 0) return;
+    setDropNote(
+      (() => {
+        const text = skippedMessage(
+          zone,
+          files.filter((f) => !acceptsFile(zone, f)).map((f) => f.name),
+        );
+        return text ? { zone, text } : null;
+      })(),
+    );
+    if (zone === "transcript") void onTranscriptFiles(files);
+    else addImages(zone, files);
   };
+
+  // A file dropped anywhere OUTSIDE a drop zone would make the browser
+  // navigate to it, throwing away everything typed into the form. Swallow
+  // file drops on the rest of the page, and show "no drop" there.
+  useEffect(() => {
+    const isFileDrag = (e: globalThis.DragEvent) =>
+      Array.from(e.dataTransfer?.types ?? []).includes("Files");
+    const inZone = (e: globalThis.DragEvent) =>
+      e.target instanceof Element && e.target.closest("label.drop") !== null;
+    const onOver = (e: globalThis.DragEvent) => {
+      if (!isFileDrag(e)) return;
+      e.preventDefault();
+      if (!inZone(e) && e.dataTransfer) e.dataTransfer.dropEffect = "none";
+    };
+    const onDrop = (e: globalThis.DragEvent) => {
+      if (isFileDrag(e)) e.preventDefault();
+    };
+    window.addEventListener("dragover", onOver);
+    window.addEventListener("drop", onDrop);
+    return () => {
+      window.removeEventListener("dragover", onOver);
+      window.removeEventListener("drop", onDrop);
+    };
+  }, []);
 
   const [status, setStatus] = useState<Status>("idle");
   const [statusMsg, setStatusMsg] = useState<string>("");
@@ -1093,25 +1136,17 @@ function Sermorizer() {
     setMeta((m) => ({ ...m, [key]: value }));
   }
 
-  function addImages(kind: "note" | "bulletin", list: FileList | null) {
+  function addImages(kind: "note" | "bulletin", list: FileList | File[] | null) {
     if (!list) return;
-    // Notes may be photos or a PDF scan; the bulletin stays photos-only.
-    const allowed = (f: File) =>
-      f.type.startsWith("image/") ||
-      // Some Android pickers report an empty MIME type for a .pdf chosen by
-      // extension; accept those for notes rather than silently dropping them.
-      (kind === "note" &&
-        (f.type === "application/pdf" ||
-          (f.type === "" && /\.pdf$/i.test(f.name))));
-    const picked = Array.from(list).filter(allowed);
+    // Notes may be photos or a PDF scan; the bulletin stays photos-only. The
+    // rule is shared with drag-and-drop — see lib/upload-accept.ts.
+    const picked = Array.from(list).filter((f) => acceptsFile(kind, f));
     if (kind === "note") setNoteFiles((p) => [...p, ...picked]);
     else setBulletinFiles((p) => [...p, ...picked]);
   }
 
-  async function onTranscriptFiles(list: FileList | null) {
-    const picked = Array.from(list ?? []).filter(
-      (f) => f.type === "text/plain" || /\.txt$/i.test(f.name),
-    );
+  async function onTranscriptFiles(list: FileList | File[] | null) {
+    const picked = Array.from(list ?? []).filter((f) => acceptsFile("transcript", f));
     if (picked.length === 0) return;
     // Read every file before adding any, so one unreadable file cannot leave
     // the sermon half-assembled.
@@ -2056,21 +2091,27 @@ function Sermorizer() {
             className={`drop${dragZone === "note" ? " drop-active" : ""}`}
             onDragOver={onZoneDragOver("note")}
             onDragLeave={onZoneDragLeave}
-            onDrop={onZoneDrop}
+            onDrop={onZoneDrop("note")}
           >
             <strong>+ Add note image(s) or PDF</strong>
-            <span>Photos or a PDF — you can select multiple</span>
+            <span>Photos or a PDF — select or drag in several</span>
             <input
               type="file"
               accept="image/*,application/pdf,.pdf"
               multiple
               hidden
               onChange={(e) => {
+                setDropNote(null);
                 addImages("note", e.target.files);
                 e.target.value = "";
               }}
             />
           </label>
+          {dropNote?.zone === "note" && (
+            <p className="drop-note" role="status">
+              {dropNote.text}
+            </p>
+          )}
           {noteFiles.length > 0 && (
             <ul className="files">
               {noteFiles.map((f, i) => (
@@ -2107,20 +2148,21 @@ function Sermorizer() {
             className={`drop${dragZone === "transcript" ? " drop-active" : ""}`}
             onDragOver={onZoneDragOver("transcript")}
             onDragLeave={onZoneDragLeave}
-            onDrop={onZoneDrop}
+            onDrop={onZoneDrop("transcript")}
           >
             <strong>
               {transcriptFiles.length
                 ? "+ Add another transcript .txt"
                 : "+ Upload transcript .txt"}
             </strong>
-            <span>One or more .txt files — you can select multiple</span>
+            <span>One or more .txt files — select or drag them here</span>
             <input
               type="file"
               accept=".txt,text/plain"
               multiple
               hidden
               onChange={(e) => {
+                setDropNote(null);
                 const files = e.target.files;
                 void onTranscriptFiles(files).finally(() => {
                   e.target.value = "";
@@ -2128,6 +2170,11 @@ function Sermorizer() {
               }}
             />
           </label>
+          {dropNote?.zone === "transcript" && (
+            <p className="drop-note" role="status">
+              {dropNote.text}
+            </p>
+          )}
           {transcriptFiles.length > 0 && (
             <ol className="files files-ordered">
               {transcriptFiles.map((f, i) => (
@@ -2194,21 +2241,27 @@ function Sermorizer() {
             className={`drop${dragZone === "bulletin" ? " drop-active" : ""}`}
             onDragOver={onZoneDragOver("bulletin")}
             onDragLeave={onZoneDragLeave}
-            onDrop={onZoneDrop}
+            onDrop={onZoneDrop("bulletin")}
           >
             <strong>+ Add bulletin image(s)</strong>
-            <span>You can select multiple</span>
+            <span>Select or drag in several</span>
             <input
               type="file"
               accept="image/*"
               multiple
               hidden
               onChange={(e) => {
+                setDropNote(null);
                 addImages("bulletin", e.target.files);
                 e.target.value = "";
               }}
             />
           </label>
+          {dropNote?.zone === "bulletin" && (
+            <p className="drop-note" role="status">
+              {dropNote.text}
+            </p>
+          )}
           {bulletinFiles.length > 0 && (
             <ul className="files">
               {bulletinFiles.map((f, i) => (
