@@ -1,6 +1,75 @@
 {
   "communities": {
     "0": [
+      "app_page",
+      "app_page_announce",
+      "app_page_bookpanel",
+      "app_page_canvastopayload",
+      "app_page_elapsedtimer",
+      "app_page_empty_meta",
+      "app_page_filetopayloads",
+      "app_page_formatentrydate",
+      "app_page_iconalert",
+      "app_page_iconcheck",
+      "app_page_iconchevron",
+      "app_page_iconclock",
+      "app_page_iconclose",
+      "app_page_iconcoin",
+      "app_page_iconcross",
+      "app_page_icondownload",
+      "app_page_iconmove",
+      "app_page_iconplus",
+      "app_page_imagepayload",
+      "app_page_imagetobase64",
+      "app_page_job",
+      "app_page_lang_label",
+      "app_page_metadata",
+      "app_page_page",
+      "app_page_pdftoimages",
+      "app_page_playchime",
+      "app_page_primealerts",
+      "app_page_readerr",
+      "app_page_registerpush",
+      "app_page_sermorizer",
+      "app_page_splittranscript",
+      "app_page_status",
+      "app_page_upsert",
+      "app_page_urlbase64touint8array",
+      "app_page_waitforrow",
+      "app_scenehero",
+      "app_scenehero_scenehero",
+      "lib_pricing",
+      "lib_pricing_formatcost",
+      "lib_pricing_per_m",
+      "lib_pricing_totaltokens",
+      "lib_pricing_usagetocost",
+      "lib_summaries",
+      "lib_summaries_clouddelete",
+      "lib_summaries_cloudget",
+      "lib_summaries_cloudlist",
+      "lib_summaries_cloudupdate",
+      "lib_tests_pricing_test",
+      "lib_tests_transcripts_test",
+      "lib_tests_transcripts_test_f",
+      "lib_tests_upload_accept_test",
+      "lib_tests_upload_accept_test_f",
+      "lib_transcripts",
+      "lib_transcripts_addtranscriptfiles",
+      "lib_transcripts_combinetranscripts",
+      "lib_transcripts_comparetranscriptnames",
+      "lib_transcripts_movetranscriptfile",
+      "lib_transcripts_transcriptfile",
+      "lib_types",
+      "lib_types_jobstatus",
+      "lib_types_lang",
+      "lib_types_summary",
+      "lib_upload_accept",
+      "lib_upload_accept_acceptsfile",
+      "lib_upload_accept_skippedmessage",
+      "lib_upload_accept_uploadzone",
+      "lib_upload_accept_zone_takes"
+    ],
+    "1": [
       "app_api_auth_logout_route",
       "app_api_auth_logout_route_post",
       "app_api_auth_passkey_login_begin_route",
@@ -66,7 +135,7 @@
       "lib_tests_session_test",
       "lib_tests_session_test_p"
     ],
-    "1": [
+    "2": [
       "app_api_generate_route",
       "app_api_generate_route_cleantranscript",
       "app_api_generate_route_post",
@@ -126,7 +195,7 @@
       "lib_translate_split_splithtmlfortranslation",
       "lib_types_summaryusage"
     ],
-    "2": [
+    "3": [
       "app_bookpanel",
       "app_bookpanel_bookpanel",
       "app_bookpanel_iconbook",
@@ -161,64 +230,9 @@
       "lib_service_date_parseservicedate",
       "lib_service_date_servicedateonly",
       "lib_service_date_servicedateparts",
-      "lib_summaries",
-      "lib_summaries_clouddelete",
-      "lib_summaries_cloudget",
-      "lib_summaries_cloudlist",
-      "lib_summaries_cloudupdate",
       "lib_tests_service_date_test",
-      "lib_types",
-      "lib_types_jobstatus",
-      "lib_types_lang",
-      "lib_types_summary",
       "lib_util_downloadblob",
       "lib_util_escapexml"
-    ],
-    "3": [
-      "app_page",
-      "app_page_announce",
-      "app_page_bookpanel",
-      "app_page_canvastopayload",
-      "app_page_elapsedtimer",
-      "app_page_empty_meta",
-      "app_page_filename",
-      "app_page_filetopayloads",
-      "app_page_formatentrydate",
-      "app_page_iconalert",
-      "app_page_iconcheck",
-      "app_page_iconchevron",
-      "app_page_iconclock",
-      "app_page_iconclose",
-      "app_page_iconcoin",
-      "app_page_iconcross",
-      "app_page_icondownload",
-      "app_page_iconmove",
-      "app_page_iconplus",
-      "app_page_imagepayload",
-      "app_page_imagetobase64",
-      "app_page_job",
-      "app_page_lang_label",
-      "app_page_metadata",
-      "app_page_page",
-      "app_page_pdftoimages",
-      "app_page_playchime",
-      "app_page_primealerts",
-      "app_page_readerr",
-      "app_page_registerpush",
-      "app_page_sermorizer",
-      "app_page_splittranscript",
-      "app_page_status",
-      "app_page_stitchparts",
-      "app_page_upsert",
-      "app_page_urlbase64touint8array",
-      "app_page_waitforrow",
-      "lib_tests_upload_accept_test",
-      "lib_tests_upload_accept_test_f",
-      "lib_upload_accept",
-      "lib_upload_accept_acceptsfile",
-      "lib_upload_accept_skippedmessage",
-      "lib_upload_accept_uploadzone",
-      "lib_upload_accept_zone_takes"
     ],
     "4": [
       "eslint",
@@ -317,6 +331,33 @@
       "tsconfig_include"
     ],
     "7": [
+      "app_api_summaries_upload_route",
+      "app_api_summaries_upload_route_besttitle",
+      "app_api_summaries_upload_route_body",
+      "app_api_summaries_upload_route_item",
+      "app_api_summaries_upload_route_parsed",
+      "app_api_summaries_upload_route_parseitem",
+      "app_api_summaries_upload_route_post",
+      "app_page_filename",
+      "app_page_stitchparts",
+      "lib_import_parse",
+      "lib_import_parse_detectlang",
+      "lib_import_parse_importgroupkey",
+      "lib_import_parse_isvalidymd",
+      "lib_import_parse_parsefilename",
+      "lib_stitch",
+      "lib_stitch_stitchpartsserver",
+      "lib_tests_import_parse_test",
+      "lib_tests_stitch_test",
+      "lib_tests_util_test",
+      "lib_util",
+      "lib_util_decodeentities",
+      "lib_util_entity",
+      "lib_util_escapehtml",
+      "lib_util_extracthtmltitle",
+      "lib_util_slug"
+    ],
+    "8": [
       "anthropic_ai_sdk",
       "jszip",
       "next",
@@ -340,31 +381,6 @@
       "simplewebauthn_server",
       "supabase_supabase_js",
       "web_push"
-    ],
-    "8": [
-      "app_api_summaries_upload_route",
-      "app_api_summaries_upload_route_besttitle",
-      "app_api_summaries_upload_route_body",
-      "app_api_summaries_upload_route_item",
-      "app_api_summaries_upload_route_parsed",
-      "app_api_summaries_upload_route_parseitem",
-      "app_api_summaries_upload_route_post",
-      "lib_import_parse",
-      "lib_import_parse_detectlang",
-      "lib_import_parse_importgroupkey",
-      "lib_import_parse_isvalidymd",
-      "lib_import_parse_parsefilename",
-      "lib_stitch",
-      "lib_stitch_stitchpartsserver",
-      "lib_tests_import_parse_test",
-      "lib_tests_stitch_test",
-      "lib_tests_util_test",
-      "lib_util",
-      "lib_util_decodeentities",
-      "lib_util_entity",
-      "lib_util_escapehtml",
-      "lib_util_extracthtmltitle",
-      "lib_util_slug"
     ],
     "9": [
       "app_authgate",
@@ -429,16 +445,6 @@
       "app_api_summaries_id_route_patchbody"
     ],
     "14": [
-      "lib_tests_transcripts_test",
-      "lib_tests_transcripts_test_f",
-      "lib_transcripts",
-      "lib_transcripts_addtranscriptfiles",
-      "lib_transcripts_combinetranscripts",
-      "lib_transcripts_comparetranscriptnames",
-      "lib_transcripts_movetranscriptfile",
-      "lib_transcripts_transcriptfile"
-    ],
-    "15": [
       "lib_translate_split",
       "lib_translate_split_extracttitletext",
       "lib_translate_split_font_swap",
@@ -447,76 +453,61 @@
       "lib_translate_split_swapfonts",
       "lib_translate_split_withlang"
     ],
-    "16": [
-      "lib_pricing",
-      "lib_pricing_formatcost",
-      "lib_pricing_per_m",
-      "lib_pricing_totaltokens",
-      "lib_pricing_usagetocost",
-      "lib_tests_pricing_test"
-    ],
-    "17": [
+    "15": [
       "next_config",
       "next_config_cspdirectives",
       "next_config_nextconfig",
       "next_config_securityheaders"
     ],
-    "18": [
+    "16": [
       "eslint_config",
       "eslint_config_compat",
       "eslint_config_dirname"
     ],
-    "19": [
+    "17": [
       "lib_tests_summaries_server_test",
       "lib_tests_summaries_server_test_captured",
       "lib_tests_summaries_server_test_fakeclient"
     ],
-    "20": [
+    "18": [
       "vercel",
       "vercel_fluid",
       "vercel_schema"
     ],
-    "21": [
+    "19": [
       "app_manifest",
       "app_manifest_manifest"
     ],
-    "22": [
-      "app_scenehero",
-      "app_scenehero_scenehero"
-    ],
-    "23": [
+    "20": [
       "public_sw"
     ],
-    "24": [
+    "21": [
       "vitest_config"
     ]
   },
   "cohesion": {
-    "0": 0.09375,
-    "1": 0.09134906231094979,
-    "2": 0.09468599033816426,
-    "3": 0.06553911205073996,
+    "0": 0.052917232021709636,
+    "1": 0.09375,
+    "2": 0.09134906231094979,
+    "3": 0.11561561561561562,
     "4": 0.06060606060606061,
     "5": 0.12183908045977011,
     "6": 0.07407407407407407,
-    "7": 0.08695652173913043,
-    "8": 0.16996047430830039,
+    "7": 0.15,
+    "8": 0.08695652173913043,
     "9": 0.1794871794871795,
     "10": 0.2878787878787879,
     "11": 0.4,
     "12": 0.2222222222222222,
     "13": 0.39285714285714285,
-    "14": 0.4642857142857143,
-    "15": 0.42857142857142855,
-    "16": 0.5333333333333333,
-    "17": 0.5,
+    "14": 0.42857142857142855,
+    "15": 0.5,
+    "16": 0.6666666666666666,
+    "17": 0.6666666666666666,
     "18": 0.6666666666666666,
-    "19": 0.6666666666666666,
-    "20": 0.6666666666666666,
-    "21": 1.0,
-    "22": 1.0,
-    "23": 1.0,
-    "24": 1.0
+    "19": 1.0,
+    "20": 1.0,
+    "21": 1.0
   },
   "gods": [
     {
@@ -550,6 +541,11 @@
       "degree": 16
     },
     {
+      "id": "app_page_sermorizer",
+      "label": "Sermorizer()",
+      "degree": 14
+    },
+    {
       "id": "lib_auth_server_getauthconfig",
       "label": "getAuthConfig()",
       "degree": 14
@@ -560,14 +556,9 @@
       "degree": 13
     },
     {
-      "id": "lib_auth_server_setsessioncookie",
-      "label": "setSessionCookie()",
-      "degree": 10
-    },
-    {
-      "id": "lib_html_structure_findstructuralproblems",
-      "label": "findStructuralProblems()",
-      "degree": 10
+      "id": "lib_types_lang",
+      "label": "Lang",
+      "degree": 11
     }
   ],
   "surprises": [
@@ -581,17 +572,6 @@
       "confidence": "INFERRED",
       "relation": "indirect_call",
       "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; bridges separate communities"
-    },
-    {
-      "source": "Sermorizer()",
-      "target": "f()",
-      "source_files": [
-        "app/page.tsx",
-        "lib/__tests__/upload-accept.test.ts"
-      ],
-      "confidence": "INFERRED",
-      "relation": "indirect_call",
-      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `f()` unexpectedly reaches hub `Sermorizer()`"
     },
     {
       "source": "bumpAttempt()",
@@ -625,23 +605,34 @@
       "confidence": "EXTRACTED",
       "relation": "calls",
       "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "clearAttempt()",
+      "target": "withSupabaseRetry()",
+      "source_files": [
+        "app/api/auth/passcode/route.ts",
+        "lib/supabase-server.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
     }
   ],
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `dependencies` connect `Community 7` to `Community 4`?",
-      "why": "High betweenness centrality (0.156) - this node is a cross-community bridge."
+      "question": "Why does `buildEpub()` connect `Community 3` to `Community 8`?",
+      "why": "High betweenness centrality (0.186) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `buildEpub()` connect `Community 2` to `Community 7`?",
-      "why": "High betweenness centrality (0.154) - this node is a cross-community bridge."
+      "question": "Why does `dependencies` connect `Community 8` to `Community 4`?",
+      "why": "High betweenness centrality (0.186) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `jszip` connect `Community 7` to `Community 2`?",
-      "why": "High betweenness centrality (0.152) - this node is a cross-community bridge."
+      "question": "Why does `jszip` connect `Community 8` to `Community 3`?",
+      "why": "High betweenness centrality (0.183) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
@@ -651,17 +642,17 @@
     {
       "type": "low_cohesion",
       "question": "Should `Community 0` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09375 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.052917232021709636 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 1` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09134906231094979 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09375 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 2` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09468599033816426 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09134906231094979 - nodes in this community are weakly interconnected."
     }
   ]
 }
