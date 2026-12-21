@@ -1,5 +1,8 @@
 # Sermorizer는 이렇게 작동합니다
 
+> **Sermorizer** = *sermon*(설교) + *summarize*(요약하다) + *-r*(~하는 이) —
+> 설교를 요약해 주는 이라는 뜻입니다.
+
 **English:** [ARCHITECTURE.md](ARCHITECTURE.md) — 파일과 경로까지 담은 자세한 그림이 있습니다.
 
 실제 코드를 바탕으로 그린 그림입니다. 로그인부터 요약 완성까지의 흐름을 한 장에 담았습니다.

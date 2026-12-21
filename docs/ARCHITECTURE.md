@@ -1,5 +1,8 @@
 # How Sermorizer works
 
+> **Sermorizer** = *sermon* + *summarize* + *-r* (the one who does it) —
+> the one who summarizes sermons.
+
 **한국어:** [ARCHITECTURE.ko.md](ARCHITECTURE.ko.md)
 
 Drawn from the code as it stands, not from intentions. It opens with the
