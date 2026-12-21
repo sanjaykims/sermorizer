@@ -6,14 +6,17 @@
 **한국어:** [ARCHITECTURE.ko.md](ARCHITECTURE.ko.md)
 
 Drawn from the code as it stands, not from intentions. It opens with the
-whole journey on one page; the sections after it name the file or route that
-does each piece of work, so a reader can go straight to it.
+whole journey on one page, from the Sunday sermon to the finished summary;
+the sections after it name the file or route that does each piece of work,
+so a reader can go straight to it.
 
 ## At a glance
 
 ![How Sermorizer works, in one picture](architecture.en.png)
 
-Purple boxes are steps the app itself takes; teal ones are outside services.
+It starts from the sermon itself. Grey boxes are what I do — record it, write
+notes, turn the recording into a transcript; purple boxes are steps the app
+takes; teal ones are outside services.
 The picture is also kept as Mermaid source, so it can be edited and redrawn:
 
 <details>
@@ -21,8 +24,11 @@ The picture is also kept as Mermaid source, so it can be edited and redrawn:
 
 ```mermaid
 flowchart TB
-    login["Sign in<br/>passkey or passcode"]
-    upload["Upload sermon files<br/>transcript · notes · bulletin,<br/>tidied in the browser"]
+    sermon(["Sermon<br/>Sunday service"])
+    rec["Record<br/>I record the sermon"]
+    note["Handwrite notes<br/>notes · bulletin photos"]
+    tx["Transcribe<br/>recording → text .txt<br/>Clova Note"]
+    upload["Upload to Sermorizer<br/>after signing in,<br/>files tidied in the browser"]
     proof["Proofread (optional)<br/>falls back to the raw text"]
     size{"Transcript length"}
     one["Written in one go<br/>up to 12,000 characters"]
@@ -34,31 +40,35 @@ flowchart TB
     push["Push notification<br/>to every enrolled device"]
     view["View the result<br/>download ·<br/>English · Chinese"]
 
-    login --> upload --> proof --> size
+    sermon --> rec
+    sermon --> note
+    rec --> tx
+    tx --> upload
+    note --> upload
+    upload --> proof --> size
     size --> one
     size --> many
-    subgraph write[" "]
-        direction LR
-        one <--> claude <--> many
-    end
-    style write fill:#ffffff,stroke:#ffffff
+    one <--> claude <--> many
     one --> finish
     many --> finish
     finish --> save --> db
-    login -. "login data stored" .-> db
+    upload -. "login data" .-> db
     save --> push
     save --> view
 
     subgraph legend["Legend"]
         direction LR
+        lme["What I do"]
         la["App step"]
         lb[("Outside service")]
     end
 
+    classDef me fill:#f1f1f1,stroke:#8a8a8a,color:#2b2b2b,stroke-width:1.5px
     classDef app fill:#efe9fb,stroke:#7c5cc4,color:#2b1d52,stroke-width:1.5px
     classDef ext fill:#e3f4f2,stroke:#2a8c80,color:#0f3d37,stroke-width:1.5px
     classDef choice fill:#f7f4fd,stroke:#7c5cc4,color:#2b1d52
-    class login,upload,proof,one,many,finish,save,push,view,la app
+    class sermon,rec,note,tx,lme me
+    class upload,proof,one,many,finish,save,push,view,la app
     class claude,db,lb ext
     class size choice
     style legend fill:#ffffff,stroke:#cfcfcf
