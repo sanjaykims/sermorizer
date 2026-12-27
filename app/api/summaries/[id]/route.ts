@@ -7,7 +7,8 @@ import {
   updateSummaryServer,
 } from "@/lib/summaries-server";
 import { supabaseAdminAvailable } from "@/lib/supabase-server";
-import type { JobStatus, Lang } from "@/lib/types";
+import { isChurchId } from "@/lib/churches";
+import type { ChurchId, JobStatus, Lang } from "@/lib/types";
 
 export const runtime = "nodejs";
 
@@ -16,6 +17,7 @@ type Ctx = { params: Promise<{ id: string }> };
 type PatchBody = {
   docs?: Partial<Record<Lang, string>>;
   title?: string;
+  church?: ChurchId;
   status?: JobStatus;
   error?: string | null;
   parts?: Record<string, string>;
@@ -67,6 +69,7 @@ export async function PATCH(req: Request, ctx: Ctx): Promise<Response> {
     // through to the DB.
     const patch: PatchBody = {};
     if (typeof raw.title === "string") patch.title = raw.title.slice(0, 500);
+    if (isChurchId(raw.church)) patch.church = raw.church;
     if (typeof raw.status === "string" && ALLOWED_STATUS.has(raw.status)) {
       patch.status = raw.status as JobStatus;
     }

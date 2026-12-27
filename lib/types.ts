@@ -1,6 +1,8 @@
 /* Shared types used by both client (lib/summaries) and server (lib/summaries-server). */
 
 export type Lang = "ko" | "en" | "zh";
+/** Which church a sermon belongs to — see lib/churches.ts. */
+export type ChurchId = "galilee" | "beautiful";
 export type JobStatus = "generating" | "translating" | "done" | "error";
 
 /** Cumulative Anthropic token usage for one summary across every call we
@@ -15,6 +17,7 @@ export type SummaryUsage = {
 export type Summary = {
   id: string;
   title: string;
+  church: ChurchId;
   createdAt: number;
   serviceDate?: string;
   occasion?: string;

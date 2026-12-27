@@ -3,11 +3,13 @@
    routed through an authenticated API route. */
 
 import { getSupabaseAdmin, withSupabaseRetry } from "./supabase-server";
-import type { JobStatus, Lang, Summary, SummaryUsage } from "./types";
+import { toChurchId } from "./churches";
+import type { ChurchId, JobStatus, Lang, Summary, SummaryUsage } from "./types";
 
 type Row = {
   id: string;
   title: string;
+  church: string;
   service_date: string | null;
   occasion: string | null;
   docs: Partial<Record<Lang, string>> | null;
@@ -48,6 +50,7 @@ function toSummary(r: Row): Summary {
   return {
     id: r.id,
     title: r.title,
+    church: toChurchId(r.church),
     createdAt: r.created_at ? new Date(r.created_at).getTime() : Date.now(),
     serviceDate: r.service_date ?? undefined,
     occasion: r.occasion ?? undefined,
@@ -71,7 +74,7 @@ export async function listSummariesServer(): Promise<Summary[]> {
     // (with parts) by id when it actually needs them.
     const { data, error } = await supa
       .from("summaries")
-      .select("id,title,service_date,occasion,docs,status,error,usage,created_at")
+      .select("id,title,church,service_date,occasion,docs,status,error,usage,created_at")
       .order("created_at", { ascending: false })
       .limit(200);
     if (error) throw new Error(error.message);
@@ -94,6 +97,7 @@ export async function getSummaryServer(id: string): Promise<Summary | null> {
 
 export async function insertSummaryServer(input: {
   title: string;
+  church?: ChurchId;
   serviceDate?: string;
   occasion?: string;
   docs?: Partial<Record<Lang, string>>;
@@ -106,6 +110,7 @@ export async function insertSummaryServer(input: {
       .from("summaries")
       .insert({
         title: input.title,
+        church: toChurchId(input.church),
         service_date: input.serviceDate ?? null,
         occasion: input.occasion ?? null,
         docs: input.docs ?? {},
@@ -133,14 +138,15 @@ export async function insertSummaryServer(input: {
  * - The reset UPDATE re-checks status='error' (compare-and-set), so if the row
  *   changed between the lookup and the reset — e.g. a concurrent retry claimed
  *   it first — we fall through to a fresh insert instead of clobbering it.
- * - Reuse requires a real title + service date so two genuinely different
- *   sermons are never collapsed onto one row.
+ * - Reuse requires a real title + service date, and the same church, so two
+ *   genuinely different sermons are never collapsed onto one row.
  * On reuse the row is fully reset (parts / proofread_parts cleared, status
  * back to generating). Falls back to a fresh insert when nothing is safe to
  * reuse.
  */
 export async function claimPendingSummaryServer(input: {
   title: string;
+  church?: ChurchId;
   serviceDate?: string;
   occasion?: string;
   genToken?: string;
@@ -163,6 +169,7 @@ export async function claimPendingSummaryServer(input: {
         .select("id, docs, status")
         .eq("title", title)
         .eq("service_date", date)
+        .eq("church", toChurchId(input.church))
         .or(`status.eq.error,and(status.eq.generating,created_at.lt.${staleTs})`)
         .gte("created_at", dayAgo)
         .order("created_at", { ascending: false })
@@ -318,6 +325,7 @@ export async function updateSummaryServer(
   patch: {
     docs?: Partial<Record<Lang, string>>;
     title?: string;
+    church?: ChurchId;
     status?: JobStatus;
     error?: string | null;
     parts?: Record<string, string>;

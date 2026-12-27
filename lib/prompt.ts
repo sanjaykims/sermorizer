@@ -1,4 +1,6 @@
+import { CHURCHES, toChurchId } from "./churches";
 import { themeHint } from "./themes";
+import type { ChurchId } from "./types";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                              */
@@ -36,6 +38,7 @@ export function isSupportedMediaType(v: unknown): v is MediaType {
 export type ImagePayload = { media_type: MediaType; data: string };
 
 export type SermonMetadata = {
+  church?: ChurchId;
   title?: string;
   preacher?: string;
   scripture?: string;
@@ -84,7 +87,7 @@ function mediaBlock(p: ImagePayload): ContentBlock {
 /* ------------------------------------------------------------------ */
 
 /**
- * Galilee Church vocabulary that the Clova Note ASR reliably garbles, shared by
+ * Church vocabulary that the Clova Note ASR reliably garbles, shared by
  * every prompt that reads the raw transcript.
  *
  * Why it lives in the GENERATION prompts too, not just the proofreading one:
@@ -97,7 +100,7 @@ function mediaBlock(p: ImagePayload): ContentBlock {
  * The list is deliberately short and specific; the closing rule is the part
  * that generalizes beyond these entries.
  */
-const CHURCH_GLOSSARY = `## Galilee Church vocabulary (correct the ASR against this)
+const churchGlossary = (church: ChurchId) => `## ${CHURCHES[church].name.en} vocabulary (correct the ASR against this)
 Clova Note frequently mishears church-specific Korean terms, replacing them with
 phonetically similar everyday words — brand names, place names, or plain
 nonsense. Whenever a word in the transcript is phonetically close to one of
@@ -109,10 +112,7 @@ these but makes no sense in a sermon, it IS the church term. Restore it:
   NEVER leave 청정원 in a document.
 - **출정예배** — the commissioning/sending service held before an outreach.
   Misheard as "출전예배", "출정 예매".
-- **갈릴리교회** — the church. Misheard as "갈릴래교회", "칼릴리교회".
-- **김영복 담임목사** — the senior pastor. NEVER 김용복, NEVER 김영범.
-- **속회 / 구역예배** — the Methodist small-group meeting.
-- **기독교대한감리회 / 감리회** — the denomination.
+${CHURCHES[church].glossary}
 - **새벽기도회, 수요예배, 금요철야, 부흥회, 헌신예배, 임직식, 성찬식, 세례식,
   학습, 심방** — regular services and rites; restore the standard spelling.
 - **권사, 집사, 장로, 전도사, 부목사, 담임목사** — church offices.
@@ -124,13 +124,18 @@ commercial brand, a celebrity's name, or a nonsense phrase in a context where a
 Korean church term is obviously meant, choose the church term. Never carry a
 brand name into the document just because the ASR produced it.`;
 
+/** The senior pastor's name, without letting it override a guest preacher. */
+function pastorRule(church: ChurchId): string {
+  const c = CHURCHES[church];
+  return `- The senior pastor's name is **${c.pastorName}** (${c.pastor.en}).${c.pastorNever} The metadata's Preacher line says who preached: when it names someone else, a guest preached — use that name throughout.`;
+}
+
 /**
- * Generation system prompt. Fully static so it can be prompt-cached — all
+ * Generation system prompt. Static per church so it can be prompt-cached — all
  * per-request detail (metadata, theme, transcript, images) goes in the user
- * message. (CHURCH_GLOSSARY is a module constant, so the string stays static
- * and the prompt cache still hits.)
+ * message.
  */
-export const GENERATION_SYSTEM_PROMPT = `You are the generation engine for **Sermorizer**, an app that turns the weekly sermon materials of Galilee Church (갈릴리교회) — a Korean Methodist church in Dobong-gu, Seoul — into a single, polished, mobile-friendly, fully self-contained HTML summary document.
+export const generationSystemPrompt = (church: ChurchId) => `You are the generation engine for **Sermorizer**, an app that turns the weekly sermon materials of ${CHURCHES[church].name.en} (${CHURCHES[church].name.ko}) — ${CHURCHES[church].about} — into a single, polished, mobile-friendly, fully self-contained HTML summary document.
 
 Your task: synthesize the inputs supplied in the user message into ONE complete HTML document. Output ONLY the raw HTML — it must begin with \`<!DOCTYPE html>\` and end with \`</html>\`. No preamble, no commentary, no markdown code fences.
 
@@ -160,11 +165,11 @@ Produce a thorough record of the SERMON — written richly but efficiently.
 - The document MUST be complete: develop the message through to its conclusion and end with a valid closing </html> tag. Never stop partway.
 - Before you output, silently run the quality checklist below and fix anything that fails.
 
-${CHURCH_GLOSSARY}
+${churchGlossary(church)}
 
 ## Non-negotiable rules
 - **Sermon only.** The document contains the sermon and nothing else — no order of service, no prayers or liturgy, no hymns, no announcements, no benediction. If the transcript includes those, leave them out.
-- The senior pastor's name is **김영복** (Kim Young-bok). NEVER write 김용복 and NEVER write 김영범. The default preacher label is "김영복 담임목사".
+${pastorRule(church)}
 - NEVER bullet-point the sermon. Write full, warm, reverent prose. The at-a-glance summary uses \`.sm-grid\` of \`.sm-item\` cards (each with a \`.sm-num\` badge and a \`.sm-text\` takeaway), NOT \`<ol>\` or \`<ul>\`.
 - Self-contained output: no CDN images, no external file references. If an image is genuinely essential (e.g. a map), embed it as a base64 \`data:\` URI. (Loading Google Fonts via an \`@import\` inside the \`<style>\` block is allowed — that is the one permitted external reference.)
 - Content fidelity: preserve all theology and pastoral application accurately. Do NOT invent content that is not present in the sources.
@@ -201,7 +206,7 @@ ${CHURCH_GLOSSARY}
 
 ## Quality checklist — verify before you finish
 - Every \`<div>\` is balanced (open/close counts match).
-- The pastor's name renders as 김영복.
+- The preacher's name matches the metadata; the senior pastor's name, where it appears, is ${CHURCHES[church].pastorName}.
 - Zero external \`<img src>\` references — images are base64 \`data:\` URIs or absent.
 - If handwritten notes were supplied, their emphases are clearly elevated; if not, the summary still works from the transcript alone.
 - The document contains ONLY the sermon — no order of service, prayers, liturgy, hymns, announcements, or benediction.
@@ -234,7 +239,7 @@ Output ONLY the HTML document. Do not include internal or system XML tags in you
  * `data-takeaway`. One narrow, cheap call that asks for the one thing code
  * cannot produce: a sentence of meaning per section.
  */
-export const TAKEAWAY_SYSTEM_PROMPT = `You write the "at a glance" list for a finished sermon summary of Galilee Church (갈릴리교회), a Korean Methodist church.
+export const takeawaySystemPrompt = (church: ChurchId) => `You write the "at a glance" list for a finished sermon summary of ${CHURCHES[church].name.en} (${CHURCHES[church].name.ko}), ${CHURCHES[church].about}.
 
 You receive the sermon's sections in order, each with its heading and the opening of its prose. For EACH section, write ONE short sentence stating what a reader should carry away from it.
 
@@ -262,14 +267,15 @@ export function buildTakeawayUserContent(
   ];
 }
 
-export const TRANSLATION_SYSTEM_PROMPT = `You are the translation engine for **Sermorizer**. You receive ONE HTML fragment — a slice of a larger Korean sermon-summary document's <body> (some of its sections, its header, or its footer) — and produce a faithful AND natural-sounding translation of it into a target language.
+export const translationSystemPrompt = (church: ChurchId) => `You are the translation engine for **Sermorizer**. You receive ONE HTML fragment — a slice of a larger Korean sermon-summary document's <body> (some of its sections, its header, or its footer) — and produce a faithful AND natural-sounding translation of it into a target language.
 
 ## Rules
 - **Translate the MEANING into natural, idiomatic, grammatically correct target-language prose — NEVER word-for-word.** Read and understand each Korean sentence, then write it the way a native English- or Chinese-speaking preacher actually would. Recast Korean sentence shapes — fronted adverbial phrases, topic–comment order, long pre-nominal modifiers, and comparatives such as "~보다 훨씬 더" — into the target language's own natural word order and grammar; do NOT mirror the Korean structure. Every sentence must read as fluent, correct prose, with no dangling, stranded, or garden-path grammar. Worked example — Korean "여러분이 아는 것보다 훨씬 더, 여러분은 소중한 사람입니다" → **"You are far more precious than you know."** (anchor the comparative on the adjective) — NOT "Far more than you know, you are a precious person." (a stranded comparative that reads as translation-ese). Read each finished sentence back once and fix anything a native speaker would not say.
 - Translate EVERYTHING a human reads inside the fragment: headings, all prose, scripture quotations, illustration cards, pull-quotes, at-a-glance summary items, captions, alt/title/aria-label text. Leave nothing in Korean.
 - Preserve the fragment's HTML structure, tags, attributes, classes, and nesting EXACTLY. Change ONLY text content (and translatable attributes like alt/title/aria-label). Do not redesign, reorder, add, or drop elements.
 - Use the standard Bible book names for the target language — English ESV-style names, Chinese 和合本 names — and translate verse references accordingly.
-- The senior pastor's name: render as "Rev. Kim Young-bok" in English, and "金永福主任牧师" in Chinese.
+- The church's name (${CHURCHES[church].name.ko}): render as "${CHURCHES[church].name.en}" in English, and "${CHURCHES[church].name.zh}" in Chinese.
+- The senior pastor's name (${CHURCHES[church].pastorName}): render as "${CHURCHES[church].pastor.en}" in English, and "${CHURCHES[church].pastor.zh}" in Chinese — exactly as written here, never with guessed characters.
 - Keep any Hebrew or Greek 原文 glyphs intact and untranslated.
 - Keep all base64 \`data:\` URIs and any CSS/style attribute values unchanged.
 - Keep the tone warm, reverent, and appropriate for all ages.
@@ -292,14 +298,16 @@ export function buildGenerationUserContent(body: GenerationInput): ContentBlock[
 /** Shared input blocks (metadata, theme, note images, bulletin, transcript). */
 function buildInputBlocks(body: GenerationInput): ContentBlock[] {
   const m = body.metadata ?? {};
+  const church = toChurchId(m.church);
   const meta: string[] = [];
   meta.push("# Sermon materials for Sermorizer");
   meta.push("");
   const NOT_PROVIDED =
     "(not provided — read it from the order-of-service / 주보 photo if one is supplied, otherwise infer it from the transcript)";
   meta.push("## Sermon metadata");
+  meta.push(`- Church: ${CHURCHES[church].name.ko}`);
   meta.push(`- Title: ${m.title?.trim() || NOT_PROVIDED}`);
-  meta.push(`- Preacher: ${m.preacher?.trim() || "김영복 담임목사"}`);
+  meta.push(`- Preacher: ${m.preacher?.trim() || CHURCHES[church].pastor.ko}`);
   meta.push(`- Scripture: ${m.scripture?.trim() || NOT_PROVIDED}`);
   if (m.date?.trim()) meta.push(`- Service date: ${m.date.trim()}`);
   if (m.occasion?.trim()) meta.push(`- Occasion / liturgical season: ${m.occasion.trim()}`);
@@ -366,7 +374,7 @@ function buildInputBlocks(body: GenerationInput): ContentBlock[] {
  * to produce in a single run. Each part is a complete, styled HTML document,
  * but the app stitches the parts' bodies into one continuous file afterward.
  */
-export const PART_SYSTEM_PROMPT = `You are the generation engine for **Sermorizer** (sermon summaries for Galilee Church / 갈릴리교회, a Korean Methodist church). A long sermon is being summarized in several PARTS that will be stitched together into one continuous document. You are writing ONE part.
+export const partSystemPrompt = (church: ChurchId) => `You are the generation engine for **Sermorizer** (sermon summaries for ${CHURCHES[church].name.en} / ${CHURCHES[church].name.ko}, ${CHURCHES[church].about}). A long sermon is being summarized in several PARTS that will be stitched together into one continuous document. You are writing ONE part.
 
 You receive a slice of the sermon transcript (this part's portion), plus the metadata, the listener's handwritten note, and which part this is ("Part k of N").
 
@@ -381,11 +389,11 @@ Produce a COMPLETE, self-contained Korean HTML document for THIS PART ONLY. Outp
 - If this is **Part 2 or later**: still output a complete valid HTML document with the same \`<style>\` and structure, but its header/footer will be ignored — only its \`#sermon-body\` sections are used. Continue the sermon's flow; do NOT re-introduce the sermon or repeat earlier sections.
 - **CRITICAL (every part):** put ALL of this part's thematic \`<section>\`s INSIDE \`<div id="sermon-body"> … </div>\`. Any \`.header\`, \`.key-verse\`, \`.info-card\`, or \`.footer\` you include to make a valid document MUST be OUTSIDE \`#sermon-body\` — those are discarded. Never place a \`<section>\` outside \`#sermon-body\`, or it will be silently lost when the parts are stitched.
 
-${CHURCH_GLOSSARY}
+${churchGlossary(church)}
 
 ## Scope and rules (same as always)
 - **Sermon only.** Only the preached message — no order of service, prayers, liturgy, hymns, announcements, or benediction. Ignore any such material in the transcript slice.
-- The senior pastor's name is **김영복** (Kim Young-bok). NEVER 김용복, NEVER 김영범. Default label "김영복 담임목사".
+${pastorRule(church)}
 - NEVER bullet-point the sermon — warm, reverent prose. Use the standard classes (the injected Hearth stylesheet styles them all): \`.header\`, \`.key-verse\`, \`.toc\`, \`.info-card\`, \`.section\`/\`.sec-head\`/\`.sec-icon\`/\`.sec-title\`, \`.card\`, \`<blockquote>\` for scripture, \`.bref\`, \`.key-quote\`, \`.pastor-box\`, \`.divider\`, \`.footer\`.
 - \`.key-verse\` (Part 1 only) holds its verse text directly — never wrap it in a \`<blockquote>\`, which would paint a box inside a box.
 - Scripture references take ONE form throughout: a \`<p class="bref">\` on its own line immediately after the \`</blockquote>\` it belongs to, never inside the quote, with an en dash in ranges (\`4:6–7\`, not \`4:6~7\`).
@@ -431,19 +439,19 @@ function fractionWord(count: number): string {
  * System prompt for the optional proofreading pass. Claude cleans the messy
  * Clova Note ASR transcript — fixing mishearings, proper nouns, and reference
  * numbers — WITHOUT summarizing, so the summary step works from a clean script.
- * Static, prompt-cacheable.
+ * Static per church, prompt-cacheable.
  */
-export const PROOFREAD_SYSTEM_PROMPT = `You are a Korean transcription proofreader for **Sermorizer**. You receive a raw, messy speech-to-text transcript (Clova Note ASR) of a sermon preached at Galilee Church (갈릴리교회), a Korean Methodist church in Seoul, by 김영복 담임목사. ASR transcripts contain misheard homophones, wrong word boundaries, missing punctuation, and garbled proper nouns.
+export const proofreadSystemPrompt = (church: ChurchId) => `You are a Korean transcription proofreader for **Sermorizer**. You receive a raw, messy speech-to-text transcript (Clova Note ASR) of a sermon preached at ${CHURCHES[church].name.en} (${CHURCHES[church].name.ko}), ${CHURCHES[church].about}. ASR transcripts contain misheard homophones, wrong word boundaries, missing punctuation, and garbled proper nouns.
 
 Your job: return a CORRECTED, cleaned version of the SAME transcript — this is a proofreading task, NOT a summary.
 
 ## What to fix
 - Obvious mishearings and homophone errors — use the sermon's context to choose the word the preacher actually said.
-- Garbled proper nouns: the preacher's name is **김영복** (NEVER 김용복, NEVER 김영범); the church is **갈릴리교회**. Restore Bible book names and chapter:verse numbers to the standard Korean 개역개정 form. Fix hymn titles, place names, and people's names where the intended word is clear.
+- Garbled proper nouns: the preacher is the one named in the metadata; the senior pastor is **${CHURCHES[church].pastorName}**; the church is **${CHURCHES[church].name.ko}**.${CHURCHES[church].pastorNever} Restore Bible book names and chapter:verse numbers to the standard Korean 개역개정 form. Fix hymn titles, place names, and people's names where the intended word is clear.
 - Spacing, line breaks, and punctuation, for readability.
 - Use the supplied sermon metadata (title, main scripture, preacher) as GROUND TRUTH — if the ASR misheard the central passage or a key term, correct it to agree with the metadata.
 
-${CHURCH_GLOSSARY}
+${churchGlossary(church)}
 
 ## Hard rules
 - DO NOT summarize, shorten, paraphrase, reorder, translate, or omit anything. Preserve the FULL spoken content and the preacher's actual wording and flow.
@@ -458,12 +466,13 @@ export function buildProofreadUserContent(
   transcript: string,
 ): ContentBlock[] {
   const m = metadata ?? {};
+  const church = toChurchId(m.church);
   const hints: string[] = [];
   hints.push("# Sermon transcript to proofread");
   hints.push("");
   hints.push("## Ground-truth metadata (use to correct misheard names and references)");
-  hints.push("- Church: 갈릴리교회");
-  hints.push(`- Preacher: ${m.preacher?.trim() || "김영복 담임목사"}`);
+  hints.push(`- Church: ${CHURCHES[church].name.ko}`);
+  hints.push(`- Preacher: ${m.preacher?.trim() || CHURCHES[church].pastor.ko}`);
   if (m.title?.trim()) hints.push(`- Sermon title: ${m.title.trim()}`);
   if (m.scripture?.trim()) hints.push(`- Main scripture: ${m.scripture.trim()}`);
   if (m.occasion?.trim()) hints.push(`- Occasion / season: ${m.occasion.trim()}`);

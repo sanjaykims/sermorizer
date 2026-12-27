@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { cloudGet, type Lang, type Summary } from "@/lib/summaries";
 import { buildBookHtml, type BookMeta } from "@/lib/book";
+import { CHURCHES } from "@/lib/churches";
+import type { ChurchId } from "@/lib/types";
 import { buildEpub } from "@/lib/epub";
 import { slug, downloadBlob as dl } from "@/lib/util";
 
@@ -50,13 +52,19 @@ function IconBook() {
   );
 }
 
-export default function BookPanel({ summaries }: { summaries: Summary[] }) {
+export default function BookPanel({
+  summaries,
+  church,
+}: {
+  summaries: Summary[];
+  church: ChurchId;
+}) {
   const [lang, setLang] = useState<Lang>("ko");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [meta, setMeta] = useState({
-    title: "갈릴리교회 설교 모음집",
+    title: `${CHURCHES[church].name.ko} 설교 모음집`,
     subtitle: "",
-    author: "김영복 담임목사",
+    author: CHURCHES[church].pastor.ko,
     year: String(new Date().getFullYear()),
     isbn: "",
     preface: "",
@@ -126,7 +134,7 @@ export default function BookPanel({ summaries }: { summaries: Summary[] }) {
         setMsg(`None of the selected summaries have a ${LANG_LABEL[lang]} version.`);
         return;
       }
-      const bookMeta: BookMeta = { ...meta, lang };
+      const bookMeta: BookMeta = { ...meta, lang, church };
 
       if (action === "epub") {
         const blob = await buildEpub(items, bookMeta);

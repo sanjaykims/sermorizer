@@ -11,6 +11,8 @@ import {
   type Summary,
 } from "@/lib/summaries";
 import { ENHANCE_LAYOUT_CSS } from "@/lib/enhance";
+import { CHURCHES, CHURCH_IDS } from "@/lib/churches";
+import type { ChurchId } from "@/lib/types";
 import { slug, escapeHtml, downloadBlob, extractHtmlTitle } from "@/lib/util";
 import { VAPID_PUBLIC_KEY } from "@/lib/push-key";
 import { usageToCost, formatCost } from "@/lib/pricing";
@@ -32,6 +34,7 @@ const BookPanel = dynamic(() => import("./BookPanel"), { ssr: false, loading: ()
 type Status = "idle" | "generating" | "translating" | "done" | "error";
 
 type Metadata = {
+  church: ChurchId;
   title: string;
   preacher: string;
   scripture: string;
@@ -239,8 +242,9 @@ function IconAlert() {
 }
 
 const EMPTY_META: Metadata = {
+  church: "galilee",
   title: "",
-  preacher: "김영복 담임목사",
+  preacher: CHURCHES.galilee.pastor.ko,
   scripture: "",
   date: "",
   occasion: "",
@@ -996,6 +1000,7 @@ function Sermorizer() {
         (e) => e.status === "generating" || e.status === "translating",
       );
       if (pending) {
+        openChurch(pending.church);
         setCurrentId(pending.id);
         currentIdRef.current = pending.id;
         setStatus(pending.status === "translating" ? "translating" : "generating");
@@ -1132,7 +1137,29 @@ function Sermorizer() {
   }, [entryTranslating]);
 
 
-  function setField(key: keyof Metadata, value: string) {
+  /** Open a church's folder. New sermons, imports and books follow it. The
+   *  preacher switches too, unless a guest's name was typed in. */
+  function openChurch(church: ChurchId) {
+    setMeta((m) => ({
+      ...m,
+      church,
+      preacher:
+        !m.preacher.trim() || m.preacher === CHURCHES[m.church].pastor.ko
+          ? CHURCHES[church].pastor.ko
+          : m.preacher,
+    }));
+  }
+
+  async function moveEntry(id: string, church: ChurchId) {
+    try {
+      await cloudUpdate(id, { church });
+      setHistory((prev) => prev.map((e) => (e.id === id ? { ...e, church } : e)));
+    } catch {
+      window.alert("Could not move this summary — please try again.");
+    }
+  }
+
+  function setField(key: Exclude<keyof Metadata, "church">, value: string) {
     setMeta((m) => ({ ...m, [key]: value }));
   }
 
@@ -1481,6 +1508,7 @@ function Sermorizer() {
       upsert(prev, {
         id: id!,
         title: finalTitle,
+        church: finalRow?.church ?? meta.church,
         createdAt: finalRow?.createdAt ?? Date.now(),
         serviceDate: meta.date.trim() || undefined,
         occasion: meta.occasion.trim() || undefined,
@@ -1645,7 +1673,7 @@ function Sermorizer() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, church: meta.church }),
       });
       if (!res.ok) throw new Error(await readErr(res));
       const j = (await res.json()) as {
@@ -1723,6 +1751,8 @@ function Sermorizer() {
   }
 
   const previewHtml = docs[activeLang] ?? "";
+  const folder = history.filter((e) => e.church === meta.church);
+  const churchName = CHURCHES[meta.church].name.ko;
   const hasAnyDoc = Boolean(docs.ko || docs.en || docs.zh);
 
   return (
@@ -1733,16 +1763,28 @@ function Sermorizer() {
         <h1 className="wordmark">Sermorizer</h1>
         <hr className="rule" />
         <p className="tagline">
-          Turn a week of sermon materials into one beautiful mobile summary ·
-          Galilee Church
+          Turn a week of sermon materials into one beautiful mobile summary
         </p>
       </header>
 
       <div className="util-panels">
-      {history.length > 0 && (
+      <div className="lang-tabs" role="group" aria-label="Church folder">
+        {CHURCH_IDS.map((c) => (
+          <button
+            key={c}
+            type="button"
+            aria-pressed={meta.church === c}
+            className={`lang-tab${meta.church === c ? " active" : ""}`}
+            onClick={() => openChurch(c)}
+          >
+            {CHURCHES[c].name.ko} ({history.filter((e) => e.church === c).length})
+          </button>
+        ))}
+      </div>
+      {folder.length > 0 && (
         <details className="panel history panel-secondary">
           <summary>
-            <IconClock /> Download a past summary ({history.length})
+            <IconClock /> Download a past summary ({folder.length})
             <IconChevron />
           </summary>
           <div className="panel-body">
@@ -1752,7 +1794,7 @@ function Sermorizer() {
             file.
           </p>
           <ul className="hist-list">
-            {history.map((e) => {
+            {folder.map((e) => {
               const inProgress =
                 e.status === "generating" || e.status === "translating";
               const langs = (["ko", "en", "zh"] as Lang[]).filter(
@@ -1810,6 +1852,16 @@ function Sermorizer() {
                             </button>
                           );
                         })}
+                      {CHURCH_IDS.filter((c) => c !== e.church).map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          className="hist-tr"
+                          onClick={() => void moveEntry(e.id, c)}
+                        >
+                          Move to {CHURCHES[c].name.ko}
+                        </button>
+                      ))}
                     </div>
                     <button
                       type="button"
@@ -1838,7 +1890,7 @@ function Sermorizer() {
         <div className="panel-body-inner">
         <p className="hist-note">
           Already have sermon-summary HTML files from before Sermorizer? Drop
-          them in here and they&apos;ll appear in the list above — ready to
+          them in here and they&apos;ll appear in the {churchName} list above — ready to
           download, translate, or include in a book. The standard filename
           (<code>YYYY-MM-DD-occasion-title.html</code>) is best, but any HTML
           will do. Files for the same sermon with <code>-EN</code> /
@@ -1903,7 +1955,8 @@ function Sermorizer() {
             <div className="panel-body">
             <div className="panel-body-inner">
             <p className="hist-note">
-              Actual Anthropic spend per summary, totaled from token usage.
+              Actual Anthropic spend per summary for both churches, totaled from
+              token usage.
               {tracked.length === 0
                 ? " Tracking just started — your next summary will populate this."
                 : " Summaries from before tracking started are shown as “—”."}
@@ -1953,7 +2006,9 @@ function Sermorizer() {
         );
       })()}
 
-      {history.length > 0 && <BookPanel summaries={history} />}
+      {folder.length > 0 && (
+        <BookPanel key={meta.church} summaries={folder} church={meta.church} />
+      )}
       </div>
 
       <div className="layout">
@@ -1965,7 +2020,8 @@ function Sermorizer() {
             Sermon details
           </h2>
           <p className="hint">
-            The transcript is the core input. Date/time and preacher are enough;
+            This sermon is saved under <strong>{churchName}</strong>. The
+            transcript is the core input. Date/time and preacher are enough;
             leave the title and scripture blank when they should be inferred
             from the Clova Note text.
           </p>
@@ -2450,7 +2506,7 @@ function Sermorizer() {
       </div>
 
       <p className="foot">
-        Sermorizer · Sermon summary tool for Galilee Church · Powered by Claude
+        Sermorizer · Sermon summary tool · Powered by Claude
         (claude-opus-5-6)
       </p>
       </div>

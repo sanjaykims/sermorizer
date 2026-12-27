@@ -192,7 +192,7 @@ flowchart TB
 
 | Table | What it holds |
 |---|---|
-| `summaries` | One row per sermon: `title`, `service_date`, `occasion`; `docs` — the finished HTML keyed `ko` / `en` / `zh`; `status` (generating → done, or error), `error`; the in-flight `parts` and `proofread_parts` of a split sermon, cleared once stitched; `usage` — tokens spent, for the cost panel; `gen_token` — the fence above. |
+| `summaries` | One row per sermon: `title`, `church` (`galilee` or `beautiful`, its folder in the app), `service_date`, `occasion`; `docs` — the finished HTML keyed `ko` / `en` / `zh`; `status` (generating → done, or error), `error`; the in-flight `parts` and `proofread_parts` of a split sermon, cleared once stitched; `usage` — tokens spent, for the cost panel; `gen_token` — the fence above. |
 | `auth_config` | A single row: the passcode's scrypt hash and salt, the secret that signs session cookies, the WebAuthn user id. |
 | `passkeys` | One row per enrolled device: credential id, public key, signature counter, label, last used. |
 | `push_subscriptions` | One row per device that allowed notifications. A finished summary is pushed to all of them — by design, since there is one owner. |

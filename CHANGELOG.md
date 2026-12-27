@@ -1,5 +1,23 @@
 # Changelog
 
+## Two churches, two folders — 2026-12-27-22-18-41-KST
+
+- **갈릴리교회 and 아름다운교회 are now separate folders.** The switch at the top opens
+  one church at a time; the saved list, imports, the book export and new sermons
+  all follow it. **Move to …** on a saved summary puts it in the other folder.
+- **The prompts now name the right church and pastor.** Every sermon used to be
+  told that it was from 갈릴리교회 and that the pastor was 김영복. The names now live in
+  `lib/churches.ts`. Opening a folder also fills in its senior pastor as the
+  preacher, and a guest's name that was typed in stays.
+- **Database:** `summaries.church`, `'galilee'` by default. The 44 existing
+  summaries were sorted by the names in their Korean text: 40 갈릴리교회, 4
+  아름다운교회. No document was changed.
+- **Books:** an EPUB's "preached by" line was always 김영복 in Korean; it now follows
+  the church and the book's language.
+- The cost panel still counts both churches together, because it is one bill.
+- **To confirm:** "美丽教会" as 아름다운교회's Chinese name. 최형순's hanja is not known,
+  so Chinese documents print "Choi Hyung-soon 主任牧师".
+
 ## Model — 2026-12-27
 
 - **Everything Claude does here now runs on Claude Opus 5.6**

@@ -1,10 +1,10 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { after } from "next/server";
 import {
-  GENERATION_SYSTEM_PROMPT,
-  TRANSLATION_SYSTEM_PROMPT,
-  PART_SYSTEM_PROMPT,
-  PROOFREAD_SYSTEM_PROMPT,
+  generationSystemPrompt,
+  translationSystemPrompt,
+  partSystemPrompt,
+  proofreadSystemPrompt,
   buildGenerationUserContent,
   buildTranslationUserContent,
   buildPartUserContent,
@@ -13,7 +13,7 @@ import {
   type ImagePayload,
   isSupportedMediaType,
   SUPPORTED_MEDIA_TYPES,
-  TAKEAWAY_SYSTEM_PROMPT,
+  takeawaySystemPrompt,
   buildTakeawayUserContent,
 } from "@/lib/prompt";
 import {
@@ -29,7 +29,8 @@ import {
 } from "@/lib/summaries-server";
 import type { SummaryUsage } from "@/lib/types";
 import { sendPushToAll } from "@/lib/push";
-import type { Lang } from "@/lib/types";
+import type { ChurchId, Lang } from "@/lib/types";
+import { toChurchId } from "@/lib/churches";
 import { ensureEnhanceCss } from "@/lib/enhance";
 import { splitHtmlForTranslation, reassembleTranslatedHtml } from "@/lib/translate-split";
 import { stitchPartsServer } from "@/lib/stitch";
@@ -71,14 +72,18 @@ const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-6";
  * document exactly as it is, because the document is already saved and a worse
  * outcome than a heading-echo list is no list at all.
  */
-async function repairHeadingEchoSummary(rowId: string, html: string): Promise<void> {
+async function repairHeadingEchoSummary(
+  rowId: string,
+  html: string,
+  church: ChurchId,
+): Promise<void> {
   try {
     if (!summaryEchoesHeadings(html)) return;
     const digest = extractSectionDigest(html);
     if (digest.length < 3) return;
 
     const { text, usage } = await runAnthropic(
-      TAKEAWAY_SYSTEM_PROMPT,
+      takeawaySystemPrompt(church),
       buildTakeawayUserContent(digest),
       // Small and shallow: one short line per section is not a reasoning task,
       // and this call is spending what is left of the 300s budget.
@@ -252,7 +257,7 @@ async function cleanTranscript(
     // 16000 tokens ≈ 230s worst case — the proofread pass must leave time in
     // the same 300s function for whatever runs after it. Callers gate the
     // transcript size so a full proofread fits well inside this cap.
-    const { text, usage, stopReason } = await runAnthropic(PROOFREAD_SYSTEM_PROMPT, content, {
+    const { text, usage, stopReason } = await runAnthropic(proofreadSystemPrompt(toChurchId(metadata.church)), content, {
       maxTokens: 16000,
       effort: "low",
     });
@@ -374,9 +379,14 @@ export async function POST(req: Request): Promise<Response> {
           // limit, instead of one huge whole-document pass that risked
           // truncating past the output-token cap.
           const doc = splitHtmlForTranslation(sourceHtml);
+          // The church comes from the row, so a summary moved to the other
+          // folder is translated with that church's names.
+          const system = translationSystemPrompt(
+            toChurchId((await getSummaryServer(id))?.church),
+          );
           const results = await Promise.all(
             doc.chunks.map((chunk) =>
-              runAnthropic(TRANSLATION_SYSTEM_PROMPT, buildTranslationUserContent(lang, chunk), {
+              runAnthropic(system, buildTranslationUserContent(lang, chunk), {
                 maxTokens: 12000,
               }),
             ),
@@ -460,6 +470,7 @@ export async function POST(req: Request): Promise<Response> {
       if (partIndex === 0 && !id) {
         const pending = await claimPendingSummaryServer({
           title: m.title?.trim() || "Generating…",
+          church: toChurchId(m.church),
           serviceDate: m.date?.trim() || undefined,
           occasion: m.occasion?.trim() || undefined,
           genToken,
@@ -521,6 +532,7 @@ export async function POST(req: Request): Promise<Response> {
       if (partIndex === 0 && !id) {
         const pending = await claimPendingSummaryServer({
           title: m.title?.trim() || "Generating…",
+          church: toChurchId(m.church),
           serviceDate: m.date?.trim() || undefined,
           occasion: m.occasion?.trim() || undefined,
           genToken,
@@ -549,7 +561,7 @@ export async function POST(req: Request): Promise<Response> {
           // part only covers a fraction of the sermon, so the cap is not
           // a real constraint on completeness.
           const { text: html, usage, stopReason } = await runAnthropic(
-            PART_SYSTEM_PROMPT,
+            partSystemPrompt(toChurchId(m.church)),
             content,
             { maxTokens: 14000 },
           );
@@ -649,7 +661,7 @@ export async function POST(req: Request): Promise<Response> {
                 // the row would be stranded at 'generating' — the exact failure
                 // this service was bitten by. Running it after means the worst
                 // case is a summary that still lists headings, never a lost one.
-                await repairHeadingEchoSummary(rowId, combined);
+                await repairHeadingEchoSummary(rowId, combined, toChurchId(m.church));
               }
             } catch (stitchErr) {
               // Leave parts in place and status 'generating' so the client can
@@ -709,6 +721,7 @@ export async function POST(req: Request): Promise<Response> {
     const genToken = body.genToken;
     const pending = await claimPendingSummaryServer({
       title: m.title?.trim() || "Generating…",
+      church: toChurchId(m.church),
       serviceDate: m.date?.trim() || undefined,
       occasion: m.occasion?.trim() || undefined,
       genToken,
@@ -725,7 +738,7 @@ export async function POST(req: Request): Promise<Response> {
         }
         const content = buildGenerationUserContent({ ...body, transcript });
         const { text: raw, usage, stopReason } = await runAnthropic(
-          GENERATION_SYSTEM_PROMPT,
+          generationSystemPrompt(toChurchId(m.church)),
           content,
         );
         await addUsageServer(pending.id, usage);

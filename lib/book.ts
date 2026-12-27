@@ -1,6 +1,8 @@
 import type { Lang, Summary } from "@/lib/summaries";
 import { BOOK_CSS, BOOK_SCRIPTS } from "@/lib/book-css";
 import { escapeHtml as esc } from "@/lib/util";
+import { CHURCHES } from "@/lib/churches";
+import type { ChurchId } from "@/lib/types";
 import { formatServiceDate } from "./service-date";
 
 export type BookMeta = {
@@ -11,6 +13,7 @@ export type BookMeta = {
   isbn: string;
   preface: string;
   lang: Lang;
+  church: ChurchId;
 };
 
 export type BookLabels = {
@@ -20,11 +23,9 @@ export type BookLabels = {
   index: string;
   indexNote: string;
   editedBy: string;
-  rights: string;
+  /** Takes the church's Korean name. */
+  rights: (church: string) => string;
   scriptureNote: string;
-  publisher: string;
-  /** The senior pastor's name, rendered in the book's language. */
-  pastor: string;
   preachedBy: string;
   compiledBy: string;
 };
@@ -37,10 +38,8 @@ export const LABELS: Record<Lang, BookLabels> = {
     index: "성구 색인",
     indexNote: "(숫자는 장 번호)",
     editedBy: "엮은이",
-    rights: "이 책의 모든 권리는 갈릴리교회에 있습니다.",
+    rights: (church) => `이 책의 모든 권리는 ${church}에 있습니다.`,
     scriptureNote: "성경 인용은 개역개정판을 따릅니다.",
-    publisher: "갈릴리교회 (기독교대한감리회)",
-    pastor: "김영복 담임목사",
     preachedBy: "설교",
     compiledBy: "Sermorizer로 엮음",
   },
@@ -51,10 +50,8 @@ export const LABELS: Record<Lang, BookLabels> = {
     index: "Scripture Index",
     indexNote: "(numbers are chapters)",
     editedBy: "Edited by",
-    rights: "All rights reserved.",
+    rights: () => "All rights reserved.",
     scriptureNote: "Scripture quotations follow the ESV.",
-    publisher: "Galilee Church (Korean Methodist Church)",
-    pastor: "Rev. Kim Young-bok",
     preachedBy: "Preached by",
     compiledBy: "Compiled with Sermorizer",
   },
@@ -65,17 +62,15 @@ export const LABELS: Record<Lang, BookLabels> = {
     index: "经文索引",
     indexNote: "(数字为章号)",
     editedBy: "编者",
-    rights: "版权所有。",
+    rights: () => "版权所有。",
     scriptureNote: "经文引用采用和合本。",
-    publisher: "加利利教会 (基督教大韩监理会)",
-    pastor: "金永福主任牧师",
     preachedBy: "证道",
     compiledBy: "由 Sermorizer 编纂",
   },
 };
 
 function cleanTitle(t: string): string {
-  return (t || "").replace(/\s*[—–-]\s*갈릴리교회\s*$/u, "").trim();
+  return (t || "").replace(/\s*[—–-]\s*(?:갈릴리교회|아름다운교회)\s*$/u, "").trim();
 }
 
 function formatDate(s?: string, createdAt?: number): string {
@@ -138,7 +133,7 @@ function extractChapter(html: string, summary: Summary, lang: Lang): Chapter {
     .replace(/^[\s—–\-·]+/, "")
     .trim();
   const date = formatDate(summary.serviceDate, summary.createdAt);
-  const sub = [date, scripture, LABELS[lang].pastor].filter(Boolean).join("  ·  ");
+  const sub = [date, scripture, CHURCHES[summary.church].pastor[lang]].filter(Boolean).join("  ·  ");
 
   // Split (multi-part) generations wrap the sermon in #sermon-body; single-call
   // generations and imported/legacy documents do NOT — for those, fall back to
@@ -228,7 +223,7 @@ export function coverInner(meta: BookMeta, bookTitle: string): string {
   <h1 class="bc-title">${esc(bookTitle)}</h1>
   ${meta.subtitle.trim() ? `<p class="bc-sub">${esc(meta.subtitle.trim())}</p>` : ""}
   <div class="bc-rule"></div>
-  <p class="bc-church">갈릴리교회</p>
+  <p class="bc-church">${esc(CHURCHES[meta.church].name.ko)}</p>
   <p class="bc-year">${esc(year)}</p>
 </div></section>`;
 }
@@ -251,6 +246,7 @@ export function scriptureIndexInner(chapters: Chapter[], lang: Lang): string {
 export function buildBookHtml(summaries: Summary[], meta: BookMeta): string {
   const lang = meta.lang;
   const L = LABELS[lang] ?? LABELS.ko;
+  const church = CHURCHES[meta.church];
   const chapters = compileChapters(summaries, lang);
   const bookTitle = meta.title.trim() || "설교 모음집";
   const year = meta.year.trim() || String(new Date().getFullYear());
@@ -286,11 +282,11 @@ export function buildBookHtml(summaries: Summary[], meta: BookMeta): string {
   const copyright = `<section class="copyright-page">
   <p class="cp-title">${esc(bookTitle)}</p>
   ${meta.subtitle.trim() ? `<p>${esc(meta.subtitle.trim())}</p>` : ""}
-  <p>${esc(L.editedBy)} · ${esc(meta.author.trim() || L.pastor)}</p>
-  <p style="margin-top:14px">© ${esc(year)} ${esc(L.publisher)}</p>
-  <p>${esc(L.rights)}</p>
+  <p>${esc(L.editedBy)} · ${esc(meta.author.trim() || church.pastor[lang])}</p>
+  <p style="margin-top:14px">© ${esc(year)} ${esc(church.publisher[lang])}</p>
+  <p>${esc(L.rights(church.name.ko))}</p>
   ${meta.isbn.trim() ? `<p>ISBN ${esc(meta.isbn.trim())}</p>` : ""}
-  <p style="margin-top:14px">${esc(L.preachedBy)} · ${esc(L.pastor)}</p>
+  <p style="margin-top:14px">${esc(L.preachedBy)} · ${esc(church.pastor[lang])}</p>
   <p>${esc(L.scriptureNote)}</p>
   <p style="margin-top:14px">${esc(L.compiledBy)}</p>
 </section>`;

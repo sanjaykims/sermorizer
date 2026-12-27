@@ -15,6 +15,7 @@ import { supabaseAdminAvailable } from "@/lib/supabase-server";
 import { insertSummaryServer } from "@/lib/summaries-server";
 import { extractHtmlTitle } from "@/lib/util";
 import { detectLang, parseFilename, importGroupKey } from "@/lib/import-parse";
+import { toChurchId } from "@/lib/churches";
 import type { Lang } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -23,7 +24,7 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 type Item = { filename?: string; html?: string };
-type Body = { items?: Item[] };
+type Body = { items?: Item[]; church?: string };
 
 const MAX_DOC_HTML = 1_500_000;
 const MAX_ITEMS = 200;
@@ -142,6 +143,7 @@ export async function POST(req: Request): Promise<Response> {
     try {
       const row = await insertSummaryServer({
         title: g.title ?? "Untitled sermon",
+        church: toChurchId(body.church),
         serviceDate: g.date,
         occasion: g.occasion,
         docs: g.docs,

@@ -1,14 +1,16 @@
 # Sermorizer
 
 Turns a week of church sermon materials into **one polished, self-contained,
-mobile-friendly HTML summary document**. Built for a layperson at Galilee
-Church (갈릴리교회) in Dobong-gu, Seoul.
+mobile-friendly HTML summary document**. Built for one
+layperson, who keeps sermons from two churches in separate folders: 갈릴리교회 and
+아름다운교회.
 
 Upload the core sermon text plus a little context → get one beautiful HTML file:
 
 1. **Recorded sermon transcript** — a `.txt` file (e.g. from Clova Note); this is the core input.
 2. **Service date / time** — the date and time of the sermon.
-3. **Preacher** — who preached (default: 김영복 담임목사).
+3. **Preacher** — who preached (defaults to the open folder's senior pastor:
+   김영복 담임목사 or 최형순 담임목사).
 
 Optional but helpful: sermon title, scripture passage, occasion / service type,
 and photo(s) or a PDF of handwritten notes. If title or scripture are blank, the
@@ -53,7 +55,8 @@ Open http://localhost:3000.
 
 The app expects the Sermorizer schema applied via the migrations in this repo's
 history. Tables: `summaries`, `auth_config`, `passkeys`, `push_subscriptions`,
-`auth_attempts`. RPCs: `merge_summary_part`, `merge_proofread_part`,
+`auth_attempts`. `summaries.church` is `galilee` (the default) or `beautiful`; see
+`lib/churches.ts`. RPCs: `merge_summary_part`, `merge_proofread_part`,
 `merge_summary_doc`, `add_summary_usage`, `bump_auth_attempt`,
 `clear_auth_attempt`. RLS is on for every table; access is brokered exclusively
 by the service-role server.

@@ -98,4 +98,11 @@ describe("claimPendingSummaryServer", () => {
     await claimPendingSummaryServer({ title: "Generating…", genToken: "tok-4" });
     expect(captured.insert?.docs).toEqual({});
   });
+
+  it("files the row under the sermon's church, 갈릴리교회 when none is given", async () => {
+    await claimPendingSummaryServer({ title: "Generating…", church: "beautiful" });
+    expect(captured.insert?.church).toBe("beautiful");
+    await claimPendingSummaryServer({ title: "Generating…" });
+    expect(captured.insert?.church).toBe("galilee");
+  });
 });

@@ -2,11 +2,20 @@ import { describe, expect, it } from "vitest";
 import {
   isSupportedMediaType,
   SUPPORTED_MEDIA_TYPES,
-  PART_SYSTEM_PROMPT,
-  GENERATION_SYSTEM_PROMPT,
+  partSystemPrompt,
+  generationSystemPrompt,
+  takeawaySystemPrompt,
+  translationSystemPrompt,
+  proofreadSystemPrompt,
+  buildGenerationUserContent,
+  buildProofreadUserContent,
   type MediaType,
 } from "../prompt";
 import { ENHANCE_LAYOUT_CSS } from "../enhance";
+import { CHURCHES } from "../churches";
+
+const PART_SYSTEM_PROMPT = partSystemPrompt("galilee");
+const GENERATION_SYSTEM_PROMPT = generationSystemPrompt("galilee");
 
 /**
  * `ImagePayload.media_type` is a narrow union so the compiler can check the
@@ -103,5 +112,46 @@ describe("prompt / stylesheet guards from the 2026-11-08 review", () => {
     // Belt and braces for the prompt rule above: the document is
     // model-generated, so the CSS must survive a wrapper we did not ask for.
     expect(ENHANCE_LAYOUT_CSS).toContain(".key-verse>blockquote");
+  });
+});
+
+/** A sermon must never be told it belongs to the other church. */
+describe("each church gets its own names", () => {
+  const all = (church: "galilee" | "beautiful") =>
+    [
+      generationSystemPrompt,
+      partSystemPrompt,
+      takeawaySystemPrompt,
+      translationSystemPrompt,
+      proofreadSystemPrompt,
+    ].map((p) => p(church));
+
+  it("names only its own church and pastor in every prompt", () => {
+    for (const p of all("beautiful")) {
+      expect(p).toContain("아름다운교회");
+      expect(p).not.toMatch(/갈릴리|김영복|Galilee|Methodist|Young-bok|金永福/);
+    }
+    for (const p of all("galilee")) {
+      expect(p).toContain("갈릴리교회");
+      expect(p).not.toMatch(/아름다운교회|최형순|Beautiful Church|Hyung-soon/);
+    }
+  });
+
+  it("defaults the preacher by church, and a typed guest still wins", () => {
+    const text = (preacher?: string) =>
+      [
+        ...buildGenerationUserContent({ metadata: { church: "beautiful", preacher } }),
+        ...buildProofreadUserContent({ church: "beautiful", preacher }, "…"),
+      ]
+        .map((b) => (b.type === "text" ? b.text : ""))
+        .join("\n");
+    expect(text().match(/- Preacher: 최형순 담임목사/g)).toHaveLength(2);
+    expect(text("조재현 목사").match(/- Preacher: 조재현 목사/g)).toHaveLength(2);
+    expect(text("조재현 목사")).not.toContain("최형순");
+  });
+
+  it("treats a request without a church (an old open page) as 갈릴리교회", () => {
+    const [first] = buildGenerationUserContent({});
+    expect(first.type === "text" && first.text).toContain(CHURCHES.galilee.pastor.ko);
   });
 });

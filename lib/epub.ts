@@ -8,6 +8,7 @@ import {
   type BookMeta,
   type Chapter,
 } from "@/lib/book";
+import { CHURCHES } from "@/lib/churches";
 import { escapeXml as escXml } from "@/lib/util";
 
 /* Reflowable stylesheet for the EPUB (color; the reader controls fonts/size). */
@@ -139,7 +140,7 @@ async function renderCoverPng(meta: BookMeta, bookTitle: string): Promise<Uint8A
 
   ctx.fillStyle = "#f0e6cf";
   ctx.font = "56px serif";
-  ctx.fillText("갈릴리교회", W / 2, H - 230);
+  ctx.fillText(CHURCHES[meta.church].name.ko, W / 2, H - 230);
   ctx.fillStyle = "#cdbf9c";
   ctx.font = "40px serif";
   ctx.fillText(meta.year.trim() || String(new Date().getFullYear()), W / 2, H - 150);
@@ -212,9 +213,10 @@ function chapterXhtml(c: Chapter, i: number, lang: Lang): string {
 export async function buildEpub(summaries: Summary[], meta: BookMeta): Promise<Blob> {
   const lang = meta.lang;
   const L = LABELS[lang] ?? LABELS.ko;
+  const church = CHURCHES[meta.church];
   const chapters = compileChapters(summaries, lang);
   const bookTitle = meta.title.trim() || "설교 모음집";
-  const author = meta.author.trim() || "김영복 담임목사";
+  const author = meta.author.trim() || church.pastor[lang];
   const year = meta.year.trim() || String(new Date().getFullYear());
   const id = uuid();
   const modified = new Date().toISOString().replace(/\.\d+Z$/, "Z");
@@ -262,10 +264,10 @@ export async function buildEpub(summaries: Summary[], meta: BookMeta): Promise<B
 <p class="cp-title">${escXml(bookTitle)}</p>
 ${meta.subtitle.trim() ? `<p>${escXml(meta.subtitle.trim())}</p>` : ""}
 <p>${escXml(L.editedBy)} · ${escXml(author)}</p>
-<p>© ${escXml(year)} ${escXml(L.publisher)}</p>
-<p>${escXml(L.rights)}</p>
+<p>© ${escXml(year)} ${escXml(church.publisher[lang])}</p>
+<p>${escXml(L.rights(church.name.ko))}</p>
 ${meta.isbn.trim() ? `<p>ISBN ${escXml(meta.isbn.trim())}</p>` : ""}
-<p>설교 · 김영복 담임목사</p>
+<p>${escXml(L.preachedBy)} · ${escXml(church.pastor[lang])}</p>
 <p>${escXml(L.scriptureNote)}</p>
 <p>Sermorizer로 엮음</p>
 </section>`;
@@ -345,7 +347,7 @@ ${meta.isbn.trim() ? `<p>ISBN ${escXml(meta.isbn.trim())}</p>` : ""}
     <dc:title>${escXml(bookTitle)}</dc:title>
     <dc:language>${langTag}</dc:language>
     <dc:creator>${escXml(author)}</dc:creator>
-    <dc:publisher>${escXml(L.publisher)}</dc:publisher>
+    <dc:publisher>${escXml(church.publisher[lang])}</dc:publisher>
     <meta property="dcterms:modified">${modified}</meta>${coverPng ? `\n    <meta name="cover" content="cover-img"/>` : ""}
   </metadata>
   <manifest>

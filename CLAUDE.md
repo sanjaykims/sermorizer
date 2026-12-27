@@ -60,9 +60,17 @@ _Graphify and Ponytail rules updated 2026-12-27-21-49-17-KST._
 
 **Sermorizer** is a web app that turns weekly church sermon materials into a
 single polished, mobile-friendly HTML summary document. The name is a blend of
-"sermon" + "summarizer". The user is a layperson at **Galilee Church
-(갈릴리교회)** in Dobong-gu, Seoul, who has been producing these documents by
+"sermon" + "summarizer". The user is a layperson who keeps sermons from two
+churches, **갈릴리교회 (Galilee Church)** in Dobong-gu, Seoul, and
+**아름다운교회 (Beautiful Church)**, and who has been producing these documents by
 hand with Claude for months. Sermorizer productizes that workflow.
+
+**Two churches, kept apart (his request, 2026-12-27-22-18-41-KST):** every summary has a `church`
+(`galilee` or `beautiful`), which is its folder in the app. The names, pastors
+and glossary lines live only in `lib/churches.ts`; prompts, translations, the
+book export and the default preacher all read them from there. Never write a
+church or pastor name anywhere else in the code, and never let one church's
+names reach the other's sermon.
 
 **One-line goal:** upload three inputs → get one beautiful, self-contained,
 mobile-optimized HTML sermon summary.
@@ -75,7 +83,8 @@ Sermorizer must be able to generate a summary from only:
    Long: typically 400-800+ lines, ~60-80 min of speech. Messy ASR output with
    misheard words — interpret charitably, don't quote verbatim noise.
 2. **Service date / time** — the date and time of the sermon.
-3. **Preacher** — who preached (default: 김영복 담임목사).
+3. **Preacher** — who preached (default: the folder's senior pastor, 김영복 담임목사
+   for 갈릴리교회 and 최형순 담임목사 for 아름다운교회; a guest typed in wins).
 
 Optional helpful inputs:
 
@@ -128,9 +137,11 @@ A **single self-contained `.html` file**:
 
 ## Non-negotiable rules
 
-- **Pastor's name is `김영복` (Kim Young-bok).** NOT 김용복, NOT 김영범.
+- **갈릴리교회's pastor is `김영복` (Kim Young-bok).** NOT 김용복, NOT 김영범.
   This has been corrected many times. English: "Rev. Kim Young-bok".
   Chinese: "金永福主任牧师".
+- **아름다운교회's pastor is `최형순`.** English: "Rev. Choi Hyung-soon". His hanja
+  and the church's denomination are not known: ask, never guess.
 - **Sermon only.** The document contains the sermon and nothing else — no
   order of service, prayers, liturgy, hymns, announcements, or benediction.
 - **Never bullet-point the sermon.** Full, warm prose. Bullets only for the
@@ -247,7 +258,8 @@ structure-preserving translation with the font/lang swaps above.
 - [ ] Section `.sec-icon` badges run 1..N and agree with the section ids, the
       tab bar and the at-a-glance list (a split sermon is stitched from parts
       that each number their own sections).
-- [ ] Pastor name renders as 김영복 / Rev. Kim Young-bok / 金永福.
+- [ ] Pastor name renders as 김영복 / Rev. Kim Young-bok / 金永福 (갈릴리교회) or
+      최형순 / Rev. Choi Hyung-soon (아름다운교회).
 - [ ] Zero external image refs (`<img src>` is base64 or absent).
 - [ ] All three inputs are reflected; handwritten-note emphases are elevated.
 - [ ] Sermon is prose, not bullets; summary list present at the end.
@@ -260,11 +272,12 @@ structure-preserving translation with the font/lang swaps above.
 ## Glossary
 
 - **Sermorizer** — this app. Name = "sermon" + "summarizer".
-- **갈릴리교회 / Galilee Church** — the church (Korean Methodist, 감리회).
+- **갈릴리교회 / Galilee Church** — Korean Methodist, 감리회.
+- **아름다운교회 / Beautiful Church** — the second church, added 2026-12-27.
 - **주보** — printed weekly order of service / church bulletin.
 - **Clova Note** — Naver's audio-to-text transcription tool; source of the
   transcript files.
-- **담임목사** — senior pastor (김영복).
+- **담임목사** — senior pastor (김영복 at 갈릴리교회, 최형순 at 아름다운교회).
 - **개역개정 / 和合본** — standard Korean / Chinese Bible translations.
 - **총동원 전도주일** — the all-church evangelism outreach Sunday. Clova Note
   reliably mishears it as **청정원** (a food brand) — never let that reach a
@@ -272,8 +285,8 @@ structure-preserving translation with the font/lang swaps above.
   "总动员传道主日".
 - **출정예배** — the commissioning/sending service held before an outreach.
 
-Church vocabulary the ASR garbles lives in one place — `CHURCH_GLOSSARY` in
-`lib/prompt.ts`, which is injected into the generation, split-part, AND
+Church vocabulary the ASR garbles lives in one place — `churchGlossary` in
+`lib/prompt.ts` (terms only one church needs: `lib/churches.ts`), which is injected into the generation, split-part, AND
 proofreading prompts (the proofreading pass is optional and off by default, so
 a glossary that only reached it would miss most runs). Add new terms there.
 
@@ -281,8 +294,8 @@ a glossary that only reached it would miss most runs). Add new terms there.
 
 ## Trust model (single-user)
 
-Sermorizer is a private, single-user app — exactly one person (the Galilee
-Church layperson) ever authenticates. That shapes several intentional choices
+Sermorizer is a private, single-user app — exactly one person (the
+layperson above) ever authenticates. That shapes several intentional choices
 that would be wrong for a multi-tenant SaaS:
 
 - **Stored HTML is trusted only because the only writer is the authenticated

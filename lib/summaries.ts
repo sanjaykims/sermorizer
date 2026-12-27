@@ -2,7 +2,7 @@
    any more — every call goes through an authenticated API route that uses the
    server-side service-role client. The session cookie travels automatically. */
 
-import type { JobStatus, Lang, Summary } from "./types";
+import type { ChurchId, JobStatus, Lang, Summary } from "./types";
 import { apiFetch } from "./api";
 
 export type { JobStatus, Lang, Summary };
@@ -32,6 +32,7 @@ export async function cloudUpdate(
   patch: {
     docs?: Partial<Record<Lang, string>>;
     title?: string;
+    church?: ChurchId;
     status?: JobStatus;
     error?: string | null;
     parts?: Record<string, string>;
