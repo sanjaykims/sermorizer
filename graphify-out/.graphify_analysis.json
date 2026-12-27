@@ -89,6 +89,8 @@
       "app_api_push_subscribe_route_post",
       "app_api_push_unsubscribe_route",
       "app_api_push_unsubscribe_route_post",
+      "app_api_summaries_route",
+      "app_api_summaries_route_get",
       "lib_auth_server",
       "lib_auth_server_authconfig",
       "lib_auth_server_challengepayload",
@@ -145,6 +147,7 @@
       "app_api_generate_route_runresult",
       "app_api_generate_route_stripfences",
       "app_api_generate_route_usercontent",
+      "lib_churches_churches",
       "lib_churches_tochurchid",
       "lib_enhance",
       "lib_enhance_ensureenhancecss",
@@ -175,6 +178,9 @@
       "lib_prompt_supported_media_types",
       "lib_prompt_takeawaysystemprompt",
       "lib_prompt_translationsystemprompt",
+      "lib_tests_prompt_test",
+      "lib_tests_prompt_test_generation_system_prompt",
+      "lib_tests_prompt_test_part_system_prompt",
       "lib_themes",
       "lib_themes_palette",
       "lib_themes_theme",
@@ -214,7 +220,6 @@
       "lib_churches",
       "lib_churches_church",
       "lib_churches_church_ids",
-      "lib_churches_churches",
       "lib_epub",
       "lib_epub_bcp47",
       "lib_epub_buildepub",
@@ -226,9 +231,6 @@
       "lib_summaries",
       "lib_summaries_clouddelete",
       "lib_summaries_cloudupdate",
-      "lib_tests_prompt_test",
-      "lib_tests_prompt_test_generation_system_prompt",
-      "lib_tests_prompt_test_part_system_prompt",
       "lib_types",
       "lib_types_churchid",
       "lib_types_jobstatus",
@@ -251,8 +253,6 @@
       "app_api_summaries_id_route_get",
       "app_api_summaries_id_route_patch",
       "app_api_summaries_id_route_patchbody",
-      "app_api_summaries_route",
-      "app_api_summaries_route_get",
       "lib_auth_crypto",
       "lib_auth_crypto_hashpasscode",
       "lib_auth_crypto_scryptasync",
@@ -515,10 +515,10 @@
   },
   "cohesion": {
     "0": 0.05110809588421529,
-    "1": 0.09176587301587301,
-    "2": 0.083710407239819,
-    "3": 0.09758454106280193,
-    "4": 0.13360323886639677,
+    "1": 0.08951048951048951,
+    "2": 0.08246753246753247,
+    "3": 0.11149825783972125,
+    "4": 0.14264264264264265,
     "5": 0.06060606060606061,
     "6": 0.12561576354679804,
     "7": 0.07407407407407407,
@@ -665,7 +665,7 @@
     {
       "type": "isolated_nodes",
       "question": "What connects `root`, `out`, `stamp` to the rest of the system?",
-      "why": "127 weakly-connected nodes found - possible documentation gaps or missing edges."
+      "why": "126 weakly-connected nodes found - possible documentation gaps or missing edges."
     },
     {
       "type": "low_cohesion",
@@ -675,12 +675,12 @@
     {
       "type": "low_cohesion",
       "question": "Should `Community 1` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09176587301587301 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.08951048951048951 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 2` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.083710407239819 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.08246753246753247 - nodes in this community are weakly interconnected."
     }
   ]
 }

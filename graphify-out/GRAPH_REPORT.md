@@ -4,12 +4,12 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 468 nodes · 1026 edges · 22 communities (19 shown, 3 thin omitted)
+- 468 nodes · 1041 edges · 22 communities (19 shown, 3 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.65)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bae1fa1a`
+- Built from commit: `d554bf2d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -69,19 +69,19 @@ Nodes (41): announce(), BookPanel, canvasToPayload(), EMPTY_META, fileToPayloads
 
 ### Community 1 - "Community 1"
 Cohesion: 0.09
-Nodes (47): POST(), POST(), POST(), POST(), POST(), POST(), GET(), Body (+39 more)
+Nodes (48): POST(), POST(), POST(), POST(), POST(), POST(), GET(), Body (+40 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.08
-Nodes (47): cleanTranscript(), POST(), repairHeadingEchoSummary(), RequestBody, runAnthropic(), RunResult, stripFences(), UserContent (+39 more)
+Nodes (50): cleanTranscript(), POST(), repairHeadingEchoSummary(), RequestBody, runAnthropic(), RunResult, stripFences(), UserContent (+42 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.10
-Nodes (35): LANG_LABEL, LANG_ORDER, BookLabels, BookMeta, buildBookHtml(), Chapter, cleanTitle(), collectScriptureRefs() (+27 more)
+Cohesion: 0.11
+Nodes (32): LANG_LABEL, LANG_ORDER, BookLabels, BookMeta, buildBookHtml(), Chapter, cleanTitle(), collectScriptureRefs() (+24 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.13
-Nodes (33): bumpAttempt(), clearAttempt(), clientIp(), POST(), ALLOWED_STATUS, Ctx, DELETE(), gate() (+25 more)
+Cohesion: 0.14
+Nodes (32): bumpAttempt(), clearAttempt(), clientIp(), POST(), ALLOWED_STATUS, Ctx, DELETE(), gate() (+24 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.06
@@ -128,7 +128,7 @@ Cohesion: 0.50
 Nodes (3): cspDirectives, nextConfig, securityHeaders
 
 ## Knowledge Gaps
-- **127 isolated node(s):** `root`, `out`, `stamp`, `{ tool_name, tool_input = {}, cwd = root }`, `Status` (+122 more)
+- **126 isolated node(s):** `root`, `out`, `stamp`, `{ tool_name, tool_input = {}, cwd = root }`, `Status` (+121 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -142,10 +142,10 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `jszip` connect `Community 9` to `Community 3`?**
   _High betweenness centrality (0.170) - this node is a cross-community bridge._
 - **What connects `root`, `out`, `stamp` to the rest of the system?**
-  _127 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _126 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.05110809588421529 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.09176587301587301 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08951048951048951 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.083710407239819 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08246753246753247 - nodes in this community are weakly interconnected._
