@@ -62,7 +62,7 @@ _Graphify and Ponytail rules updated 2026-12-27-21-49-17-KST._
 single polished, mobile-friendly HTML summary document. The name is a blend of
 "sermon" + "summarizer". The user is a layperson who keeps sermons from two
 churches, **갈릴리교회 (Galilee Church)** in Dobong-gu, Seoul, and
-**아름다운교회 (Beautiful Church)**, and who has been producing these documents by
+**아름다운교회 (Gorgeous Church)**, and who has been producing these documents by
 hand with Claude for months. Sermorizer productizes that workflow.
 
 **Two churches, kept apart (his request, 2026-12-27-22-18-41-KST):** every summary has a `church`
@@ -141,7 +141,8 @@ A **single self-contained `.html` file**:
   This has been corrected many times. English: "Rev. Kim Young-bok".
   Chinese: "金永福主任牧师".
 - **아름다운교회's pastor is `최형순`.** English: "Rev. Choi Hyung-soon". His hanja
-  and the church's denomination are not known: ask, never guess.
+  is not known: ask, never guess. The church's English name is "Gorgeous
+  Church", never "Beautiful Church" (his correction, 2026-12-27-23-16-01-KST).
 - **Sermon only.** The document contains the sermon and nothing else — no
   order of service, prayers, liturgy, hymns, announcements, or benediction.
 - **Never bullet-point the sermon.** Full, warm prose. Bullets only for the
@@ -273,7 +274,7 @@ structure-preserving translation with the font/lang swaps above.
 
 - **Sermorizer** — this app. Name = "sermon" + "summarizer".
 - **갈릴리교회 / Galilee Church** — Korean Methodist, 감리회.
-- **아름다운교회 / Beautiful Church** — the second church, added 2026-12-27.
+- **아름다운교회 / Gorgeous Church** — Korean Methodist, 감리회.
 - **주보** — printed weekly order of service / church bulletin.
 - **Clova Note** — Naver's audio-to-text transcription tool; source of the
   transcript files.

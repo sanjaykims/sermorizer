@@ -40,20 +40,26 @@ export const CHURCHES: Record<ChurchId, Church> = {
     pastorName: "김영복",
     pastorNever: " NEVER write 김용복 and NEVER write 김영범.",
   },
-  // English spellings are the ones the existing translation used. The pastor's
-  // hanja and the denomination are not known, so neither is stated.
+  // The English name and the denomination are the church's own, from its slide.
+  // The Chinese church name is our translation, and the pastor's hanja is not
+  // known, so his name stays in English letters there.
   beautiful: {
-    name: { ko: "아름다운교회", en: "Beautiful Church", zh: "美丽教会" },
+    name: { ko: "아름다운교회", en: "Gorgeous Church", zh: "美丽教会" },
     pastor: {
       ko: "최형순 담임목사",
       en: "Rev. Choi Hyung-soon",
       zh: "Choi Hyung-soon 主任牧师",
     },
-    publisher: { ko: "아름다운교회", en: "Beautiful Church", zh: "美丽教会" },
-    about: "a Korean church",
+    publisher: {
+      ko: "아름다운교회 (기독교대한감리회)",
+      en: "Gorgeous Church (Korean Methodist Church)",
+      zh: "美丽教会 (基督教大韩监理会)",
+    },
+    about: "a Korean Methodist church",
     glossary: `- **아름다운교회** — the church. A proper name written as one word, not the phrase
   "a beautiful church".
-- **최형순 담임목사** — the senior pastor.`,
+- **최형순 담임목사** — the senior pastor.
+- **기독교대한감리회 / 감리회** — the denomination.`,
     pastorName: "최형순",
     pastorNever: "",
   },

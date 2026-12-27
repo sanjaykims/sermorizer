@@ -129,11 +129,11 @@ describe("each church gets its own names", () => {
   it("names only its own church and pastor in every prompt", () => {
     for (const p of all("beautiful")) {
       expect(p).toContain("아름다운교회");
-      expect(p).not.toMatch(/갈릴리|김영복|Galilee|Methodist|Young-bok|金永福/);
+      expect(p).not.toMatch(/갈릴리|김영복|Galilee|Dobong-gu|Young-bok|金永福/);
     }
     for (const p of all("galilee")) {
       expect(p).toContain("갈릴리교회");
-      expect(p).not.toMatch(/아름다운교회|최형순|Beautiful Church|Hyung-soon/);
+      expect(p).not.toMatch(/아름다운교회|최형순|Gorgeous Church|Hyung-soon/);
     }
   });
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 아름다운교회 is "Gorgeous Church" — 2026-12-27-23-16-01-KST
+
+- Its English name was a guess, "Beautiful Church". Translations and books now
+  use the church's own name, **Gorgeous Church**, and name its denomination,
+  기독교대한감리회 (Korean Methodist). The id in the database stays `beautiful`.
+
 ## Two churches, two folders — 2026-12-27-22-18-41-KST
 
 - **갈릴리교회 and 아름다운교회 are now separate folders.** The switch at the top opens
