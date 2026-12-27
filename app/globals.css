@@ -1823,6 +1823,9 @@ select:focus {
 .reader .session-btn {
   margin-top: var(--space-md);
 }
+.reader-form {
+  word-break: keep-all;
+}
 .about {
   max-width: var(--measure);
   line-height: var(--leading-body);
