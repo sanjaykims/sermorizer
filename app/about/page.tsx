@@ -39,24 +39,15 @@ export default function AboutPage() {
       </p>
 
       <h2>이렇게 동작해요</h2>
-      <ol className="about-flow">
-        <li>
-          <b>설교 영상이나 녹음</b>
-          유튜브에 올라온 설교 영상은 소리 파일(mp3)로 바꿔요.
-        </li>
-        <li>
-          <b>글자로 옮기기</b>
-          클로바노트가 설교를 받아 적어 녹취록을 만들어요.
-        </li>
-        <li>
-          <b>Sermorizer가 정리</b>
-          AI(Claude)가 녹취록을 읽고 본문 말씀, 예화, 적용을 설교하신 흐름대로 풀어 써요.
-        </li>
-        <li>
-          <b>휴대폰에서 읽기</b>
-          바로 읽거나 파일로 내려받아요. 영어와 중국어로 옮긴 글도 있어요.
-        </li>
-      </ol>
+      <div className="about-flow">
+        <div>
+          <b>설교 녹음 transcript</b>
+          <span>+</span>
+          <b>노트필기 한 내용 사진</b>
+        </div>
+        <span>↓</span>
+        <b>설교 요약 파일</b>
+      </div>
 
       <h2>요약에는 설교만 담아요</h2>
       <p>
