@@ -55,6 +55,7 @@
       "lib_push",
       "lib_push_deletepushsubscription",
       "lib_push_ensureconfigured",
+      "lib_push_key",
       "lib_push_pushavailable",
       "lib_push_savepushsubscription",
       "lib_push_sendpushtoall",
@@ -288,7 +289,6 @@
       "app_scenehero",
       "app_scenehero_scenehero",
       "lib_churches_church_ids",
-      "lib_push_key",
       "lib_summaries_clouddelete",
       "lib_summaries_cloudupdate"
     ],
@@ -596,12 +596,12 @@
     ]
   },
   "cohesion": {
-    "0": 0.09360126916975145,
+    "0": 0.09165386584741424,
     "1": 0.09781420765027322,
     "2": 0.09863945578231292,
     "3": 0.1109936575052854,
     "4": 0.06060606060606061,
-    "5": 0.07096774193548387,
+    "5": 0.0735632183908046,
     "6": 0.12183908045977011,
     "7": 0.07407407407407407,
     "8": 0.15942028985507245,
@@ -633,14 +633,14 @@
   },
   "gods": [
     {
+      "id": "lib_supabase_server_getsupabaseadmin",
+      "label": "getSupabaseAdmin()",
+      "degree": 34
+    },
+    {
       "id": "app_api_generate_route_post",
       "label": "POST()",
       "degree": 33
-    },
-    {
-      "id": "lib_supabase_server_getsupabaseadmin",
-      "label": "getSupabaseAdmin()",
-      "degree": 30
     },
     {
       "id": "lib_supabase_server_supabaseadminavailable",
@@ -764,7 +764,7 @@
     {
       "type": "low_cohesion",
       "question": "Should `Community 0` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09360126916975145 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09165386584741424 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
