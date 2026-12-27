@@ -43,6 +43,7 @@
 - Community 26
 - Community 27
 - Community 28
+- Community 29
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSupabaseAdmin()` - 34 edges
@@ -59,6 +60,8 @@
 ## Surprising Connections (you probably didn't know these)
 - `POST()` --indirect_call--> `doc()`  [INFERRED]
   app/api/generate/route.ts → lib/__tests__/normalize-document.test.ts
+- `SetupScreen()` --calls--> `apiFetch()`  [EXTRACTED]
+  app/AuthGate.tsx → lib/api.ts
 - `POST()` --calls--> `getAuthConfig()`  [EXTRACTED]
   app/api/auth/passcode/route.ts → lib/auth/server.ts
 - `POST()` --calls--> `setSessionCookie()`  [EXTRACTED]

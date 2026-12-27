@@ -184,8 +184,6 @@
       "lib_translate_split_withlang"
     ],
     "3": [
-      "app_api_auth_logout_route",
-      "app_api_auth_logout_route_post",
       "app_api_auth_passcode_route",
       "app_api_auth_passcode_route_post",
       "app_api_auth_setup_route",
@@ -566,12 +564,12 @@
       "eslint_config_compat",
       "eslint_config_dirname"
     ],
-    "27": [
+    "28": [
       "lib_tests_summaries_server_test",
       "lib_tests_summaries_server_test_captured",
       "lib_tests_summaries_server_test_fakeclient"
     ],
-    "28": [
+    "29": [
       "vercel",
       "vercel_fluid",
       "vercel_schema"
@@ -625,7 +623,7 @@
     "26": 0.6666666666666666,
     "27": 0.6666666666666666,
     "28": 0.6666666666666666,
-    "29": 1.0,
+    "29": 0.6666666666666666,
     "30": 1.0,
     "31": 1.0,
     "32": 1.0,
@@ -668,9 +666,9 @@
       "degree": 16
     },
     {
-      "id": "app_page_sermorizer",
-      "label": "Sermorizer()",
-      "degree": 14
+      "id": "lib_types_lang",
+      "label": "Lang",
+      "degree": 15
     },
     {
       "id": "lib_churches_tochurchid",
@@ -694,6 +692,17 @@
       "confidence": "INFERRED",
       "relation": "indirect_call",
       "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "SetupScreen()",
+      "target": "apiFetch()",
+      "source_files": [
+        "app/AuthGate.tsx",
+        "lib/api.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; peripheral node `SetupScreen()` unexpectedly reaches hub `apiFetch()`"
     },
     {
       "source": "POST()",
