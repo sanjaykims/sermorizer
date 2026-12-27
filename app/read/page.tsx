@@ -1,0 +1,88 @@
+/* /read — where an invited reader joins, signs in, and finds the summaries of
+   the churches they were invited to. Rendered on the server, so nothing but what
+   is printed here (no transcript, cost or error) ever reaches their browser. */
+
+import type { Metadata } from "next";
+import Link from "next/link";
+import { isInviteOpen, readReader } from "@/lib/auth/reader";
+import { CHURCHES } from "@/lib/churches";
+import { formatServiceDate } from "@/lib/service-date";
+import { listSummariesServer } from "@/lib/summaries-server";
+import type { Lang } from "@/lib/types";
+import { ReaderForm, SignOutButton } from "./ReaderForm";
+
+export const metadata: Metadata = {
+  title: "설교 요약 | Sermorizer",
+  description: "초대받은 분이 설교 요약을 읽고 내려받는 곳이에요.",
+  robots: { index: false, follow: false },
+};
+
+const LANG_NAME: Record<Lang, string> = { ko: "한국어", en: "English", zh: "中文" };
+
+export default async function ReadPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ invite?: string | string[]; church?: string | string[] }>;
+}) {
+  const { invite, church: asked } = await searchParams;
+  if (typeof invite === "string" && (await isInviteOpen(invite))) {
+    return <ReaderForm invite={invite} />;
+  }
+  const reader = await readReader();
+  if (!reader) return <ReaderForm spentInvite={invite !== undefined} />;
+
+  const church = reader.churches.find((c) => c === asked) ?? reader.churches[0];
+  if (!church) return <ReaderForm />;
+  const summaries = (await listSummariesServer(church))
+    .map((s) => ({
+      ...s,
+      langs: (["ko", "en", "zh"] as const).filter((l) => s.docs[l]),
+    }))
+    .filter((s) => s.langs.length > 0);
+
+  return (
+    <main className="wrap reader">
+      <h1>{CHURCHES[church].name.ko} 설교 요약</h1>
+      {reader.churches.length > 1 && (
+        <nav className="lang-tabs" aria-label="교회">
+          {reader.churches.map((c) => (
+            <Link
+              key={c}
+              className={`lang-tab${c === church ? " active" : ""}`}
+              aria-current={c === church ? "page" : undefined}
+              href={`/read?church=${c}`}
+            >
+              {CHURCHES[c].name.ko}
+            </Link>
+          ))}
+        </nav>
+      )}
+      <p className="hist-note">
+        AI가 설교 녹취록을 정리한 글이라 틀린 곳이 있을 수 있어요. iPhone 카카오톡에서
+        내려받은 파일을 찾기 어려우시면 Safari에서 이 페이지를 열어 주세요.
+      </p>
+      <ul className="hist-list">
+        {summaries.map((s) => (
+          <li key={s.id}>
+            <div className="hist-meta">
+              <span className="hist-title">{s.title}</span>
+              <span className="hist-date">{formatServiceDate(s.serviceDate)}</span>
+            </div>
+            {s.langs.map((l) => (
+              <div key={l} className="hist-btns">
+                <a className="hist-dl" href={`/read/${s.id}?lang=${l}`}>
+                  {LANG_NAME[l]} 읽기
+                </a>
+                <a className="hist-dl" href={`/read/${s.id}?lang=${l}&dl=1`}>
+                  내려받기
+                </a>
+              </div>
+            ))}
+          </li>
+        ))}
+      </ul>
+      {summaries.length === 0 && <p className="hist-note">아직 올라온 요약이 없어요.</p>}
+      <SignOutButton />
+    </main>
+  );
+}

@@ -47,7 +47,20 @@ const securityHeaders = [
 
 const nextConfig = {
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // A reader opens a stored summary as a page on this origin, so it gets
+      // the same treatment as the preview iframe: no scripts, no same-origin.
+      {
+        source: "/read/:id",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: [...cspDirectives, "sandbox allow-downloads"].join("; "),
+          },
+        ],
+      },
+    ];
   },
 };
 

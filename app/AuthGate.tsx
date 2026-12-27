@@ -7,6 +7,7 @@
    - Sign in (passcode and, if enrolled, fingerprint)
    On a valid session it just renders the wrapped app. */
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
   startAuthentication as browserStartAuth,
@@ -85,6 +86,7 @@ type Status = {
   setup: boolean;
   authed: boolean;
   hasPasskey: boolean;
+  reader: boolean;
 };
 
 type Phase = "loading" | "config" | "setup" | "login" | "authed";
@@ -97,6 +99,10 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   const refreshStatus = useCallback(async () => {
     try {
       const s = await api<Status>("/api/auth/status");
+      if (!s.authed && s.reader) {
+        window.location.replace("/read");
+        return;
+      }
       setStatus(s);
       if (s.authed) setPhase("authed");
       else if (!s.setup) setPhase("setup");
@@ -353,6 +359,9 @@ function LoginScreen({
             {busy ? "Signing in…" : "Sign in with passcode"}
           </button>
         </form>
+        <p className="auth-hint">
+          <Link href="/read">초대받은 분은 여기서 로그인하세요</Link>
+        </p>
       </div>
     </div>
   );

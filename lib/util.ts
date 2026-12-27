@@ -1,6 +1,8 @@
 /* Shared helpers used by both client and server. Kept dependency-free so it
    ships into the smallest bundle possible. */
 
+import type { Lang } from "./types";
+
 const ENTITY: Record<string, string> = {
   amp: "&",
   lt: "<",
@@ -17,6 +19,31 @@ export function slug(s: string, fallback = "sermon"): string {
     .replace(/\s+/g, "-")
     .slice(0, 60);
   return out || fallback;
+}
+
+/** `YYYY-MM-DD-<occasion>-<title>[-EN | -中文版].html` */
+export function fileName(
+  parts: {
+    title?: string;
+    occasion?: string;
+    date?: string;
+    serviceDate?: string;
+    createdAt?: number;
+  },
+  lang: Lang,
+): string {
+  const date =
+    parts.date?.trim() ||
+    // History rows are Summary objects whose service date lives in `serviceDate`
+    // (not `date`); prefer it over the creation timestamp so a downloaded file
+    // is named for the sermon's service date, not when the row was created.
+    parts.serviceDate?.trim() ||
+    (parts.createdAt ? new Date(parts.createdAt).toISOString().slice(0, 10) : "") ||
+    new Date().toISOString().slice(0, 10);
+  const occ = slug(parts.occasion || "", "sunday-service");
+  const title = slug(parts.title || "", "sermon");
+  const suffix = lang === "en" ? "-EN" : lang === "zh" ? "-中文版" : "";
+  return `${date}-${occ}-${title}${suffix}.html`;
 }
 
 export function escapeHtml(s: string): string {

@@ -293,21 +293,32 @@ a glossary that only reached it would miss most runs). Add new terms there.
 
 ## Implementation notes (this repo)
 
-## Trust model (single-user)
+## Trust model (one owner, invited readers)
 
-Sermorizer is a private, single-user app — exactly one person (the
-layperson above) ever authenticates. That shapes several intentional choices
-that would be wrong for a multi-tenant SaaS:
+Sermorizer is a private app with one owner: exactly one person (the layperson
+above) writes, and nobody can sign up without his invite. That shapes several
+intentional choices that would be wrong for a multi-tenant SaaS:
 
+- **Readers only read and download** (since 2026-12-27). A reader is a row in
+  `sermon_readers`; `churches` lists the folders they may open, first one first.
+  They have their own cookie (`sermorizer_reader`) and token kind (`reader`), so
+  `requireSessionOrUnauthorized` refuses them on every owner route. Their only
+  routes are `/read`, `/read/[id]` and `/api/reader/*` (`lib/auth/reader.ts`).
+  Never let a reader route return a transcript, usage or an error, and never
+  give readers a write or an AI call without revisiting this whole section.
+- **Invites are made in the database**, one-time and dated: only the SHA-256 of
+  the token is stored. A forgotten password gets a new invite on the same row;
+  removing access is deleting the row, which ends their sessions at once.
 - **Stored HTML is trusted only because the only writer is the authenticated
   owner.** Generated documents come straight from Claude; imported documents
   come from the owner's local folder. Neither is sanitized server-side. The
   preview iframe uses `sandbox=""` (no scripts, no same-origin) so even a
-  malicious document can't run code in the app's origin.
+  malicious document can't run code in the app's origin; `/read/[id]` gets the
+  same through a CSP `sandbox` header in `next.config.mjs`.
 - **Web Push fans out to every enrolled device** — that's the desired behavior
-  (phone + tablet both ring). If this app ever became multi-user, the
-  `push_subscriptions` table would need an `owner_id` column and the fan-out
-  would need to filter on it (see `lib/push.ts`).
+  (phone + tablet both ring). Readers can't enroll one. If they ever may, the
+  `push_subscriptions` table needs an owner column and the fan-out must filter
+  on it (see `lib/push.ts`).
 - **The Supabase project URL is hard-coded** as a single-tenant default;
   forks override `NEXT_PUBLIC_SUPABASE_URL`.
 - **Passcode recovery is manual.** If the only owner forgets the passcode and

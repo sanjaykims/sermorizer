@@ -1,6 +1,74 @@
 {
   "communities": {
     "0": [
+      "app_api_auth_passcode_route",
+      "app_api_auth_passcode_route_post",
+      "app_api_auth_setup_route",
+      "app_api_auth_setup_route_post",
+      "app_api_auth_status_route",
+      "app_api_auth_status_route_get",
+      "app_api_reader_join_route",
+      "app_api_reader_join_route_post",
+      "app_api_reader_login_route",
+      "app_api_reader_login_route_post",
+      "app_api_summaries_id_route",
+      "app_api_summaries_id_route_allowed_status",
+      "app_api_summaries_id_route_ctx",
+      "app_api_summaries_id_route_delete",
+      "app_api_summaries_id_route_gate",
+      "app_api_summaries_id_route_get",
+      "app_api_summaries_id_route_patch",
+      "app_api_summaries_id_route_patchbody",
+      "app_api_summaries_route",
+      "app_api_summaries_route_get",
+      "app_read_id_route",
+      "app_read_id_route_get",
+      "app_read_page_readpage",
+      "lib_auth_crypto",
+      "lib_auth_crypto_hashpasscode",
+      "lib_auth_crypto_scryptasync",
+      "lib_auth_crypto_verifypasscode",
+      "lib_auth_reader",
+      "lib_auth_reader_findreader",
+      "lib_auth_reader_invitehash",
+      "lib_auth_reader_isinviteopen",
+      "lib_auth_reader_joinwithinvite",
+      "lib_auth_reader_loginreader",
+      "lib_auth_reader_normalizeusername",
+      "lib_auth_reader_readerpayload",
+      "lib_auth_reader_readerrow",
+      "lib_auth_reader_readreader",
+      "lib_auth_reader_setreadercookie",
+      "lib_auth_server_getauthconfig",
+      "lib_auth_server_issetupcomplete",
+      "lib_auth_server_persistpasscode",
+      "lib_auth_server_readsession",
+      "lib_auth_throttle",
+      "lib_auth_throttle_bumpattempt",
+      "lib_auth_throttle_clearattempt",
+      "lib_auth_throttle_clientip",
+      "lib_churches_ischurchid",
+      "lib_summaries_server",
+      "lib_summaries_server_claimpendingsummaryserver",
+      "lib_summaries_server_deletesummaryserver",
+      "lib_summaries_server_finalizesummaryifgeneratingserver",
+      "lib_summaries_server_getgentokenserver",
+      "lib_summaries_server_getsummaryserver",
+      "lib_summaries_server_insertsummaryserver",
+      "lib_summaries_server_listsummariesserver",
+      "lib_summaries_server_marksummaryerrorserver",
+      "lib_summaries_server_mergepartserver",
+      "lib_summaries_server_mergeproofreadpartserver",
+      "lib_summaries_server_row",
+      "lib_summaries_server_tosummary",
+      "lib_summaries_server_updatesummaryserver",
+      "lib_supabase_server",
+      "lib_supabase_server_getsupabaseadmin",
+      "lib_supabase_server_supabaseadminavailable",
+      "lib_supabase_server_withsupabaseretry",
+      "lib_tests_crypto_test"
+    ],
+    "1": [
       "app_page",
       "app_page_announce",
       "app_page_bookpanel",
@@ -38,20 +106,16 @@
       "app_page_waitforrow",
       "app_scenehero",
       "app_scenehero_scenehero",
+      "lib_churches_church_ids",
       "lib_pricing",
       "lib_pricing_formatcost",
       "lib_pricing_per_m",
       "lib_pricing_totaltokens",
       "lib_pricing_usagetocost",
-      "lib_service_date",
-      "lib_service_date_formatservicedate",
-      "lib_service_date_parseservicedate",
-      "lib_service_date_servicedateonly",
-      "lib_service_date_servicedateparts",
       "lib_summaries_cloudget",
       "lib_summaries_cloudlist",
+      "lib_summaries_cloudupdate",
       "lib_tests_pricing_test",
-      "lib_tests_service_date_test",
       "lib_tests_transcripts_test",
       "lib_tests_transcripts_test_f",
       "lib_tests_upload_accept_test",
@@ -69,74 +133,6 @@
       "lib_upload_accept_uploadzone",
       "lib_upload_accept_zone_takes"
     ],
-    "1": [
-      "app_api_auth_logout_route",
-      "app_api_auth_logout_route_post",
-      "app_api_auth_passkey_login_begin_route",
-      "app_api_auth_passkey_login_begin_route_post",
-      "app_api_auth_passkey_login_finish_route",
-      "app_api_auth_passkey_login_finish_route_post",
-      "app_api_auth_passkey_register_begin_route",
-      "app_api_auth_passkey_register_begin_route_post",
-      "app_api_auth_passkey_register_finish_route",
-      "app_api_auth_passkey_register_finish_route_post",
-      "app_api_auth_setup_route",
-      "app_api_auth_setup_route_post",
-      "app_api_auth_status_route",
-      "app_api_auth_status_route_get",
-      "app_api_push_subscribe_route",
-      "app_api_push_subscribe_route_body",
-      "app_api_push_subscribe_route_post",
-      "app_api_push_unsubscribe_route",
-      "app_api_push_unsubscribe_route_post",
-      "app_api_summaries_route",
-      "app_api_summaries_route_get",
-      "lib_auth_server",
-      "lib_auth_server_authconfig",
-      "lib_auth_server_challengepayload",
-      "lib_auth_server_clearchallengecookie",
-      "lib_auth_server_clearsessioncookie",
-      "lib_auth_server_getauthconfig",
-      "lib_auth_server_isprod",
-      "lib_auth_server_issetupcomplete",
-      "lib_auth_server_persistpasscode",
-      "lib_auth_server_readchallengecookie",
-      "lib_auth_server_readsession",
-      "lib_auth_server_requiresessionorunauthorized",
-      "lib_auth_server_rpinfofrom",
-      "lib_auth_server_sessionpayload",
-      "lib_auth_server_setchallengecookie",
-      "lib_auth_server_setsessioncookie",
-      "lib_auth_session",
-      "lib_auth_session_b64url",
-      "lib_auth_session_fromb64url",
-      "lib_auth_session_newrandomid",
-      "lib_auth_session_newsecret",
-      "lib_auth_session_signtoken",
-      "lib_auth_session_verifytoken",
-      "lib_auth_webauthn",
-      "lib_auth_webauthn_authenticatortransport",
-      "lib_auth_webauthn_deletepasskey",
-      "lib_auth_webauthn_finishauthentication",
-      "lib_auth_webauthn_finishregistration",
-      "lib_auth_webauthn_hasanypasskey",
-      "lib_auth_webauthn_listpasskeys",
-      "lib_auth_webauthn_startauthentication",
-      "lib_auth_webauthn_startregistration",
-      "lib_auth_webauthn_storedpasskey",
-      "lib_push",
-      "lib_push_deletepushsubscription",
-      "lib_push_ensureconfigured",
-      "lib_push_key",
-      "lib_push_pushavailable",
-      "lib_push_savepushsubscription",
-      "lib_push_sendpushtoall",
-      "lib_push_storedsub",
-      "lib_supabase_server",
-      "lib_supabase_server_supabaseadminavailable",
-      "lib_tests_session_test",
-      "lib_tests_session_test_p"
-    ],
     "2": [
       "app_api_generate_route",
       "app_api_generate_route_cleantranscript",
@@ -147,7 +143,6 @@
       "app_api_generate_route_runresult",
       "app_api_generate_route_stripfences",
       "app_api_generate_route_usercontent",
-      "lib_churches_churches",
       "lib_churches_tochurchid",
       "lib_enhance",
       "lib_enhance_ensureenhancecss",
@@ -178,9 +173,14 @@
       "lib_prompt_supported_media_types",
       "lib_prompt_takeawaysystemprompt",
       "lib_prompt_translationsystemprompt",
+      "lib_stitch",
+      "lib_stitch_stitchpartsserver",
+      "lib_summaries_server_addusageserver",
+      "lib_summaries_server_mergesummarydocserver",
       "lib_tests_prompt_test",
       "lib_tests_prompt_test_generation_system_prompt",
       "lib_tests_prompt_test_part_system_prompt",
+      "lib_tests_stitch_test",
       "lib_themes",
       "lib_themes_palette",
       "lib_themes_theme",
@@ -202,6 +202,7 @@
       "app_bookpanel_iconchevron",
       "app_bookpanel_lang_label",
       "app_bookpanel_lang_order",
+      "app_page_stitchparts",
       "lib_book",
       "lib_book_booklabels",
       "lib_book_bookmeta",
@@ -219,7 +220,7 @@
       "lib_book_scriptureindexinner",
       "lib_churches",
       "lib_churches_church",
-      "lib_churches_church_ids",
+      "lib_churches_churches",
       "lib_epub",
       "lib_epub_bcp47",
       "lib_epub_buildepub",
@@ -230,53 +231,65 @@
       "lib_epub_xhtmldoc",
       "lib_summaries",
       "lib_summaries_clouddelete",
-      "lib_summaries_cloudupdate",
+      "lib_tests_util_test",
       "lib_types",
       "lib_types_churchid",
       "lib_types_jobstatus",
       "lib_types_lang",
       "lib_types_summary",
+      "lib_util",
+      "lib_util_decodeentities",
       "lib_util_downloadblob",
-      "lib_util_escapexml"
+      "lib_util_entity",
+      "lib_util_escapehtml",
+      "lib_util_escapexml",
+      "lib_util_extracthtmltitle",
+      "lib_util_filename",
+      "lib_util_slug"
     ],
     "4": [
-      "app_api_auth_passcode_route",
-      "app_api_auth_passcode_route_bumpattempt",
-      "app_api_auth_passcode_route_clearattempt",
-      "app_api_auth_passcode_route_clientip",
-      "app_api_auth_passcode_route_post",
-      "app_api_summaries_id_route",
-      "app_api_summaries_id_route_allowed_status",
-      "app_api_summaries_id_route_ctx",
-      "app_api_summaries_id_route_delete",
-      "app_api_summaries_id_route_gate",
-      "app_api_summaries_id_route_get",
-      "app_api_summaries_id_route_patch",
-      "app_api_summaries_id_route_patchbody",
-      "lib_auth_crypto",
-      "lib_auth_crypto_hashpasscode",
-      "lib_auth_crypto_scryptasync",
-      "lib_auth_crypto_verifypasscode",
-      "lib_churches_ischurchid",
-      "lib_summaries_server",
-      "lib_summaries_server_addusageserver",
-      "lib_summaries_server_claimpendingsummaryserver",
-      "lib_summaries_server_deletesummaryserver",
-      "lib_summaries_server_finalizesummaryifgeneratingserver",
-      "lib_summaries_server_getgentokenserver",
-      "lib_summaries_server_getsummaryserver",
-      "lib_summaries_server_insertsummaryserver",
-      "lib_summaries_server_listsummariesserver",
-      "lib_summaries_server_marksummaryerrorserver",
-      "lib_summaries_server_mergepartserver",
-      "lib_summaries_server_mergeproofreadpartserver",
-      "lib_summaries_server_mergesummarydocserver",
-      "lib_summaries_server_row",
-      "lib_summaries_server_tosummary",
-      "lib_summaries_server_updatesummaryserver",
-      "lib_supabase_server_getsupabaseadmin",
-      "lib_supabase_server_withsupabaseretry",
-      "lib_tests_crypto_test"
+      "app_api_auth_logout_route",
+      "app_api_auth_logout_route_post",
+      "app_api_auth_passkey_login_begin_route",
+      "app_api_auth_passkey_login_begin_route_post",
+      "app_api_auth_passkey_login_finish_route",
+      "app_api_auth_passkey_login_finish_route_post",
+      "app_api_auth_passkey_register_begin_route",
+      "app_api_auth_passkey_register_begin_route_post",
+      "app_api_auth_passkey_register_finish_route",
+      "app_api_auth_passkey_register_finish_route_post",
+      "lib_auth_reader_clearreadercookie",
+      "lib_auth_server",
+      "lib_auth_server_authconfig",
+      "lib_auth_server_challengepayload",
+      "lib_auth_server_clearchallengecookie",
+      "lib_auth_server_clearsessioncookie",
+      "lib_auth_server_isprod",
+      "lib_auth_server_readchallengecookie",
+      "lib_auth_server_requiresessionorunauthorized",
+      "lib_auth_server_rpinfofrom",
+      "lib_auth_server_sessionpayload",
+      "lib_auth_server_setchallengecookie",
+      "lib_auth_server_setsessioncookie",
+      "lib_auth_session",
+      "lib_auth_session_b64url",
+      "lib_auth_session_fromb64url",
+      "lib_auth_session_newrandomid",
+      "lib_auth_session_newsecret",
+      "lib_auth_session_signtoken",
+      "lib_auth_session_verifytoken",
+      "lib_auth_webauthn",
+      "lib_auth_webauthn_authenticatortransport",
+      "lib_auth_webauthn_deletepasskey",
+      "lib_auth_webauthn_finishauthentication",
+      "lib_auth_webauthn_finishregistration",
+      "lib_auth_webauthn_hasanypasskey",
+      "lib_auth_webauthn_listpasskeys",
+      "lib_auth_webauthn_startauthentication",
+      "lib_auth_webauthn_startregistration",
+      "lib_auth_webauthn_storedpasskey",
+      "lib_tests_session_test",
+      "lib_tests_session_test_p"
     ],
     "5": [
       "eslint",
@@ -374,31 +387,31 @@
       "tsconfig_include"
     ],
     "8": [
-      "app_api_summaries_upload_route",
-      "app_api_summaries_upload_route_besttitle",
-      "app_api_summaries_upload_route_body",
-      "app_api_summaries_upload_route_item",
-      "app_api_summaries_upload_route_parsed",
-      "app_api_summaries_upload_route_parseitem",
-      "app_api_summaries_upload_route_post",
-      "app_page_filename",
-      "app_page_stitchparts",
-      "lib_import_parse",
-      "lib_import_parse_detectlang",
-      "lib_import_parse_importgroupkey",
-      "lib_import_parse_isvalidymd",
-      "lib_import_parse_parsefilename",
-      "lib_stitch",
-      "lib_stitch_stitchpartsserver",
-      "lib_tests_import_parse_test",
-      "lib_tests_stitch_test",
-      "lib_tests_util_test",
-      "lib_util",
-      "lib_util_decodeentities",
-      "lib_util_entity",
-      "lib_util_escapehtml",
-      "lib_util_extracthtmltitle",
-      "lib_util_slug"
+      "app_authgate",
+      "app_authgate_authgate",
+      "app_authgate_authmark",
+      "app_authgate_authspinner",
+      "app_authgate_iconfingerprint",
+      "app_authgate_iconlock",
+      "app_authgate_loginscreen",
+      "app_authgate_phase",
+      "app_authgate_sessionbar",
+      "app_authgate_setupscreen",
+      "app_authgate_status",
+      "app_read_page",
+      "app_read_page_lang_name",
+      "app_read_page_metadata",
+      "app_read_readerform",
+      "app_read_readerform_readerform",
+      "app_read_readerform_signoutbutton",
+      "lib_api",
+      "lib_api_apifetch",
+      "lib_service_date",
+      "lib_service_date_formatservicedate",
+      "lib_service_date_parseservicedate",
+      "lib_service_date_servicedateonly",
+      "lib_service_date_servicedateparts",
+      "lib_tests_service_date_test"
     ],
     "9": [
       "anthropic_ai_sdk",
@@ -426,21 +439,36 @@
       "web_push"
     ],
     "10": [
-      "app_authgate",
-      "app_authgate_authgate",
-      "app_authgate_authmark",
-      "app_authgate_authspinner",
-      "app_authgate_iconfingerprint",
-      "app_authgate_iconlock",
-      "app_authgate_loginscreen",
-      "app_authgate_phase",
-      "app_authgate_sessionbar",
-      "app_authgate_setupscreen",
-      "app_authgate_status",
-      "lib_api",
-      "lib_api_apifetch"
+      "app_api_push_subscribe_route",
+      "app_api_push_subscribe_route_body",
+      "app_api_push_subscribe_route_post",
+      "app_api_push_unsubscribe_route",
+      "app_api_push_unsubscribe_route_post",
+      "lib_push",
+      "lib_push_deletepushsubscription",
+      "lib_push_ensureconfigured",
+      "lib_push_key",
+      "lib_push_pushavailable",
+      "lib_push_savepushsubscription",
+      "lib_push_sendpushtoall",
+      "lib_push_storedsub"
     ],
     "11": [
+      "app_api_summaries_upload_route",
+      "app_api_summaries_upload_route_besttitle",
+      "app_api_summaries_upload_route_body",
+      "app_api_summaries_upload_route_item",
+      "app_api_summaries_upload_route_parsed",
+      "app_api_summaries_upload_route_parseitem",
+      "app_api_summaries_upload_route_post",
+      "lib_import_parse",
+      "lib_import_parse_detectlang",
+      "lib_import_parse_importgroupkey",
+      "lib_import_parse_isvalidymd",
+      "lib_import_parse_parsefilename",
+      "lib_tests_import_parse_test"
+    ],
+    "12": [
       "app_apple_icon",
       "app_apple_icon_appleicon",
       "app_apple_icon_size",
@@ -454,7 +482,21 @@
       "lib_icon_art",
       "lib_icon_art_iconart"
     ],
-    "12": [
+    "13": [
+      "lib_tests_reader_test",
+      "lib_tests_reader_test_attempts",
+      "lib_tests_reader_test_client",
+      "lib_tests_reader_test_db",
+      "lib_tests_reader_test_from",
+      "lib_tests_reader_test_invite",
+      "lib_tests_reader_test_jar",
+      "lib_tests_reader_test_join",
+      "lib_tests_reader_test_login",
+      "lib_tests_reader_test_open",
+      "lib_tests_reader_test_post",
+      "lib_tests_reader_test_row"
+    ],
+    "14": [
       "app_layout",
       "app_layout_bodykr",
       "app_layout_bodylat",
@@ -465,7 +507,7 @@
       "app_layout_rootlayout",
       "app_layout_viewport"
     ],
-    "13": [
+    "15": [
       "claude_hooks_graphify_first",
       "claude_hooks_graphify_first_editsrepo",
       "claude_hooks_graphify_first_out",
@@ -473,7 +515,7 @@
       "claude_hooks_graphify_first_stamp",
       "claude_hooks_graphify_first_tool_name_tool_input_cwd_root"
     ],
-    "14": [
+    "16": [
       "lib_tests_graphify_hook_test",
       "lib_tests_graphify_hook_test_asked",
       "lib_tests_graphify_hook_test_hook",
@@ -481,72 +523,74 @@
       "lib_tests_graphify_hook_test_run",
       "lib_tests_graphify_hook_test_stamp"
     ],
-    "15": [
+    "17": [
       "next_config",
       "next_config_cspdirectives",
       "next_config_nextconfig",
       "next_config_securityheaders"
     ],
-    "16": [
+    "18": [
       "eslint_config",
       "eslint_config_compat",
       "eslint_config_dirname"
     ],
-    "17": [
+    "19": [
       "lib_tests_summaries_server_test",
       "lib_tests_summaries_server_test_captured",
       "lib_tests_summaries_server_test_fakeclient"
     ],
-    "18": [
+    "20": [
       "vercel",
       "vercel_fluid",
       "vercel_schema"
     ],
-    "19": [
+    "21": [
       "app_manifest",
       "app_manifest_manifest"
     ],
-    "20": [
+    "22": [
       "public_sw"
     ],
-    "21": [
+    "23": [
       "vitest_config"
     ]
   },
   "cohesion": {
-    "0": 0.05110809588421529,
-    "1": 0.08951048951048951,
-    "2": 0.08246753246753247,
-    "3": 0.11149825783972125,
-    "4": 0.14264264264264265,
+    "0": 0.09836829836829837,
+    "1": 0.05222734254992319,
+    "2": 0.07796610169491526,
+    "3": 0.09959183673469388,
+    "4": 0.1207897793263647,
     "5": 0.06060606060606061,
     "6": 0.12561576354679804,
     "7": 0.07407407407407407,
-    "8": 0.15,
+    "8": 0.11666666666666667,
     "9": 0.08695652173913043,
-    "10": 0.1794871794871795,
-    "11": 0.2878787878787879,
-    "12": 0.2222222222222222,
-    "13": 0.3333333333333333,
-    "14": 0.3333333333333333,
-    "15": 0.5,
-    "16": 0.6666666666666666,
-    "17": 0.6666666666666666,
+    "10": 0.21794871794871795,
+    "11": 0.3076923076923077,
+    "12": 0.2878787878787879,
+    "13": 0.19696969696969696,
+    "14": 0.2222222222222222,
+    "15": 0.3333333333333333,
+    "16": 0.3333333333333333,
+    "17": 0.5,
     "18": 0.6666666666666666,
-    "19": 1.0,
-    "20": 1.0,
-    "21": 1.0
+    "19": 0.6666666666666666,
+    "20": 0.6666666666666666,
+    "21": 1.0,
+    "22": 1.0,
+    "23": 1.0
   },
   "gods": [
+    {
+      "id": "lib_supabase_server_getsupabaseadmin",
+      "label": "getSupabaseAdmin()",
+      "degree": 34
+    },
     {
       "id": "app_api_generate_route_post",
       "label": "POST()",
       "degree": 33
-    },
-    {
-      "id": "lib_supabase_server_getsupabaseadmin",
-      "label": "getSupabaseAdmin()",
-      "degree": 30
     },
     {
       "id": "lib_supabase_server_supabaseadminavailable",
@@ -556,7 +600,7 @@
     {
       "id": "lib_supabase_server_withsupabaseretry",
       "label": "withSupabaseRetry()",
-      "degree": 22
+      "degree": 25
     },
     {
       "id": "lib_auth_server_requiresessionorunauthorized",
@@ -564,9 +608,19 @@
       "degree": 18
     },
     {
+      "id": "lib_auth_server_getauthconfig",
+      "label": "getAuthConfig()",
+      "degree": 17
+    },
+    {
       "id": "tsconfig_compileroptions",
       "label": "compilerOptions",
       "degree": 16
+    },
+    {
+      "id": "lib_types_lang",
+      "label": "Lang",
+      "degree": 15
     },
     {
       "id": "app_page_sermorizer",
@@ -574,19 +628,9 @@
       "degree": 14
     },
     {
-      "id": "lib_auth_server_getauthconfig",
-      "label": "getAuthConfig()",
-      "degree": 14
-    },
-    {
       "id": "lib_churches_tochurchid",
       "label": "toChurchId()",
       "degree": 14
-    },
-    {
-      "id": "lib_epub_buildepub",
-      "label": "buildEpub()",
-      "degree": 13
     }
   ],
   "surprises": [
@@ -602,15 +646,15 @@
       "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; bridges separate communities"
     },
     {
-      "source": "POST()",
-      "target": "getAuthConfig()",
+      "source": "SetupScreen()",
+      "target": "apiFetch()",
       "source_files": [
-        "app/api/auth/passcode/route.ts",
-        "lib/auth/server.ts"
+        "app/AuthGate.tsx",
+        "lib/api.ts"
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",
-      "why": "connects across different repos/directories; bridges separate communities"
+      "why": "connects across different repos/directories; peripheral node `SetupScreen()` unexpectedly reaches hub `apiFetch()`"
     },
     {
       "source": "POST()",
@@ -627,7 +671,7 @@
       "source": "POST()",
       "target": "supabaseAdminAvailable()",
       "source_files": [
-        "app/api/auth/passcode/route.ts",
+        "app/api/auth/passkey/login-begin/route.ts",
         "lib/supabase-server.ts"
       ],
       "confidence": "EXTRACTED",
@@ -636,10 +680,10 @@
     },
     {
       "source": "POST()",
-      "target": "hashPasscode()",
+      "target": "supabaseAdminAvailable()",
       "source_files": [
-        "app/api/auth/setup/route.ts",
-        "lib/auth/crypto.ts"
+        "app/api/auth/passkey/login-finish/route.ts",
+        "lib/supabase-server.ts"
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",
@@ -650,37 +694,37 @@
     {
       "type": "bridge_node",
       "question": "Why does `buildEpub()` connect `Community 3` to `Community 9`?",
-      "why": "High betweenness centrality (0.172) - this node is a cross-community bridge."
+      "why": "High betweenness centrality (0.164) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
       "question": "Why does `dependencies` connect `Community 9` to `Community 5`?",
-      "why": "High betweenness centrality (0.172) - this node is a cross-community bridge."
+      "why": "High betweenness centrality (0.163) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
       "question": "Why does `jszip` connect `Community 9` to `Community 3`?",
-      "why": "High betweenness centrality (0.170) - this node is a cross-community bridge."
+      "why": "High betweenness centrality (0.162) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
       "question": "What connects `root`, `out`, `stamp` to the rest of the system?",
-      "why": "126 weakly-connected nodes found - possible documentation gaps or missing edges."
+      "why": "135 weakly-connected nodes found - possible documentation gaps or missing edges."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 0` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.05110809588421529 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09836829836829837 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 1` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.08951048951048951 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.05222734254992319 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 2` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.08246753246753247 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.07796610169491526 - nodes in this community are weakly interconnected."
     }
   ]
 }

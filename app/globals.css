@@ -1792,6 +1792,32 @@ select:focus {
   font-size: var(--text-sm);
 }
 
+/* ---------------------------------------- reader's list (app/read) ------ */
+.reader h1 {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--ink);
+}
+.reader .hist-title {
+  white-space: normal;
+}
+.reader .hist-dl,
+.reader .lang-tab {
+  text-decoration: none;
+}
+.reader .lang-tabs {
+  margin-bottom: var(--space-md);
+}
+.reader .lang-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reader .session-btn {
+  margin-top: var(--space-md);
+}
+
 /* ============================================================ hero ======= */
 /* The one orchestrated page-load moment: a warm-toned, full-bleed photographic
    scene (Sermon on the Mount) that reveals on scroll. Hearth permits genuine

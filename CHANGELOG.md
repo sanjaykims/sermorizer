@@ -1,5 +1,16 @@
 # Changelog
 
+## Invited readers — 2026-12-27-23-47-27-KST
+
+- **Someone the owner invites can now sign in to read and download.** They open a
+  one-time link, choose their own ID and password, and see the churches they were
+  given at `/read`. Making, editing, deleting, translating and books stay with the
+  owner, and the server refuses them, not only the screen.
+- **Taking access away** ends the reader's sessions at once, on every device.
+- Downloads there are sent by the server, because KakaoTalk's in-app browser on
+  Android can't save the kind of file link the owner's screen uses.
+- **Database:** new table `sermon_readers`. No existing table was changed.
+
 ## 아름다운교회 is "Gorgeous Church" — 2026-12-27-23-16-01-KST
 
 - Its English name was a guess, "Beautiful Church". Translations and books now

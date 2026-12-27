@@ -13,7 +13,7 @@ import {
 import { ENHANCE_LAYOUT_CSS } from "@/lib/enhance";
 import { CHURCHES, CHURCH_IDS } from "@/lib/churches";
 import type { ChurchId } from "@/lib/types";
-import { slug, escapeHtml, downloadBlob, extractHtmlTitle } from "@/lib/util";
+import { escapeHtml, downloadBlob, extractHtmlTitle, fileName } from "@/lib/util";
 import { VAPID_PUBLIC_KEY } from "@/lib/push-key";
 import { usageToCost, formatCost } from "@/lib/pricing";
 import dynamic from "next/dynamic";
@@ -357,30 +357,6 @@ async function fileToPayloads(file: File): Promise<ImagePayload[]> {
   const isPdf =
     file.type === "application/pdf" || /\.pdf$/i.test(file.name);
   return isPdf ? pdfToImages(file) : [await imageToBase64(file)];
-}
-
-function fileName(
-  parts: {
-    title?: string;
-    occasion?: string;
-    date?: string;
-    serviceDate?: string;
-    createdAt?: number;
-  },
-  lang: Lang,
-): string {
-  const date =
-    parts.date?.trim() ||
-    // History rows are Summary objects whose service date lives in `serviceDate`
-    // (not `date`); prefer it over the creation timestamp so a downloaded file
-    // is named for the sermon's service date, not when the row was created.
-    parts.serviceDate?.trim() ||
-    (parts.createdAt ? new Date(parts.createdAt).toISOString().slice(0, 10) : "") ||
-    new Date().toISOString().slice(0, 10);
-  const occ = slug(parts.occasion || "", "sunday-service");
-  const title = slug(parts.title || "", "sermon");
-  const suffix = lang === "en" ? "-EN" : lang === "zh" ? "-中文版" : "";
-  return `${date}-${occ}-${title}${suffix}.html`;
 }
 
 function formatEntryDate(e: Summary): string {

@@ -54,7 +54,7 @@ export async function deletePushSubscription(endpoint: string): Promise<void> {
 /** Best-effort push to every stored subscription. Prunes dead endpoints
  *  (410/404). Never throws — a push failure must not fail the job.
  *
- *  Single-user app: every enrolled device of the *one* owner gets every
+ *  One owner, and readers cannot enroll: every enrolled device of the *one* owner gets every
  *  completion alert (so a sermon generated on the phone also lights up the
  *  tablet, etc.). If Sermorizer ever becomes multi-user, push_subscriptions
  *  will need an owner_id column and this fan-out must filter on it. */

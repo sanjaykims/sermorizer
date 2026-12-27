@@ -20,12 +20,12 @@ not reviewer imagination.
    session**, running a real sermon end-to-end after each extraction. Not worth
    doing blind.
 
-3. **Multi-user boundaries.** Only if Sermorizer ever actually becomes
-   multi-user. Then: add `owner_id` to `summaries`, `push_subscriptions`,
+3. **Multi-user boundaries.** Only if someone besides the owner ever writes
+   (invited readers only read; see the trust model in `CLAUDE.md`). Then: add `owner_id` to `summaries`, `push_subscriptions`,
    `auth_config`/`passkeys`; filter the push fan-out (`lib/push.ts`);
    re-introduce RLS policies keyed on owner; sanitize imported/generated HTML
    server-side rather than relying on the single-owner trust model. See the
-   "Trust model (single-user)" section in `CLAUDE.md`.
+   "Trust model" section in `CLAUDE.md`.
 
 ## Quality gate — keep green before every meaningful change
 

@@ -2,43 +2,10 @@
 
 import { getAuthConfig, setSessionCookie } from "@/lib/auth/server";
 import { verifyPasscode } from "@/lib/auth/crypto";
-import {
-  getSupabaseAdmin,
-  supabaseAdminAvailable,
-  withSupabaseRetry,
-} from "@/lib/supabase-server";
+import { bumpAttempt, clearAttempt, clientIp, MAX_FAILS } from "@/lib/auth/throttle";
+import { supabaseAdminAvailable } from "@/lib/supabase-server";
 
 export const runtime = "nodejs";
-
-// Cross-instance brute-force throttle. The bump_auth_attempt SQL function
-// keeps a per-IP counter in Supabase so an attacker can't bypass an
-// in-memory limit by hitting a cold Lambda or different Vercel region.
-const MAX_FAILS = 10;
-
-function clientIp(req: Request): string {
-  const xff = req.headers.get("x-forwarded-for");
-  return (xff ? xff.split(",")[0] : "").trim() || "unknown";
-}
-
-async function bumpAttempt(ip: string): Promise<number> {
-  return withSupabaseRetry(async () => {
-    const supa = getSupabaseAdmin();
-    const { data, error } = await supa.rpc("bump_auth_attempt", { p_ip: ip });
-    if (error) throw new Error(error.message);
-    return typeof data === "number" ? data : 0;
-  });
-}
-
-async function clearAttempt(ip: string): Promise<void> {
-  try {
-    await withSupabaseRetry(async () => {
-      const supa = getSupabaseAdmin();
-      await supa.rpc("clear_auth_attempt", { p_ip: ip });
-    });
-  } catch {
-    /* clearing is best-effort */
-  }
-}
 
 export async function POST(req: Request): Promise<Response> {
   if (!supabaseAdminAvailable()) {

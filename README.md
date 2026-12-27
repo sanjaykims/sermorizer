@@ -55,11 +55,18 @@ Open http://localhost:3000.
 
 The app expects the Sermorizer schema applied via the migrations in this repo's
 history. Tables: `summaries`, `auth_config`, `passkeys`, `push_subscriptions`,
-`auth_attempts`. `summaries.church` is `galilee` (the default) or `beautiful`; see
+`auth_attempts`, `sermon_readers`. `summaries.church` is `galilee` (the default) or `beautiful`; see
 `lib/churches.ts`. RPCs: `merge_summary_part`, `merge_proofread_part`,
 `merge_summary_doc`, `add_summary_usage`, `bump_auth_attempt`,
 `clear_auth_attempt`. RLS is on for every table; access is brokered exclusively
 by the service-role server.
+
+### Invited readers
+
+Someone the owner invites can read and download the summaries of the churches in
+their `sermon_readers` row, at `/read`, and nothing else. They open a one-time
+link, choose their own ID and password, and sign in with those afterwards. See
+the trust model in `CLAUDE.md`.
 
 ## Scripts
 

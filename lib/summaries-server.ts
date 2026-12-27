@@ -63,7 +63,8 @@ function toSummary(r: Row): Summary {
   };
 }
 
-export async function listSummariesServer(): Promise<Summary[]> {
+/** Every church's summaries, or only one church's. */
+export async function listSummariesServer(church?: ChurchId): Promise<Summary[]> {
   return withSupabaseRetry(async () => {
     const supa = getSupabaseAdmin();
     // Deliberately omit `parts` and `proofread_parts`: those hold the raw
@@ -72,11 +73,13 @@ export async function listSummariesServer(): Promise<Summary[]> {
     // response limit (then cloudList silently returns []). The list only needs
     // metadata + the finished docs; the polling path re-fetches a single row
     // (with parts) by id when it actually needs them.
-    const { data, error } = await supa
+    let q = supa
       .from("summaries")
       .select("id,title,church,service_date,occasion,docs,status,error,usage,created_at")
       .order("created_at", { ascending: false })
       .limit(200);
+    if (church) q = q.eq("church", church);
+    const { data, error } = await q;
     if (error) throw new Error(error.message);
     return ((data ?? []) as Row[]).map(toSummary);
   });
