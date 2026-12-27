@@ -9,21 +9,24 @@ This repo commits a Graphify snapshot in `graphify-out/`.
 **Mandatory rule for future development:** Codex, Claude, Antigravity, and any
 other coding agent must use Graphify before broad source exploration or making
 a development plan. Start from the graph for codebase questions, architecture
-work, impact analysis, "where is X?" exploration, and any non-trivial repo
-change. Only skip this if `graphify-out/graph.json` is absent/broken or the
+work, impact analysis, "where is X?" exploration, and every code change,
+however small. Only skip this if `graphify-out/graph.json` is absent/broken or the
 user explicitly says not to use Graphify.
 
 If `graphify` is not already on PATH, install it in a temp venv:
 
 ```bash
 GRAPHIFY_VENV="${TMPDIR:-/tmp}/graphify-sermorizer-venv"
-python3.14 -m venv "$GRAPHIFY_VENV"
+python3 -m venv "$GRAPHIFY_VENV"
 "$GRAPHIFY_VENV/bin/python" -m pip install --upgrade pip graphifyy==0.9.26
 export PATH="$GRAPHIFY_VENV/bin:$PATH"
 ```
 
 Rules:
 
+- In Claude Code this is enforced: `.claude/hooks/graphify-first.mjs` blocks file
+  edits until `graphify query`, `explain` or `path` has run in the last 15
+  minutes. Query again when the work moves to another area.
 - Start each development session by running a focused
   `graphify query "<question>"` when `graphify-out/graph.json` exists.
 - Use `graphify explain "<node>"` for a focused concept and
@@ -40,6 +43,18 @@ graphify tree --graph graphify-out/graph.json --output graphify-out/GRAPH_TREE.h
 
 Dirty `graphify-out/` files are expected after code changes; keep them in the
 same commit when the graph changed.
+
+## Ponytail On Every Change
+
+**Mandatory, for every code change however small:** follow Ponytail (the
+smallest complete change). The rules are imported here, so
+they are always loaded:
+
+@.claude/skills/ponytail/SKILL.md
+
+Say "stop ponytail" to turn it off for a session.
+
+_Graphify and Ponytail rules updated 2026-12-27-21-49-17-KST._
 
 ## What this project is
 

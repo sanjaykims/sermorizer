@@ -5,7 +5,7 @@ description: Query or refresh the Sermorizer Graphify knowledge graph
 
 # Workflow: Graphify
 
-Use this workflow at the start of every non-trivial Sermorizer development
+Use this workflow before every Sermorizer code change and development
 session, before broad manual source exploration or development planning. This
 is mandatory for Codex, Claude, Antigravity, and any other coding agent unless
 the graph is absent/broken or the user explicitly says not to use Graphify.
@@ -14,7 +14,7 @@ the graph is absent/broken or the user explicitly says not to use Graphify.
 
 ```bash
 GRAPHIFY_VENV="${TMPDIR:-/tmp}/graphify-sermorizer-venv"
-python3.14 -m venv "$GRAPHIFY_VENV"
+python3 -m venv "$GRAPHIFY_VENV"
 "$GRAPHIFY_VENV/bin/python" -m pip install --upgrade pip graphifyy==0.9.26
 export PATH="$GRAPHIFY_VENV/bin:$PATH"
 ```

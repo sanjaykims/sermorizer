@@ -10,8 +10,8 @@ This project has a Graphify knowledge graph at `graphify-out/`.
 Mandatory rule for future development: Codex, Claude, Antigravity, and any
 other coding agent must use Graphify before broad source exploration or making
 a development plan. Start from the graph for codebase questions, architecture
-work, impact analysis, "where is X?" exploration, and any non-trivial repo
-change. Only skip this if `graphify-out/graph.json` is absent/broken or the
+work, impact analysis, "where is X?" exploration, and every code change,
+however small. Only skip this if `graphify-out/graph.json` is absent/broken or the
 user explicitly says not to use Graphify.
 
 Rules:

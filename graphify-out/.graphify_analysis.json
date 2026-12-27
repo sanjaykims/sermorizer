@@ -59,10 +59,9 @@
       "lib_transcripts_comparetranscriptnames",
       "lib_transcripts_movetranscriptfile",
       "lib_transcripts_transcriptfile",
-      "lib_types",
       "lib_types_jobstatus",
-      "lib_types_lang",
       "lib_types_summary",
+      "lib_types_summaryusage",
       "lib_upload_accept",
       "lib_upload_accept_acceptsfile",
       "lib_upload_accept_skippedmessage",
@@ -123,13 +122,8 @@
       "lib_auth_webauthn_startauthentication",
       "lib_auth_webauthn_startregistration",
       "lib_auth_webauthn_storedpasskey",
-      "lib_push",
       "lib_push_deletepushsubscription",
-      "lib_push_ensureconfigured",
-      "lib_push_key",
-      "lib_push_pushavailable",
       "lib_push_savepushsubscription",
-      "lib_push_storedsub",
       "lib_supabase_server",
       "lib_supabase_server_supabaseadminavailable",
       "lib_tests_session_test",
@@ -148,6 +142,7 @@
       "lib_auth_webauthn_deletepasskey",
       "lib_enhance",
       "lib_enhance_ensureenhancecss",
+      "lib_html_structure_extractsectiondigest",
       "lib_prompt",
       "lib_prompt_buildgenerationusercontent",
       "lib_prompt_buildinputblocks",
@@ -167,7 +162,12 @@
       "lib_prompt_partinput",
       "lib_prompt_sermonmetadata",
       "lib_prompt_supported_media_types",
+      "lib_push",
+      "lib_push_ensureconfigured",
+      "lib_push_key",
+      "lib_push_pushavailable",
       "lib_push_sendpushtoall",
+      "lib_push_storedsub",
       "lib_summaries_server",
       "lib_summaries_server_addusageserver",
       "lib_summaries_server_claimpendingsummaryserver",
@@ -187,13 +187,7 @@
       "lib_supabase_server_getsupabaseadmin",
       "lib_supabase_server_withsupabaseretry",
       "lib_tests_prompt_test",
-      "lib_themes",
-      "lib_themes_palette",
-      "lib_themes_theme",
-      "lib_themes_themehint",
-      "lib_themes_themes",
-      "lib_translate_split_splithtmlfortranslation",
-      "lib_types_summaryusage"
+      "lib_translate_split_splithtmlfortranslation"
     ],
     "3": [
       "app_bookpanel",
@@ -202,6 +196,8 @@
       "app_bookpanel_iconchevron",
       "app_bookpanel_lang_label",
       "app_bookpanel_lang_order",
+      "app_page_filename",
+      "app_page_stitchparts",
       "lib_book",
       "lib_book_booklabels",
       "lib_book_bookmeta",
@@ -230,9 +226,19 @@
       "lib_service_date_parseservicedate",
       "lib_service_date_servicedateonly",
       "lib_service_date_servicedateparts",
+      "lib_stitch",
+      "lib_stitch_stitchpartsserver",
       "lib_tests_service_date_test",
+      "lib_tests_stitch_test",
+      "lib_tests_util_test",
+      "lib_util",
+      "lib_util_decodeentities",
       "lib_util_downloadblob",
-      "lib_util_escapexml"
+      "lib_util_entity",
+      "lib_util_escapehtml",
+      "lib_util_escapexml",
+      "lib_util_extracthtmltitle",
+      "lib_util_slug"
     ],
     "4": [
       "eslint",
@@ -276,7 +282,6 @@
       "lib_html_structure_checknesting",
       "lib_html_structure_checksectionnumbering",
       "lib_html_structure_checksummaryisnotheadingecho",
-      "lib_html_structure_extractsectiondigest",
       "lib_html_structure_findnestingproblems",
       "lib_html_structure_findstructuralproblems",
       "lib_html_structure_sectiondigest",
@@ -331,33 +336,6 @@
       "tsconfig_include"
     ],
     "7": [
-      "app_api_summaries_upload_route",
-      "app_api_summaries_upload_route_besttitle",
-      "app_api_summaries_upload_route_body",
-      "app_api_summaries_upload_route_item",
-      "app_api_summaries_upload_route_parsed",
-      "app_api_summaries_upload_route_parseitem",
-      "app_api_summaries_upload_route_post",
-      "app_page_filename",
-      "app_page_stitchparts",
-      "lib_import_parse",
-      "lib_import_parse_detectlang",
-      "lib_import_parse_importgroupkey",
-      "lib_import_parse_isvalidymd",
-      "lib_import_parse_parsefilename",
-      "lib_stitch",
-      "lib_stitch_stitchpartsserver",
-      "lib_tests_import_parse_test",
-      "lib_tests_stitch_test",
-      "lib_tests_util_test",
-      "lib_util",
-      "lib_util_decodeentities",
-      "lib_util_entity",
-      "lib_util_escapehtml",
-      "lib_util_extracthtmltitle",
-      "lib_util_slug"
-    ],
-    "8": [
       "anthropic_ai_sdk",
       "jszip",
       "next",
@@ -381,6 +359,31 @@
       "simplewebauthn_server",
       "supabase_supabase_js",
       "web_push"
+    ],
+    "8": [
+      "app_api_summaries_id_route",
+      "app_api_summaries_id_route_allowed_status",
+      "app_api_summaries_id_route_ctx",
+      "app_api_summaries_id_route_delete",
+      "app_api_summaries_id_route_gate",
+      "app_api_summaries_id_route_get",
+      "app_api_summaries_id_route_patch",
+      "app_api_summaries_id_route_patchbody",
+      "app_api_summaries_upload_route",
+      "app_api_summaries_upload_route_besttitle",
+      "app_api_summaries_upload_route_body",
+      "app_api_summaries_upload_route_item",
+      "app_api_summaries_upload_route_parsed",
+      "app_api_summaries_upload_route_parseitem",
+      "app_api_summaries_upload_route_post",
+      "lib_import_parse",
+      "lib_import_parse_detectlang",
+      "lib_import_parse_importgroupkey",
+      "lib_import_parse_isvalidymd",
+      "lib_import_parse_parsefilename",
+      "lib_tests_import_parse_test",
+      "lib_types",
+      "lib_types_lang"
     ],
     "9": [
       "app_authgate",
@@ -435,16 +438,6 @@
       "app_layout_viewport"
     ],
     "13": [
-      "app_api_summaries_id_route",
-      "app_api_summaries_id_route_allowed_status",
-      "app_api_summaries_id_route_ctx",
-      "app_api_summaries_id_route_delete",
-      "app_api_summaries_id_route_gate",
-      "app_api_summaries_id_route_get",
-      "app_api_summaries_id_route_patch",
-      "app_api_summaries_id_route_patchbody"
-    ],
-    "14": [
       "lib_translate_split",
       "lib_translate_split_extracttitletext",
       "lib_translate_split_font_swap",
@@ -453,61 +446,86 @@
       "lib_translate_split_swapfonts",
       "lib_translate_split_withlang"
     ],
+    "14": [
+      "claude_hooks_graphify_first",
+      "claude_hooks_graphify_first_editsrepo",
+      "claude_hooks_graphify_first_out",
+      "claude_hooks_graphify_first_root",
+      "claude_hooks_graphify_first_stamp",
+      "claude_hooks_graphify_first_tool_name_tool_input_cwd_root"
+    ],
     "15": [
+      "lib_tests_graphify_hook_test",
+      "lib_tests_graphify_hook_test_asked",
+      "lib_tests_graphify_hook_test_hook",
+      "lib_tests_graphify_hook_test_repo",
+      "lib_tests_graphify_hook_test_run",
+      "lib_tests_graphify_hook_test_stamp"
+    ],
+    "16": [
+      "lib_themes",
+      "lib_themes_palette",
+      "lib_themes_theme",
+      "lib_themes_themehint",
+      "lib_themes_themes"
+    ],
+    "17": [
       "next_config",
       "next_config_cspdirectives",
       "next_config_nextconfig",
       "next_config_securityheaders"
     ],
-    "16": [
+    "18": [
       "eslint_config",
       "eslint_config_compat",
       "eslint_config_dirname"
     ],
-    "17": [
+    "19": [
       "lib_tests_summaries_server_test",
       "lib_tests_summaries_server_test_captured",
       "lib_tests_summaries_server_test_fakeclient"
     ],
-    "18": [
+    "20": [
       "vercel",
       "vercel_fluid",
       "vercel_schema"
     ],
-    "19": [
+    "21": [
       "app_manifest",
       "app_manifest_manifest"
     ],
-    "20": [
+    "22": [
       "public_sw"
     ],
-    "21": [
+    "23": [
       "vitest_config"
     ]
   },
   "cohesion": {
-    "0": 0.052917232021709636,
-    "1": 0.09375,
+    "0": 0.05174825174825175,
+    "1": 0.10520163646990065,
     "2": 0.09134906231094979,
-    "3": 0.11561561561561562,
+    "3": 0.08843537414965986,
     "4": 0.06060606060606061,
-    "5": 0.12183908045977011,
+    "5": 0.12561576354679804,
     "6": 0.07407407407407407,
-    "7": 0.15,
-    "8": 0.08695652173913043,
+    "7": 0.08695652173913043,
+    "8": 0.16600790513833993,
     "9": 0.1794871794871795,
     "10": 0.2878787878787879,
     "11": 0.4,
     "12": 0.2222222222222222,
-    "13": 0.39285714285714285,
-    "14": 0.42857142857142855,
-    "15": 0.5,
-    "16": 0.6666666666666666,
-    "17": 0.6666666666666666,
+    "13": 0.42857142857142855,
+    "14": 0.3333333333333333,
+    "15": 0.3333333333333333,
+    "16": 0.5,
+    "17": 0.5,
     "18": 0.6666666666666666,
-    "19": 1.0,
-    "20": 1.0,
-    "21": 1.0
+    "19": 0.6666666666666666,
+    "20": 0.6666666666666666,
+    "21": 1.0,
+    "22": 1.0,
+    "23": 1.0
   },
   "gods": [
     {
@@ -621,33 +639,33 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `buildEpub()` connect `Community 3` to `Community 8`?",
-      "why": "High betweenness centrality (0.186) - this node is a cross-community bridge."
+      "question": "Why does `buildEpub()` connect `Community 3` to `Community 7`?",
+      "why": "High betweenness centrality (0.176) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `dependencies` connect `Community 8` to `Community 4`?",
-      "why": "High betweenness centrality (0.186) - this node is a cross-community bridge."
+      "question": "Why does `dependencies` connect `Community 7` to `Community 4`?",
+      "why": "High betweenness centrality (0.176) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `jszip` connect `Community 8` to `Community 3`?",
-      "why": "High betweenness centrality (0.183) - this node is a cross-community bridge."
+      "question": "Why does `jszip` connect `Community 7` to `Community 3`?",
+      "why": "High betweenness centrality (0.173) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
-      "question": "What connects `Status`, `Phase`, `LANG_LABEL` to the rest of the system?",
-      "why": "116 weakly-connected nodes found - possible documentation gaps or missing edges."
+      "question": "What connects `root`, `out`, `stamp` to the rest of the system?",
+      "why": "123 weakly-connected nodes found - possible documentation gaps or missing edges."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 0` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.052917232021709636 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.05174825174825175 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 1` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09375 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.10520163646990065 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
