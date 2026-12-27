@@ -540,28 +540,30 @@
       "lib_tests_graphify_hook_test_stamp"
     ],
     "23": [
+      "app_about_backbutton",
+      "app_about_backbutton_backbutton",
+      "app_about_page",
+      "app_about_page_aboutpage",
+      "app_about_page_metadata"
+    ],
+    "24": [
       "lib_themes",
       "lib_themes_palette",
       "lib_themes_theme",
       "lib_themes_themehint",
       "lib_themes_themes"
     ],
-    "24": [
+    "25": [
       "app_page_canvastopayload",
       "app_page_filetopayloads",
       "app_page_imagetobase64",
       "app_page_pdftoimages"
     ],
-    "25": [
+    "26": [
       "next_config",
       "next_config_cspdirectives",
       "next_config_nextconfig",
       "next_config_securityheaders"
-    ],
-    "26": [
-      "app_about_page",
-      "app_about_page_aboutpage",
-      "app_about_page_metadata"
     ],
     "27": [
       "eslint_config",
@@ -579,21 +581,17 @@
       "vercel_schema"
     ],
     "30": [
-      "app_about_backbutton",
-      "app_about_backbutton_backbutton"
-    ],
-    "31": [
       "app_manifest",
       "app_manifest_manifest"
     ],
-    "32": [
+    "31": [
       "app_read_error",
       "app_read_error_readerror"
     ],
-    "33": [
+    "32": [
       "public_sw"
     ],
-    "34": [
+    "33": [
       "vitest_config"
     ]
   },
@@ -622,17 +620,16 @@
     "21": 0.6666666666666666,
     "22": 0.3333333333333333,
     "23": 0.5,
-    "24": 0.6666666666666666,
-    "25": 0.5,
-    "26": 0.6666666666666666,
+    "24": 0.5,
+    "25": 0.6666666666666666,
+    "26": 0.5,
     "27": 0.6666666666666666,
     "28": 0.6666666666666666,
     "29": 0.6666666666666666,
     "30": 1.0,
     "31": 1.0,
     "32": 1.0,
-    "33": 1.0,
-    "34": 1.0
+    "33": 1.0
   },
   "gods": [
     {
