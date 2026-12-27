@@ -12,7 +12,7 @@ import { fileName } from "@/lib/util";
 import { ReaderForm, SignOutButton } from "./ReaderForm";
 
 export const metadata: Metadata = {
-  title: "설교 요약 | Sermorizer",
+  title: "Sermorizer",
   description: "초대받은 분이 설교 요약을 읽고 내려받는 곳이에요.",
   robots: { index: false, follow: false },
   // The app's manifest opens the owner's screen from a home-screen icon.
@@ -49,7 +49,7 @@ export default async function ReadPage({
 
   return (
     <main className="wrap reader">
-      <h1>{CHURCHES[church].name.ko} 설교 요약</h1>
+      <h1>Sermorizer</h1>
       {reader.churches.length > 1 && (
         <nav className="lang-tabs" aria-label="교회">
           {reader.churches.map((c) => (
@@ -64,6 +64,7 @@ export default async function ReadPage({
           ))}
         </nav>
       )}
+      <h2>{CHURCHES[church].name.ko} 설교 요약</h2>
       <p className="hist-note">
         AI가 설교 녹취록을 정리한 글이라 틀린 곳이 있을 수 있어요. iPhone 카카오톡에서
         내려받은 파일을 찾기 어려우시면 Safari에서 이 페이지를 열고 다시 로그인해 주세요.{" "}

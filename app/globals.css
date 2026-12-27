@@ -1831,11 +1831,16 @@ select:focus {
   line-height: var(--leading-body);
   word-break: keep-all;
 }
-.about h2 {
+.reader h2 {
   margin: var(--space-lg) 0 var(--space-xs);
   font-family: var(--font-display);
   font-size: var(--text-md);
   color: var(--ink);
+}
+.about-name {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
 }
 .about ol,
 .about ul {

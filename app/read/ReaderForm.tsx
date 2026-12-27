@@ -46,7 +46,7 @@ export function ReaderForm({
         <div className="auth-mark" aria-hidden="true">
           <span />
         </div>
-        <h1>설교 요약</h1>
+        <h1>Sermorizer</h1>
         <p className="auth-sub">
           {invite
             ? "앞으로 쓰실 아이디와 비밀번호를 정해 주세요."

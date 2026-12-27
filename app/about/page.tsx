@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { BackButton } from "./BackButton";
 
 export const metadata: Metadata = {
-  title: "Sermorizer 소개",
+  title: "Sermorizer",
   description: "설교 녹취록을 휴대폰에서 읽기 좋은 글로 정리하는 앱이에요.",
   robots: { index: false, follow: false },
   manifest: null,
@@ -14,10 +14,16 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="wrap reader about">
-      <h1>Sermorizer 소개</h1>
+      <h1>Sermorizer</h1>
+      <p className="about-name">
+        <b>Sermon</b> 설교
+        <br />
+        <b>Summarizer</b> 요약자
+        <br />두 가지의 결합, <b>Sermorizer</b>
+      </p>
       <p>
         Sermorizer는 한 시간 남짓한 설교를 휴대폰에서 읽기 좋은 한 편의 글로 정리하는
-        앱이에요. 이름은 설교(sermon)와 요약하는 것(summarizer)을 합친 말이에요.
+        앱이에요.
       </p>
       <p>
         설교를 대신하려는 글이 아니에요. 들은 말씀을 한 주 동안 다시 떠올리고, 함께 듣지
