@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 /**
  * What an invited reader can and cannot reach. The wall between the owner and a
  * reader is the cookie's token kind, and the wall between churches is the check
- * in app/read/[id]/route.ts, so both are exercised through the real routes.
+ * in app/read/[id], so both are exercised through the real routes.
  */
 
 type Row = Record<string, unknown>;
@@ -59,10 +59,10 @@ vi.mock("../supabase-server", () => ({
 const INVITE = "test-invite-token";
 const post = (body: unknown) =>
   new Request("https://app.test/api", { method: "POST", body: JSON.stringify(body) });
-const open = async (id: string, query = "") => {
-  const { GET } = await import("@/app/read/[id]/route");
+const open = async (id: string, query = "", file?: string[]) => {
+  const { GET } = await import("@/app/read/[id]/[[...file]]/route");
   return GET(new Request(`https://app.test/read/${id}${query}`), {
-    params: Promise.resolve({ id }),
+    params: Promise.resolve({ id, file }),
   });
 };
 const join = async (username: string, password: string) =>
@@ -144,7 +144,7 @@ describe("what a reader can reach", () => {
     const page = await open("mine");
     expect(await page.text()).toBe("<html>mine</html>");
     expect(page.headers.get("Content-Disposition")).toBeNull();
-    const file = await open("mine", "?lang=ko&dl=1");
+    const file = await open("mine", "?lang=ko", ["x.html"]);
     expect(decodeURIComponent(file.headers.get("Content-Disposition")!)).toContain(
       "2026-12-27-sunday-service-내-설교.html",
     );
@@ -153,6 +153,25 @@ describe("what a reader can reach", () => {
     expect((await open("mine", "?lang=constructor")).status).toBe(404);
     db.sermon_readers[0].churches = ["beautiful", "galilee"];
     expect((await open("other")).status).toBe(200);
+  });
+
+  it("downloads on the link's own key, for that summary and while access lasts", async () => {
+    await join("pastor", "long-enough");
+    const { fileKeys, readReader } = await import("../auth/reader");
+    const reader = (await readReader())!;
+    const [key] = await fileKeys(reader, ["mine"]);
+    const cookie = jar.get("sermorizer_reader")!;
+    jar.clear();
+    const get = async (id: string, k: string, file?: string[]) =>
+      (await open(id, `?k=${k}`, file)).status;
+    expect(await get("mine", key, ["x.html"])).toBe(200);
+    expect(await get("mine", key)).toBe(302);
+    expect(await get("other", key, ["x.html"])).toBe(401);
+    expect(await get("mine", cookie, ["x.html"])).toBe(401);
+    jar.set("sermorizer_reader", key);
+    expect((await open("mine")).status).toBe(302);
+    db.sermon_readers = [];
+    expect(await get("mine", key, ["x.html"])).toBe(401);
   });
 
   it("is refused by the owner's gate, and the owner's cookie is not a reader's", async () => {

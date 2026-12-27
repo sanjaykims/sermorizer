@@ -5,6 +5,9 @@ describe("slug", () => {
   it("strips filesystem-unsafe chars and spaces", () => {
     expect(slug('a/b:c*?"<>|d e')).toBe("a-b-c-d-e");
   });
+  it("never ends in half an emoji", () => {
+    expect(encodeURIComponent(slug("가".repeat(59) + "🙏"))).not.toContain("🙏");
+  });
   it("falls back when empty", () => {
     expect(slug("   ")).toBe("sermon");
     expect(slug("", "x")).toBe("x");

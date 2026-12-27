@@ -303,7 +303,8 @@ intentional choices that would be wrong for a multi-tenant SaaS:
   `sermon_readers`; `churches` lists the folders they may open, first one first.
   They have their own cookie (`sermorizer_reader`) and token kind (`reader`), so
   `requireSessionOrUnauthorized` refuses them on every owner route. Their only
-  routes are `/read`, `/read/[id]` and `/api/reader/*` (`lib/auth/reader.ts`).
+  routes are `/read`, `/read/[id]` (plus a file name for the download) and
+  `/api/reader/*` (`lib/auth/reader.ts`). `/about` is open to anyone.
   Never let a reader route return a transcript, usage or an error, and never
   give readers a write or an AI call without revisiting this whole section.
 - **Invites are made in the database**, one-time and dated: only the SHA-256 of

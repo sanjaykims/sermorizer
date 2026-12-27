@@ -1801,6 +1801,12 @@ select:focus {
 }
 .reader .hist-title {
   white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.reader .hist-date,
+.reader-form .auth-label {
+  font-size: var(--text-sm);
 }
 .reader .hist-dl,
 .reader .lang-tab {
@@ -1816,6 +1822,21 @@ select:focus {
 }
 .reader .session-btn {
   margin-top: var(--space-md);
+}
+.about {
+  max-width: var(--measure);
+  line-height: var(--leading-body);
+  word-break: keep-all;
+}
+.about h2 {
+  margin: var(--space-lg) 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  color: var(--ink);
+}
+.about ol,
+.about ul {
+  padding-left: 1.4em;
 }
 
 /* ============================================================ hero ======= */

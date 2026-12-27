@@ -17,7 +17,9 @@ export function slug(s: string, fallback = "sermon"): string {
     .trim()
     .replace(/[\\/:*?"<>|]+/g, " ")
     .replace(/\s+/g, "-")
-    .slice(0, 60);
+    .slice(0, 60)
+    // The cut can split an emoji in two, and encodeURIComponent throws on half.
+    .replace(/[\uD800-\uDBFF]$/, "");
   return out || fallback;
 }
 

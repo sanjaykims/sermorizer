@@ -86,7 +86,6 @@ type Status = {
   setup: boolean;
   authed: boolean;
   hasPasskey: boolean;
-  reader: boolean;
 };
 
 type Phase = "loading" | "config" | "setup" | "login" | "authed";
@@ -99,10 +98,6 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   const refreshStatus = useCallback(async () => {
     try {
       const s = await api<Status>("/api/auth/status");
-      if (!s.authed && s.reader) {
-        window.location.replace("/read");
-        return;
-      }
       setStatus(s);
       if (s.authed) setPhase("authed");
       else if (!s.setup) setPhase("setup");

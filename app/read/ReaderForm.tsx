@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { apiFetch as api } from "@/lib/api";
 
@@ -32,14 +33,16 @@ export function ReaderForm({
       });
       window.location.replace("/read");
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "잠시 뒤에 다시 해 주세요.");
+      // Our own messages are Korean; a dropped connection's is the browser's.
+      const msg = e instanceof Error ? e.message : "";
+      setErr(/[가-힣]/.test(msg) ? msg : "연결이 끊겼어요. 잠시 뒤에 다시 해 주세요.");
       setBusy(false);
     }
   }
 
   return (
     <div className="auth-shell">
-      <form className="auth-card" onSubmit={submit}>
+      <form className="auth-card reader-form" onSubmit={submit}>
         <div className="auth-mark" aria-hidden="true">
           <span />
         </div>
@@ -48,7 +51,7 @@ export function ReaderForm({
           {invite
             ? "앞으로 쓰실 아이디와 비밀번호를 정해 주세요."
             : spentInvite
-              ? "이미 쓴 링크이거나 기한이 지났어요. 아이디가 있으시면 로그인해 주세요."
+              ? "이미 사용됐거나 기한이 지난 링크예요. 아이디가 있으시면 로그인해 주세요."
               : "아이디와 비밀번호로 로그인해 주세요."}
         </p>
         <label className="auth-label" htmlFor="reader-id">
@@ -59,6 +62,7 @@ export function ReaderForm({
           className="auth-input"
           autoComplete="username"
           autoCapitalize="none"
+          autoCorrect="off"
           spellCheck={false}
           required
           value={username}
@@ -102,11 +106,18 @@ export function ReaderForm({
         <button type="submit" className="auth-btn auth-btn-primary" disabled={busy}>
           {invite ? "아이디 만들기" : "로그인"}
         </button>
-        {!invite && (
-          <p className="auth-hint">
-            비밀번호를 잊으셨으면 초대해 주신 분께 새 링크를 받아 주세요.
-          </p>
-        )}
+        <p className="auth-hint">
+          {invite ? (
+            <>
+              이미 아이디를 만드셨으면 <Link href="/read">로그인</Link>해 주세요.
+            </>
+          ) : (
+            "비밀번호를 잊으셨으면 초대해 주신 분께 새 링크를 받아 주세요."
+          )}
+        </p>
+        <p className="auth-hint">
+          <Link href="/about">Sermorizer가 무엇인가요?</Link>
+        </p>
       </form>
     </div>
   );
@@ -118,8 +129,9 @@ export function SignOutButton() {
       type="button"
       className="session-btn"
       onClick={() => {
-        void api("/api/auth/logout", { method: "POST" }).then(() =>
-          window.location.replace("/read"),
+        api("/api/auth/logout", { method: "POST" }).then(
+          () => window.location.replace("/read"),
+          () => window.alert("로그아웃하지 못했어요. 잠시 뒤에 다시 해 주세요."),
         );
       }}
     >

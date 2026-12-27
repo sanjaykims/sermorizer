@@ -1,6 +1,6 @@
 # Changelog
 
-## Invited readers — 2026-12-27-23-47-27-KST
+## Invited readers — 2026-12-28-00-05-00-KST
 
 - **Someone the owner invites can now sign in to read and download.** They open a
   one-time link, choose their own ID and password, and see the churches they were
@@ -9,6 +9,8 @@
 - **Taking access away** ends the reader's sessions at once, on every device.
 - Downloads there are sent by the server, because KakaoTalk's in-app browser on
   Android can't save the kind of file link the owner's screen uses.
+- **`/about`** tells an invited reader, in Korean, what Sermorizer is. It is open
+  without signing in and names no person, church or sermon.
 - **Database:** new table `sermon_readers`. No existing table was changed.
 
 ## 아름다운교회 is "Gorgeous Church" — 2026-12-27-23-16-01-KST

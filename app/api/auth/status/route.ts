@@ -1,10 +1,8 @@
 /* GET /api/auth/status — what the AuthGate needs to decide which screen to show:
    whether a passcode has ever been set, whether the request is authenticated,
-   whether a passkey is available for fingerprint login, and whether this is a
-   signed-in reader, who belongs on /read. */
+   and whether a passkey is available for fingerprint login. */
 
 import { isSetupComplete, readSession } from "@/lib/auth/server";
-import { readReader } from "@/lib/auth/reader";
 import { hasAnyPasskey } from "@/lib/auth/webauthn";
 import { supabaseAdminAvailable, withSupabaseRetry } from "@/lib/supabase-server";
 
@@ -24,14 +22,13 @@ export async function GET(): Promise<Response> {
     // Retry-once wrapper hides a brief cold-start clock skew between the
     // Vercel Lambda and Supabase that can otherwise surface as "JWT issued
     // at future" on the AuthGate's very first call.
-    const [setup, session, passkey, reader] = await withSupabaseRetry(() =>
-      Promise.all([isSetupComplete(), readSession(), hasAnyPasskey(), readReader()]),
+    const [setup, session, passkey] = await withSupabaseRetry(() =>
+      Promise.all([isSetupComplete(), readSession(), hasAnyPasskey()]),
     );
     return Response.json({
       setup,
       authed: Boolean(session),
       hasPasskey: passkey,
-      reader: Boolean(reader),
     });
   } catch (e) {
     return Response.json(

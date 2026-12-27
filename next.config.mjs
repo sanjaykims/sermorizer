@@ -51,15 +51,15 @@ const nextConfig = {
       { source: "/:path*", headers: securityHeaders },
       // A reader opens a stored summary as a page on this origin, so it gets
       // the same treatment as the preview iframe: no scripts, no same-origin.
-      {
-        source: "/read/:id",
+      ...[
+        ["/read/:id", "sandbox"],
+        ["/read/:id/:file+", "sandbox allow-downloads"],
+      ].map(([source, sandbox]) => ({
+        source,
         headers: [
-          {
-            key: "Content-Security-Policy",
-            value: [...cspDirectives, "sandbox allow-downloads"].join("; "),
-          },
+          { key: "Content-Security-Policy", value: [...cspDirectives, sandbox].join("; ") },
         ],
-      },
+      })),
     ];
   },
 };

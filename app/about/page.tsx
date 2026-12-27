@@ -1,0 +1,58 @@
+/* /about — what Sermorizer is, for a reader who has just been invited. Open
+   without signing in, so it names no person, church or sermon. */
+
+import type { Metadata } from "next";
+import { BackButton } from "./BackButton";
+
+export const metadata: Metadata = {
+  title: "Sermorizer 소개",
+  description: "설교 녹취록을 휴대폰에서 읽기 좋은 글로 정리하는 앱이에요.",
+  robots: { index: false, follow: false },
+  manifest: null,
+};
+
+export default function AboutPage() {
+  return (
+    <main className="wrap reader about">
+      <h1>Sermorizer 소개</h1>
+      <p>
+        Sermorizer는 한 시간 남짓한 설교를 휴대폰에서 읽기 좋은 한 편의 글로 정리하는
+        앱이에요. 이름은 설교(sermon)와 요약하는 것(summarizer)을 합친 말이에요.
+      </p>
+      <p>
+        설교를 대신하려는 글이 아니에요. 들은 말씀을 한 주 동안 다시 떠올리고, 함께 듣지
+        못한 분과 나누도록 돕는 글이에요.
+      </p>
+
+      <h2>이렇게 만들어요</h2>
+      <ol>
+        <li>설교 녹음이나 영상을 글자로 옮겨 녹취록을 만들어요.</li>
+        <li>
+          AI(Claude)가 녹취록을 읽고 설교의 흐름을 따라 정리해요. 본문 말씀, 예화, 적용을
+          설교하신 순서대로 담아요.
+        </li>
+        <li>원하면 같은 글을 영어와 중국어로도 옮겨요.</li>
+      </ol>
+
+      <h2>요약에는 설교만 담아요</h2>
+      <p>
+        설교를 주제별로 나누어 풀어 쓰고, 마지막에 핵심을 짧게 모아 한눈에 볼 수 있게 해요.
+        기도, 찬양, 광고 같은 예배의 다른 순서는 넣지 않아요.
+      </p>
+
+      <h2>초대받은 분은 이렇게 쓰세요</h2>
+      <ul>
+        <li>교회를 고르고 설교마다 <b>읽기</b>를 누르면 바로 열려요.</li>
+        <li><b>내려받기</b>를 누르면 파일로 저장돼요. 저장한 파일은 로그인 없이도 열려요.</li>
+        <li>설교 요약은 초대받은 분만 로그인해서 볼 수 있어요.</li>
+      </ul>
+
+      <h2>알아 두세요</h2>
+      <p>
+        AI가 정리한 글이라 이름, 숫자, 성경 구절이 틀릴 수 있어요. 다른 분께 전하시기 전에
+        한 번 확인해 주세요. 틀린 곳을 찾으시면 초대해 주신 분께 알려 주세요.
+      </p>
+      <BackButton />
+    </main>
+  );
+}
