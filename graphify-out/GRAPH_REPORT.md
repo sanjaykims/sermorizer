@@ -4,12 +4,12 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 526 nodes · 1202 edges · 35 communities (31 shown, 4 thin omitted)
+- 526 nodes · 1204 edges · 34 communities (30 shown, 4 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.65)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7b61a7a3`
+- Built from commit: `9d733b0d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -72,7 +72,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (35 total, 4 thin omitted)
+## Communities (34 total, 4 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.09
@@ -166,15 +166,15 @@ Nodes (4): formatServiceDate(), parseServiceDate(), serviceDateOnly(), ServiceDa
 Cohesion: 0.33
 Nodes (3): hook, repo, stamp
 
-### Community 23 - "Community 23"
+### Community 24 - "Community 24"
 Cohesion: 0.50
 Nodes (4): Palette, Theme, themeHint(), THEMES
 
-### Community 24 - "Community 24"
+### Community 25 - "Community 25"
 Cohesion: 0.67
 Nodes (4): canvasToPayload(), fileToPayloads(), imageToBase64(), pdfToImages()
 
-### Community 25 - "Community 25"
+### Community 26 - "Community 26"
 Cohesion: 0.50
 Nodes (3): cspDirectives, nextConfig, securityHeaders
 
