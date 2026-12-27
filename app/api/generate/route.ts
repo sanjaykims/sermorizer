@@ -63,7 +63,7 @@ export const maxDuration = 300;
 // The whole service runs on the latest, most capable Opus. Hard-coded default
 // (the deliberate quality choice), with an emergency override so a sudden model
 // retirement or rename can be patched via env without a redeploy.
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-6";
 
 /**
  * Replace an at-a-glance list that merely repeats the section headings with
@@ -172,7 +172,7 @@ async function runAnthropic(
     // maxDuration=300 — so hitting the cap produces a detectable
     // stop_reason:"max_tokens" and fails CLEANLY. The previous 20000 did NOT
     // hold that invariant (~285-330s, i.e. past the ceiling); it was survivable
-    // only because nothing reached the cap while thinking was off. On Opus 5.5
+    // only because nothing reached the cap while thinking was off. On Opus 5.6
     // thinking is always on and shares this budget, so the cap became reachable
     // and had to be brought back under the wall.
     //
@@ -181,7 +181,7 @@ async function runAnthropic(
     // ~10-13k output tokens. 17000 therefore leaves ~4-7k for thinking at
     // effort "low" — comfortable, with the cap still below the time ceiling.
     max_tokens: opts?.maxTokens ?? 17000,
-    // There is deliberately no `thinking` field. On Claude Opus 5.5 thinking
+    // There is deliberately no `thinking` field. On Claude Opus 5.6 (as on 5.5) thinking
     // is ALWAYS ON: `{type:"disabled"}` (and the budget_tokens form) returns a
     // 400 at EVERY effort level, so the previous explicit disable had to go.
     // Omitting the field is equivalent to `{type:"adaptive"}`. Effort is now
@@ -198,7 +198,7 @@ async function runAnthropic(
     // truncating (stop_reason "max_tokens"), the lever is lowering thinking
     // further or splitting the job, NOT raising max_tokens.
     //
-    // `effort` stays typed low|medium|high: "xhigh"/"max" are accepted on 5.5
+    // `effort` stays typed low|medium|high: "xhigh"/"max" are accepted on 5.6
     // but make it think considerably more per turn, which a 300s ceiling
     // cannot absorb. Raise it only after re-deriving the token/time budget.
     output_config: { effort: opts?.effort ?? "low" },

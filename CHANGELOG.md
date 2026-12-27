@@ -1,5 +1,22 @@
 # Changelog
 
+## Model — 2026-12-27
+
+- **Everything Claude does here now runs on Claude Opus 5.6**
+  (`claude-opus-5-6`), up from Opus 5.5: proofreading, reading the handwritten
+  notes, writing the summary, and the English/Chinese translations. They all
+  share the one `MODEL` constant in `app/api/generate/route.ts`. The
+  `ANTHROPIC_MODEL` env override still wins when it is set.
+- **Same price, same request.** Opus 5.6 costs the same as 5.5 ($4 / $20 per
+  MTok, cache read $0.20), so `lib/pricing.ts` keeps its numbers. Thinking is
+  still always on, and nothing the app sends was removed. Effort stays at `low`
+  and every `max_tokens` cap is unchanged, because the 300s ceiling is.
+- **Not yet measured:** effort levels are not calibrated identically between
+  models, so the token headroom derived for 5.5 has not been re-checked against
+  real sermons on 5.6. If a document stops at `max_tokens`, look here first.
+- Opus 5.6 requires 30-day data retention at Anthropic, which 5.5 did not. An
+  organization on zero data retention gets a 400.
+
 ## Drag-and-drop now adds files — 2026-12-04
 
 Dragging a file onto an upload box lit the box up and then did nothing: the

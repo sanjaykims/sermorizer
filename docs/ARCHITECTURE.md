@@ -33,7 +33,7 @@ flowchart TB
     size{"Transcript length"}
     one["Written in one go<br/>up to 12,000 characters"]
     many["Written in parts, in parallel<br/>over 12,000 characters"]
-    claude[("Claude Opus 5.5<br/>proofreads ·<br/>writes the summary")]
+    claude[("Claude Opus 5.6<br/>proofreads ·<br/>writes the summary")]
     finish["Finished on the server<br/>parts joined into one,<br/>styled and<br/>structure-checked"]
     save["Saved<br/>completes even if<br/>the app is closed"]
     db[("Supabase<br/>summaries · login data")]
@@ -103,7 +103,7 @@ flowchart TB
 
     subgraph backing["③ Outside services"]
         direction LR
-        claude[("Anthropic API<br/>Claude Opus 5.5")]
+        claude[("Anthropic API<br/>Claude Opus 5.6")]
         db[("Supabase Postgres<br/>summaries · auth_config<br/>passkeys · push_subscriptions")]
         sw["Web Push → service worker<br/>“Your sermon summary is ready.”"]
     end
