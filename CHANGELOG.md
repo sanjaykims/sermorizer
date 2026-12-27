@@ -1,5 +1,13 @@
 # Changelog
 
+## Passcode lockout and retries — 2026-12-28-08-30-00-KST
+
+- **The passcode lockout now holds.** After ten misses from one address, even the
+  right passcode is refused until 15 minutes after the first try. Passkeys are
+  not affected.
+- **Remaking a failed summary** within a day, under the same title and date, no
+  longer errors.
+
 ## Invited readers — 2026-12-28-00-05-00-KST
 
 - **Someone the owner invites can now sign in to read and download.** They open a

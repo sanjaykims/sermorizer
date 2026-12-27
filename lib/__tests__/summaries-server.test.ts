@@ -13,7 +13,8 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
  * 2026-08-22 — nine finalize attempts stored nothing and never raised a word.
  */
 
-const captured: { insert?: Record<string, unknown> } = {};
+const captured: { insert?: Record<string, unknown>; update?: Record<string, unknown> } = {};
+let failedRow: Record<string, unknown> | null = null;
 
 /** Minimal chainable stand-in for the Supabase query builder. The candidate
  *  lookup resolves to "nothing to reclaim" so claim falls through to insert. */
@@ -44,11 +45,20 @@ function fakeClient() {
   for (const k of ["eq", "or", "gte", "order", "limit"]) {
     selectChain[k] = () => selectChain;
   }
-  selectChain.maybeSingle = async () => ({ data: null, error: null });
+  selectChain.maybeSingle = async () => ({ data: failedRow, error: null });
+  const updateChain = {
+    eq: () => updateChain,
+    select: () => updateChain,
+    maybeSingle: async () => ({ data: { id: "row-0", docs: {} }, error: null }),
+  };
 
   return {
     from: () => ({
       select: () => selectChain,
+      update: (payload: Record<string, unknown>) => {
+        captured.update = payload;
+        return updateChain;
+      },
       insert: (payload: Record<string, unknown>) => {
         captured.insert = payload;
         return insertResult;
@@ -104,5 +114,16 @@ describe("claimPendingSummaryServer", () => {
     expect(captured.insert?.church).toBe("beautiful");
     await claimPendingSummaryServer({ title: "Generating…" });
     expect(captured.insert?.church).toBe("galilee");
+  });
+
+  it("reclaims a failed row without writing null to a NOT NULL column", async () => {
+    failedRow = { id: "row-0", docs: {}, status: "error" };
+    const row = await claimPendingSummaryServer({ title: "t", serviceDate: "2026-08-16" });
+    failedRow = null;
+    expect(row.id).toBe("row-0");
+    expect(captured.update?.usage).toEqual({});
+    for (const k of ["docs", "parts", "proofread_parts", "usage"]) {
+      expect(captured.update?.[k]).not.toBeNull();
+    }
   });
 });

@@ -34,22 +34,15 @@ export async function POST(req: Request): Promise<Response> {
         { status: 409 },
       );
     }
-    const ok = await verifyPasscode(passcode, cfg.passcode_hash, cfg.passcode_salt);
-    if (!ok) {
-      // Bump *after* the scrypt verify so the timing channel is identical for
-      // every wrong passcode, and the lockout only counts real failures.
-      let count = 0;
-      try {
-        count = await bumpAttempt(ip);
-      } catch {
-        /* if the DB throttle is unavailable, fall through to a plain 401 */
-      }
-      if (count >= MAX_FAILS) {
-        return Response.json(
-          { error: "Too many attempts. Please wait a few minutes and try again." },
-          { status: 429 },
-        );
-      }
+    // Counted before the check, so once the limit is hit even the right
+    // passcode is refused. The window ends 15 minutes after the first try.
+    if ((await bumpAttempt(ip)) > MAX_FAILS) {
+      return Response.json(
+        { error: "Too many attempts. Please wait 15 minutes and try again." },
+        { status: 429 },
+      );
+    }
+    if (!(await verifyPasscode(passcode, cfg.passcode_hash, cfg.passcode_salt))) {
       return Response.json({ error: "That passcode didn't match." }, { status: 401 });
     }
     await clearAttempt(ip);

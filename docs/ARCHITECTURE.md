@@ -178,7 +178,7 @@ flowchart TB
     has -- "no" --> signin["Sign-in screen"]
 
     signin -- "passkey" --> pk["passkey/login-begin → challenge cookie<br/>device confirms (Face ID / fingerprint)<br/>passkey/login-finish checks it against passkeys"]
-    signin -- "passcode" --> pc["POST /api/auth/passcode<br/>scrypt, timing-safe compare<br/>10 failures per IP → wait a few minutes"]
+    signin -- "passcode" --> pc["POST /api/auth/passcode<br/>scrypt, timing-safe compare<br/>10 tries per IP, then 15 minutes"]
 
     setup --> cookie["sermorizer_session cookie<br/>HMAC-SHA256, signed with<br/>auth_config.session_secret"]
     pk --> cookie

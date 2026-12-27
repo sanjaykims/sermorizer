@@ -197,7 +197,7 @@ export async function claimPendingSummaryServer(input: {
             // Reset accumulated usage too: the fresh attempt starts a new token
             // tally, so the previous failed attempt's tokens must not linger and
             // double-count in the cost panel.
-            usage: null,
+            usage: {},
             // Stamp the reclaimed row with the retry time: a reused row is
             // effectively a new generation, so its spend buckets under the
             // current month (not the failed attempt's month) and it sorts to
