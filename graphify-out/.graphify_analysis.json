@@ -1,72 +1,8 @@
 {
   "communities": {
     "0": [
-      "app_api_summaries_upload_route",
-      "app_api_summaries_upload_route_besttitle",
-      "app_api_summaries_upload_route_body",
-      "app_api_summaries_upload_route_item",
-      "app_api_summaries_upload_route_parsed",
-      "app_api_summaries_upload_route_parseitem",
-      "app_api_summaries_upload_route_post",
-      "app_bookpanel",
-      "app_bookpanel_bookpanel",
-      "app_bookpanel_iconbook",
-      "app_bookpanel_iconchevron",
-      "app_bookpanel_lang_label",
-      "app_bookpanel_lang_order",
-      "app_page_stitchparts",
-      "lib_book",
-      "lib_book_booklabels",
-      "lib_book_bookmeta",
-      "lib_book_buildbookhtml",
-      "lib_book_chapter",
-      "lib_book_cleantitle",
-      "lib_book_collectscripturerefs",
-      "lib_book_compilechapters",
-      "lib_book_coverinner",
-      "lib_book_css",
-      "lib_book_extractchapter",
-      "lib_book_findscriptureref",
-      "lib_book_formatdate",
-      "lib_book_labels",
-      "lib_book_scriptureindexinner",
-      "lib_churches",
-      "lib_churches_church",
-      "lib_churches_churches",
-      "lib_epub",
-      "lib_epub_bcp47",
-      "lib_epub_buildepub",
-      "lib_epub_chapterxhtml",
-      "lib_epub_rendercoverpng",
-      "lib_epub_toxhtml",
-      "lib_epub_uuid",
-      "lib_epub_xhtmldoc",
-      "lib_import_parse",
-      "lib_import_parse_detectlang",
-      "lib_import_parse_importgroupkey",
-      "lib_import_parse_isvalidymd",
-      "lib_import_parse_parsefilename",
-      "lib_stitch",
-      "lib_stitch_stitchpartsserver",
-      "lib_summaries",
-      "lib_tests_import_parse_test",
-      "lib_tests_stitch_test",
-      "lib_tests_util_test",
-      "lib_types",
-      "lib_types_churchid",
-      "lib_types_jobstatus",
-      "lib_types_lang",
-      "lib_types_summary",
-      "lib_util",
-      "lib_util_decodeentities",
-      "lib_util_downloadblob",
-      "lib_util_entity",
-      "lib_util_escapehtml",
-      "lib_util_escapexml",
-      "lib_util_extracthtmltitle",
-      "lib_util_slug"
-    ],
-    "1": [
+      "app_api_auth_logout_route",
+      "app_api_auth_logout_route_post",
       "app_api_auth_passkey_login_begin_route",
       "app_api_auth_passkey_login_begin_route_post",
       "app_api_auth_passkey_login_finish_route",
@@ -84,11 +20,13 @@
       "app_api_push_unsubscribe_route_post",
       "app_api_summaries_route",
       "app_api_summaries_route_get",
+      "lib_auth_reader_clearreadercookie",
       "lib_auth_reader_filekeys",
       "lib_auth_server",
       "lib_auth_server_authconfig",
       "lib_auth_server_challengepayload",
       "lib_auth_server_clearchallengecookie",
+      "lib_auth_server_clearsessioncookie",
       "lib_auth_server_getauthconfig",
       "lib_auth_server_isprod",
       "lib_auth_server_readchallengecookie",
@@ -127,7 +65,7 @@
       "lib_tests_session_test",
       "lib_tests_session_test_p"
     ],
-    "2": [
+    "1": [
       "app_api_generate_route",
       "app_api_generate_route_cleantranscript",
       "app_api_generate_route_post",
@@ -137,6 +75,7 @@
       "app_api_generate_route_runresult",
       "app_api_generate_route_stripfences",
       "app_api_generate_route_usercontent",
+      "lib_auth_webauthn_deletepasskey",
       "lib_churches_tochurchid",
       "lib_enhance",
       "lib_enhance_ensureenhancecss",
@@ -166,22 +105,79 @@
       "lib_prompt_supported_media_types",
       "lib_prompt_takeawaysystemprompt",
       "lib_prompt_translationsystemprompt",
+      "lib_summaries_server",
+      "lib_summaries_server_addusageserver",
+      "lib_summaries_server_claimpendingsummaryserver",
+      "lib_summaries_server_deletesummaryserver",
+      "lib_summaries_server_finalizesummaryifgeneratingserver",
+      "lib_summaries_server_getgentokenserver",
+      "lib_summaries_server_getsummaryserver",
+      "lib_summaries_server_insertsummaryserver",
+      "lib_summaries_server_listsummariesserver",
+      "lib_summaries_server_marksummaryerrorserver",
+      "lib_summaries_server_mergepartserver",
+      "lib_summaries_server_mergeproofreadpartserver",
+      "lib_summaries_server_mergesummarydocserver",
+      "lib_summaries_server_row",
+      "lib_summaries_server_tosummary",
+      "lib_summaries_server_updatesummaryserver",
+      "lib_supabase_server_getsupabaseadmin",
+      "lib_supabase_server_withsupabaseretry",
       "lib_tests_prompt_test",
       "lib_tests_prompt_test_generation_system_prompt",
       "lib_tests_prompt_test_part_system_prompt",
-      "lib_themes",
-      "lib_themes_palette",
-      "lib_themes_theme",
-      "lib_themes_themehint",
-      "lib_themes_themes",
-      "lib_translate_split",
-      "lib_translate_split_extracttitletext",
-      "lib_translate_split_font_swap",
-      "lib_translate_split_reassembletranslatedhtml",
-      "lib_translate_split_splithtmlfortranslation",
-      "lib_translate_split_splittranslationdoc",
-      "lib_translate_split_swapfonts",
-      "lib_translate_split_withlang"
+      "lib_translate_split_splithtmlfortranslation"
+    ],
+    "2": [
+      "app_api_summaries_id_route",
+      "app_api_summaries_id_route_allowed_status",
+      "app_api_summaries_id_route_ctx",
+      "app_api_summaries_id_route_delete",
+      "app_api_summaries_id_route_gate",
+      "app_api_summaries_id_route_get",
+      "app_api_summaries_id_route_patch",
+      "app_api_summaries_id_route_patchbody",
+      "app_bookpanel",
+      "app_bookpanel_bookpanel",
+      "app_bookpanel_iconbook",
+      "app_bookpanel_iconchevron",
+      "app_bookpanel_lang_label",
+      "app_bookpanel_lang_order",
+      "lib_book",
+      "lib_book_booklabels",
+      "lib_book_bookmeta",
+      "lib_book_buildbookhtml",
+      "lib_book_chapter",
+      "lib_book_cleantitle",
+      "lib_book_collectscripturerefs",
+      "lib_book_compilechapters",
+      "lib_book_coverinner",
+      "lib_book_css",
+      "lib_book_extractchapter",
+      "lib_book_findscriptureref",
+      "lib_book_formatdate",
+      "lib_book_labels",
+      "lib_book_scriptureindexinner",
+      "lib_churches",
+      "lib_churches_church",
+      "lib_churches_churches",
+      "lib_churches_ischurchid",
+      "lib_epub",
+      "lib_epub_bcp47",
+      "lib_epub_buildepub",
+      "lib_epub_chapterxhtml",
+      "lib_epub_rendercoverpng",
+      "lib_epub_toxhtml",
+      "lib_epub_uuid",
+      "lib_epub_xhtmldoc",
+      "lib_summaries",
+      "lib_types",
+      "lib_types_churchid",
+      "lib_types_jobstatus",
+      "lib_types_lang",
+      "lib_types_summary",
+      "lib_util_downloadblob",
+      "lib_util_escapexml"
     ],
     "3": [
       "app_api_auth_passcode_route",
@@ -194,12 +190,18 @@
       "app_api_reader_login_route_post",
       "app_read_id_file_route",
       "app_read_id_file_route_get",
+      "app_read_page",
+      "app_read_page_lang_name",
+      "app_read_page_metadata",
+      "app_read_page_readpage",
+      "app_read_readerform",
+      "app_read_readerform_readerform",
+      "app_read_readerform_signoutbutton",
       "lib_auth_crypto",
       "lib_auth_crypto_hashpasscode",
       "lib_auth_crypto_scryptasync",
       "lib_auth_crypto_verifypasscode",
       "lib_auth_reader",
-      "lib_auth_reader_clearreadercookie",
       "lib_auth_reader_filepayload",
       "lib_auth_reader_findreader",
       "lib_auth_reader_invitehash",
@@ -214,7 +216,6 @@
       "lib_auth_reader_readreader",
       "lib_auth_reader_setreadercookie",
       "lib_auth_reader_verified",
-      "lib_auth_server_clearsessioncookie",
       "lib_auth_server_issetupcomplete",
       "lib_auth_server_persistpasscode",
       "lib_auth_throttle",
@@ -324,36 +325,6 @@
       "lib_tests_normalize_document_test_summarydoc"
     ],
     "7": [
-      "app_api_summaries_id_route",
-      "app_api_summaries_id_route_allowed_status",
-      "app_api_summaries_id_route_ctx",
-      "app_api_summaries_id_route_delete",
-      "app_api_summaries_id_route_gate",
-      "app_api_summaries_id_route_get",
-      "app_api_summaries_id_route_patch",
-      "app_api_summaries_id_route_patchbody",
-      "lib_auth_webauthn_deletepasskey",
-      "lib_churches_ischurchid",
-      "lib_summaries_server",
-      "lib_summaries_server_addusageserver",
-      "lib_summaries_server_claimpendingsummaryserver",
-      "lib_summaries_server_deletesummaryserver",
-      "lib_summaries_server_finalizesummaryifgeneratingserver",
-      "lib_summaries_server_getgentokenserver",
-      "lib_summaries_server_getsummaryserver",
-      "lib_summaries_server_insertsummaryserver",
-      "lib_summaries_server_listsummariesserver",
-      "lib_summaries_server_marksummaryerrorserver",
-      "lib_summaries_server_mergepartserver",
-      "lib_summaries_server_mergeproofreadpartserver",
-      "lib_summaries_server_mergesummarydocserver",
-      "lib_summaries_server_row",
-      "lib_summaries_server_tosummary",
-      "lib_summaries_server_updatesummaryserver",
-      "lib_supabase_server_getsupabaseadmin",
-      "lib_supabase_server_withsupabaseretry"
-    ],
-    "8": [
       "ref_dom",
       "ref_dom_iterable",
       "ref_esnext",
@@ -381,6 +352,32 @@
       "tsconfig_compileroptions_target",
       "tsconfig_exclude",
       "tsconfig_include"
+    ],
+    "8": [
+      "app_api_summaries_upload_route",
+      "app_api_summaries_upload_route_besttitle",
+      "app_api_summaries_upload_route_body",
+      "app_api_summaries_upload_route_item",
+      "app_api_summaries_upload_route_parsed",
+      "app_api_summaries_upload_route_parseitem",
+      "app_api_summaries_upload_route_post",
+      "app_page_stitchparts",
+      "lib_import_parse",
+      "lib_import_parse_detectlang",
+      "lib_import_parse_importgroupkey",
+      "lib_import_parse_isvalidymd",
+      "lib_import_parse_parsefilename",
+      "lib_stitch",
+      "lib_stitch_stitchpartsserver",
+      "lib_tests_import_parse_test",
+      "lib_tests_stitch_test",
+      "lib_tests_util_test",
+      "lib_util",
+      "lib_util_decodeentities",
+      "lib_util_entity",
+      "lib_util_escapehtml",
+      "lib_util_extracthtmltitle",
+      "lib_util_slug"
     ],
     "9": [
       "anthropic_ai_sdk",
@@ -492,15 +489,6 @@
       "lib_transcripts_transcriptfile"
     ],
     "17": [
-      "app_read_page",
-      "app_read_page_lang_name",
-      "app_read_page_metadata",
-      "app_read_page_readpage",
-      "app_read_readerform",
-      "app_read_readerform_readerform",
-      "app_read_readerform_signoutbutton"
-    ],
-    "18": [
       "lib_pricing",
       "lib_pricing_formatcost",
       "lib_pricing_per_m",
@@ -509,7 +497,7 @@
       "lib_tests_pricing_test",
       "lib_types_summaryusage"
     ],
-    "19": [
+    "18": [
       "lib_tests_upload_accept_test",
       "lib_tests_upload_accept_test_f",
       "lib_upload_accept",
@@ -517,6 +505,15 @@
       "lib_upload_accept_skippedmessage",
       "lib_upload_accept_uploadzone",
       "lib_upload_accept_zone_takes"
+    ],
+    "19": [
+      "lib_translate_split",
+      "lib_translate_split_extracttitletext",
+      "lib_translate_split_font_swap",
+      "lib_translate_split_reassembletranslatedhtml",
+      "lib_translate_split_splittranslationdoc",
+      "lib_translate_split_swapfonts",
+      "lib_translate_split_withlang"
     ],
     "20": [
       "claude_hooks_graphify_first",
@@ -543,23 +540,30 @@
       "lib_tests_graphify_hook_test_stamp"
     ],
     "23": [
+      "lib_themes",
+      "lib_themes_palette",
+      "lib_themes_theme",
+      "lib_themes_themehint",
+      "lib_themes_themes"
+    ],
+    "24": [
       "app_page_canvastopayload",
       "app_page_filetopayloads",
       "app_page_imagetobase64",
       "app_page_pdftoimages"
     ],
-    "24": [
+    "25": [
       "next_config",
       "next_config_cspdirectives",
       "next_config_nextconfig",
       "next_config_securityheaders"
     ],
-    "25": [
+    "26": [
       "app_about_page",
       "app_about_page_aboutpage",
       "app_about_page_metadata"
     ],
-    "26": [
+    "27": [
       "eslint_config",
       "eslint_config_compat",
       "eslint_config_dirname"
@@ -574,35 +578,35 @@
       "vercel_fluid",
       "vercel_schema"
     ],
-    "29": [
+    "30": [
       "app_about_backbutton",
       "app_about_backbutton_backbutton"
     ],
-    "30": [
+    "31": [
       "app_manifest",
       "app_manifest_manifest"
     ],
-    "31": [
+    "32": [
       "app_read_error",
       "app_read_error_readerror"
     ],
-    "32": [
+    "33": [
       "public_sw"
     ],
-    "33": [
+    "34": [
       "vitest_config"
     ]
   },
   "cohesion": {
-    "0": 0.07787698412698413,
-    "1": 0.09994155464640561,
-    "2": 0.0859538784067086,
-    "3": 0.11829268292682926,
+    "0": 0.09165386584741424,
+    "1": 0.09781420765027322,
+    "2": 0.09863945578231292,
+    "3": 0.1109936575052854,
     "4": 0.06060606060606061,
     "5": 0.0735632183908046,
     "6": 0.12183908045977011,
-    "7": 0.19047619047619047,
-    "8": 0.07407407407407407,
+    "7": 0.07407407407407407,
+    "8": 0.15942028985507245,
     "9": 0.08695652173913043,
     "10": 0.1794871794871795,
     "11": 0.2878787878787879,
@@ -611,15 +615,15 @@
     "14": 0.25,
     "15": 0.25,
     "16": 0.42857142857142855,
-    "17": 0.38095238095238093,
-    "18": 0.42857142857142855,
-    "19": 0.38095238095238093,
+    "17": 0.42857142857142855,
+    "18": 0.38095238095238093,
+    "19": 0.42857142857142855,
     "20": 0.3333333333333333,
     "21": 0.6666666666666666,
     "22": 0.3333333333333333,
-    "23": 0.6666666666666666,
-    "24": 0.5,
-    "25": 0.6666666666666666,
+    "23": 0.5,
+    "24": 0.6666666666666666,
+    "25": 0.5,
     "26": 0.6666666666666666,
     "27": 0.6666666666666666,
     "28": 0.6666666666666666,
@@ -627,7 +631,8 @@
     "30": 1.0,
     "31": 1.0,
     "32": 1.0,
-    "33": 1.0
+    "33": 1.0,
+    "34": 1.0
   },
   "gods": [
     {
@@ -671,13 +676,13 @@
       "degree": 15
     },
     {
-      "id": "lib_churches_tochurchid",
-      "label": "toChurchId()",
+      "id": "app_page_sermorizer",
+      "label": "Sermorizer()",
       "degree": 14
     },
     {
-      "id": "lib_types_lang",
-      "label": "Lang",
+      "id": "lib_churches_tochurchid",
+      "label": "toChurchId()",
       "degree": 14
     }
   ],
@@ -736,34 +741,23 @@
       "confidence": "EXTRACTED",
       "relation": "calls",
       "why": "connects across different repos/directories; bridges separate communities"
-    },
-    {
-      "source": "POST()",
-      "target": "setSessionCookie()",
-      "source_files": [
-        "app/api/auth/setup/route.ts",
-        "lib/auth/server.ts"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "connects across different repos/directories; bridges separate communities"
     }
   ],
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `buildEpub()` connect `Community 0` to `Community 9`?",
-      "why": "High betweenness centrality (0.154) - this node is a cross-community bridge."
+      "question": "Why does `buildEpub()` connect `Community 2` to `Community 9`?",
+      "why": "High betweenness centrality (0.157) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
       "question": "Why does `dependencies` connect `Community 9` to `Community 4`?",
-      "why": "High betweenness centrality (0.153) - this node is a cross-community bridge."
+      "why": "High betweenness centrality (0.156) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `jszip` connect `Community 9` to `Community 0`?",
-      "why": "High betweenness centrality (0.152) - this node is a cross-community bridge."
+      "question": "Why does `jszip` connect `Community 9` to `Community 2`?",
+      "why": "High betweenness centrality (0.155) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
@@ -773,17 +767,17 @@
     {
       "type": "low_cohesion",
       "question": "Should `Community 0` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.07787698412698413 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09165386584741424 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 1` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09994155464640561 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09781420765027322 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Community 2` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.0859538784067086 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09863945578231292 - nodes in this community are weakly interconnected."
     }
   ]
 }
