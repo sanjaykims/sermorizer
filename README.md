@@ -49,7 +49,7 @@ Open http://localhost:3000.
 | `NEXT_PUBLIC_SUPABASE_URL`     | for forks / dev    | Override the baked-in Sermorizer Supabase project URL.                  |
 | `VAPID_PRIVATE_KEY`            | for push           | Web Push private key. Without it, push is a graceful no-op (in-app chime still fires). |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | if you rotate keys | Override the baked-in VAPID public key. Generate a pair via `node -e "console.log(require('web-push').generateVAPIDKeys())"`. |
-| `VAPID_SUBJECT`                | for push           | Contact `mailto:` URL associated with the VAPID keys.                   |
+| `VAPID_SUBJECT`                | for push           | Contact `https:` or `mailto:` address sent to push services. Defaults to the app. |
 
 ### Supabase schema
 

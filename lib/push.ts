@@ -10,7 +10,7 @@ import { getSupabaseAdmin } from "./supabase-server";
 import { VAPID_PUBLIC_KEY } from "./push-key";
 
 const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY ?? "";
-const VAPID_SUBJECT = process.env.VAPID_SUBJECT ?? "mailto:sanjaykim@kakao.com";
+const VAPID_SUBJECT = process.env.VAPID_SUBJECT ?? "https://sermorizer.vercel.app";
 
 let configured = false;
 function ensureConfigured(): boolean {

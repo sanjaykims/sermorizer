@@ -4,12 +4,12 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 526 nodes · 1204 edges · 34 communities (30 shown, 4 thin omitted)
+- 526 nodes · 1198 edges · 34 communities (30 shown, 4 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.65)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `74293577`
+- Built from commit: `1c3aebdf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -46,8 +46,8 @@
 - Community 29
 
 ## God Nodes (most connected - your core abstractions)
-1. `getSupabaseAdmin()` - 34 edges
-2. `POST()` - 33 edges
+1. `POST()` - 33 edges
+2. `getSupabaseAdmin()` - 30 edges
 3. `supabaseAdminAvailable()` - 27 edges
 4. `withSupabaseRetry()` - 25 edges
 5. `getAuthConfig()` - 18 edges
@@ -195,7 +195,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `root`, `out`, `stamp` to the rest of the system?**
   _143 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.09165386584741424 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09360126916975145 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.09781420765027322 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
