@@ -1842,9 +1842,38 @@ select:focus {
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
 }
-.about ol,
 .about ul {
   padding-left: 1.4em;
+}
+/* The steps read downwards as a diagram: one box each, an arrow between. */
+.about-flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-flow li {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+.about-flow li:not(:last-child) {
+  position: relative;
+  margin-bottom: var(--space-xl);
+}
+.about-flow li:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  line-height: var(--space-xl);
+  text-align: center;
+  color: var(--accent-strong);
+}
+.about-flow b {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--ink);
 }
 
 /* ============================================================ hero ======= */
