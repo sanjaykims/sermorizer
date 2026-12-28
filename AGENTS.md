@@ -53,3 +53,18 @@ smallest complete change). Read
 Say "stop ponytail" to turn it off for a session.
 
 _Graphify and Ponytail rules updated 2026-12-27-21-49-17-KST._
+
+
+## Verify Before Saying Done
+
+**Mandatory, for every change however small:** before you say anything is done,
+fixed or passing, or commit it, run the command that proves it and read its output.
+
+**Setup:** any AI working in this repo uses this skill, from Superpowers
+(github.com/obra/superpowers, `skills/verification-before-completion/`). It is
+committed at `.claude/skills/verification-before-completion/`. If your tool does
+not load it by itself, read that `SKILL.md` before your first change. If it is
+missing, set it up again from that source (this one skill only, with its MIT
+licence, no plugin).
+
+_Added 2026-12-28-21-59-30-KST._

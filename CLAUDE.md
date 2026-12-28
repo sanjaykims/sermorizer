@@ -64,6 +64,13 @@ obra/superpowers, MIT):
 
 @.claude/skills/verification-before-completion/SKILL.md
 
+**Setup:** any AI working in this repo uses this skill, from Superpowers
+(github.com/obra/superpowers, `skills/verification-before-completion/`). It is
+committed at `.claude/skills/verification-before-completion/`. If your tool does
+not load it by itself, read that `SKILL.md` before your first change. If it is
+missing, set it up again from that source (this one skill only, with its MIT
+licence, no plugin).
+
 _Added 2026-12-28-21-56-23-KST._
 
 ## What this project is
