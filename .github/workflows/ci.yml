@@ -22,4 +22,5 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
+      # next/font downloads Google Fonts at build time and now and then fails; try twice.
+      - run: npm run build || npm run build
