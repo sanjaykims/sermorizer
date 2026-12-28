@@ -23,7 +23,7 @@ const run = (command: string, checksExit: number) =>
 afterAll(() => rmSync(repo, { recursive: true, force: true }));
 
 describe("check-before-commit hook", () => {
-  it.each(["git commit -m x", "git add . && git -c user.name=a commit -am x", "git -C . commit"])(
+  it.each(["git commit -m x", "git add . && git -c user.name=a commit -am x", "git -C . commit", 'git -c user.name="A B" commit -m x', 'git -C "/a b" commit'])(
     "blocks while checks fail, allows when they pass: %s",
     (command) => {
       expect(run(command, 1)).toBe(2);
