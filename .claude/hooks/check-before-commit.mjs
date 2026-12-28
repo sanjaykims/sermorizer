@@ -6,7 +6,9 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const CHECKS = "npm run lint && npx --no-install tsc --noEmit && npm test && npm run build";
-const COMMIT = /\bgit(\s+-[cC]\s+\S+|\s+--?[\w-]+(=\S+)?)*\s+commit(?![-\w])/;
+// An option value may hold quoted spaces: git -c user.name="A B" commit
+const VALUE = /(?:"[^"]*"|'[^']*'|[^\s"'])+/.source;
+const COMMIT = new RegExp(`\\bgit(\\s+-[cC]\\s+${VALUE}|\\s+--?[\\w-]+(=${VALUE})?)*\\s+commit(?![-\\w])`);
 
 const { tool_input = {} } = JSON.parse(readFileSync(0, "utf8"));
 if (COMMIT.test(tool_input.command ?? "")) {
