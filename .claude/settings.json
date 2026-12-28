@@ -9,6 +9,16 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/graphify-first.mjs\""
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-before-commit.mjs\"",
+            "timeout": 600
+          }
+        ]
       }
     ]
   }

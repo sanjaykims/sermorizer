@@ -1,5 +1,10 @@
 # Changelog
 
+## Checks on every push and before every commit (2026-12-28-22-09-27-KST)
+
+- GitHub Actions runs lint, type check, tests and build on every push and pull request.
+- A Claude Code hook blocks `git commit` until the same checks pass. Dev tooling only; no app code changed.
+
 ## Verify-before-done rule — 2026-12-28-21-56-23-KST
 
 - **Development rule only.** Added the `verification-before-completion` skill

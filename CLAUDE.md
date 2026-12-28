@@ -73,6 +73,16 @@ licence, no plugin).
 
 _Added 2026-12-28-21-56-23-KST._
 
+## Checks Before Every Commit
+
+In Claude Code, `.claude/hooks/check-before-commit.mjs` blocks `git commit` until
+lint, type check, tests and build pass (run `npm ci` first). Other agents run the
+same checks by hand before committing:
+`npm run lint && npx tsc --noEmit && npm test && npm run build`.
+GitHub Actions (`.github/workflows/ci.yml`) runs them on every push and pull request.
+
+_Added 2026-12-28-22-09-27-KST._
+
 ## What this project is
 
 **Sermorizer** is a web app that turns weekly church sermon materials into a
