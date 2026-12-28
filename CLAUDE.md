@@ -56,6 +56,16 @@ Say "stop ponytail" to turn it off for a session.
 
 _Graphify and Ponytail rules updated 2026-12-27-21-49-17-KST._
 
+## Verify Before Saying Done
+
+**Mandatory, for every change however small:** no claim that something is done,
+fixed or passing without fresh proof. The rules are imported here (one skill from
+obra/superpowers, MIT):
+
+@.claude/skills/verification-before-completion/SKILL.md
+
+_Added 2026-12-28-21-56-23-KST._
+
 ## What this project is
 
 **Sermorizer** is a web app that turns weekly church sermon materials into a

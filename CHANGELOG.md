@@ -1,5 +1,10 @@
 # Changelog
 
+## Verify-before-done rule — 2026-12-28-21-56-23-KST
+
+- **Development rule only.** Added the `verification-before-completion` skill
+  (obra/superpowers, MIT). The app itself is unchanged.
+
 ## Passcode lockout and retries — 2026-12-28-08-30-00-KST
 
 - **The passcode lockout now holds.** After ten misses from one address, even the
