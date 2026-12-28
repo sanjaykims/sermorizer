@@ -4,12 +4,12 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 535 nodes · 1210 edges · 29 communities (22 shown, 7 thin omitted)
+- 536 nodes · 1211 edges · 36 communities (29 shown, 7 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.65)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `22d2c436`
+- Built from commit: `4d526de9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -38,7 +38,14 @@
 - Community 21
 - Community 22
 - Community 23
+- Community 24
+- Community 25
 - Community 26
+- Community 27
+- Community 28
+- Community 29
+- Community 30
+- Community 31
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSupabaseAdmin()` - 34 edges
@@ -57,49 +64,49 @@
   app/api/generate/route.ts → lib/__tests__/normalize-document.test.ts
 - `SetupScreen()` --calls--> `apiFetch()`  [EXTRACTED]
   app/AuthGate.tsx → lib/api.ts
+- `POST()` --calls--> `verifyPasscode()`  [EXTRACTED]
+  app/api/auth/passcode/route.ts → lib/auth/crypto.ts
 - `POST()` --calls--> `getAuthConfig()`  [EXTRACTED]
   app/api/auth/passcode/route.ts → lib/auth/server.ts
 - `POST()` --calls--> `setSessionCookie()`  [EXTRACTED]
   app/api/auth/passcode/route.ts → lib/auth/server.ts
-- `POST()` --calls--> `supabaseAdminAvailable()`  [EXTRACTED]
-  app/api/auth/passcode/route.ts → lib/supabase-server.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (29 total, 7 thin omitted)
+## Communities (36 total, 7 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.08
-Nodes (51): POST(), POST(), POST(), POST(), POST(), POST(), GET(), Body (+43 more)
+Cohesion: 0.10
+Nodes (46): POST(), POST(), POST(), POST(), POST(), GET(), Body, POST() (+38 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.05
-Nodes (41): announce(), BookPanel, canvasToPayload(), EMPTY_META, fileToPayloads(), ImagePayload, imageToBase64(), Job (+33 more)
+Cohesion: 0.08
+Nodes (47): cleanTranscript(), repairHeadingEchoSummary(), RequestBody, runAnthropic(), RunResult, stripFences(), UserContent, ensureEnhanceCss() (+39 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.07
-Nodes (49): LANG_LABEL, LANG_ORDER, formatEntryDate(), stitchParts(), GET(), LANG_NAME, metadata, ReadPage() (+41 more)
+Cohesion: 0.10
+Nodes (37): LANG_LABEL, LANG_ORDER, stitchParts(), BookLabels, BookMeta, buildBookHtml(), Chapter, cleanTitle() (+29 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.08
-Nodes (50): cleanTranscript(), POST(), repairHeadingEchoSummary(), RequestBody, runAnthropic(), RunResult, stripFences(), UserContent (+42 more)
+Cohesion: 0.16
+Nodes (33): POST(), POST(), POST(), POST(), ALLOWED_STATUS, Ctx, DELETE(), gate() (+25 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.14
-Nodes (29): ALLOWED_STATUS, Ctx, DELETE(), gate(), GET(), PATCH(), PatchBody, GET() (+21 more)
+Cohesion: 0.12
+Nodes (28): POST(), GET(), LANG_NAME, metadata, ReadPage(), ReaderForm(), SignOutButton(), hashPasscode() (+20 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.06
 Nodes (32): eslint, eslint-config-next, @eslint/eslintrc, devDependencies, eslint, eslint-config-next, @eslint/eslintrc, @types/node (+24 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.13
-Nodes (23): checkEmphasisBudget(), checkKeyVerse(), checkNesting(), checkSectionNumbering(), checkSummaryIsNotHeadingEcho(), findNestingProblems(), findStructuralProblems(), SectionDigest (+15 more)
+Cohesion: 0.07
+Nodes (14): BookPanel, EMPTY_META, ImagePayload, Job, LANG_LABEL, Metadata, primeAlerts(), registerPush() (+6 more)
 
 ### Community 7 - "Community 7"
-Cohesion: 0.19
-Nodes (20): POST(), POST(), POST(), hashPasscode(), scryptAsync, verifyPasscode(), FilePayload, findReader() (+12 more)
+Cohesion: 0.13
+Nodes (23): checkEmphasisBudget(), checkKeyVerse(), checkNesting(), checkSectionNumbering(), checkSummaryIsNotHeadingEcho(), findNestingProblems(), findStructuralProblems(), SectionDigest (+15 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.07
@@ -130,19 +137,47 @@ Cohesion: 0.22
 Nodes (7): bodyKR, bodyLat, displayKR, displayLat, metadata, monoLat, viewport
 
 ### Community 15 - "Community 15"
+Cohesion: 0.25
+Nodes (8): announce(), formatEntryDate(), playChime(), Sermorizer(), upsert(), waitForRow(), cloudGet(), cloudList()
+
+### Community 16 - "Community 16"
+Cohesion: 0.25
+Nodes (5): API, jar, OPEN, routes, touched
+
+### Community 17 - "Community 17"
+Cohesion: 0.43
+Nodes (5): addTranscriptFiles(), combineTranscripts(), compareTranscriptNames(), moveTranscriptFile(), TranscriptFile
+
+### Community 18 - "Community 18"
+Cohesion: 0.43
+Nodes (5): formatCost(), PER_M, totalTokens(), usageToCost(), SummaryUsage
+
+### Community 19 - "Community 19"
+Cohesion: 0.38
+Nodes (4): acceptsFile(), skippedMessage(), UploadZone, ZONE_TAKES
+
+### Community 20 - "Community 20"
 Cohesion: 0.33
 Nodes (4): out, root, stamp, { tool_name, tool_input = {}, cwd = root }
 
-### Community 16 - "Community 16"
+### Community 21 - "Community 21"
+Cohesion: 0.67
+Nodes (4): formatServiceDate(), parseServiceDate(), serviceDateOnly(), ServiceDateParts
+
+### Community 22 - "Community 22"
 Cohesion: 0.33
 Nodes (3): hook, repo, stamp
 
-### Community 19 - "Community 19"
+### Community 24 - "Community 24"
+Cohesion: 0.67
+Nodes (4): canvasToPayload(), fileToPayloads(), imageToBase64(), pdfToImages()
+
+### Community 26 - "Community 26"
 Cohesion: 0.50
 Nodes (3): cspDirectives, nextConfig, securityHeaders
 
 ## Knowledge Gaps
-- **147 isolated node(s):** `{ tool_input = {} }`, `root`, `out`, `stamp`, `{ tool_name, tool_input = {}, cwd = root }` (+142 more)
+- **148 isolated node(s):** `COMMIT`, `{ tool_input = {} }`, `root`, `out`, `stamp` (+143 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -150,16 +185,16 @@ Nodes (3): cspDirectives, nextConfig, securityHeaders
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `buildEpub()` connect `Community 2` to `Community 9`?**
-  _High betweenness centrality (0.152) - this node is a cross-community bridge._
+  _High betweenness centrality (0.151) - this node is a cross-community bridge._
 - **Why does `dependencies` connect `Community 9` to `Community 5`?**
   _High betweenness centrality (0.150) - this node is a cross-community bridge._
 - **Why does `jszip` connect `Community 9` to `Community 2`?**
-  _High betweenness centrality (0.150) - this node is a cross-community bridge._
-- **What connects `{ tool_input = {} }`, `root`, `out` to the rest of the system?**
-  _147 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.149) - this node is a cross-community bridge._
+- **What connects `COMMIT`, `{ tool_input = {} }`, `root` to the rest of the system?**
+  _148 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.07960199004975124 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.05128205128205128 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07547169811320754 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.07403846153846154 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09803921568627451 - nodes in this community are weakly interconnected._
